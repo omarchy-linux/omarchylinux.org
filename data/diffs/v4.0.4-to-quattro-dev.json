@@ -1172,11 +1172,13 @@
       "omarchy-install-browser-extensions",
       "omarchy-install-camera",
       "omarchy-install-chromium-claude",
+      "omarchy-install-chromium-system-title-bar",
       "omarchy-install-cli-basecamp",
       "omarchy-install-cli-hey",
       "omarchy-install-dictation-hex",
       "omarchy-install-dictation-superwhisper",
       "omarchy-install-dictation-voxtype",
+      "omarchy-install-gaming-tools",
       "omarchy-install-service-microsoft",
       "omarchy-install-t3code-app",
       "omarchy-install-video-decode",
@@ -1203,6 +1205,7 @@
       "omarchy-pkg-defaults",
       "omarchy-powerprofiles-floor",
       "omarchy-provision-hardware",
+      "omarchy-provision-next-boot",
       "omarchy-realtime-repair",
       "omarchy-refresh-herdr-app",
       "omarchy-region",
@@ -1221,6 +1224,7 @@
       "omarchy-remove-dictation-superwhisper",
       "omarchy-remove-dictation-voxtype",
       "omarchy-remove-gaming-moonlight",
+      "omarchy-remove-gaming-tools",
       "omarchy-remove-service-microsoft",
       "omarchy-remove-service-ssh-agent",
       "omarchy-rollcall",
@@ -1495,6 +1499,15 @@
       {
         "fields": {
           "summary": [
+            "Returns true when Hyprland has an active external monitor",
+            "Check whether an external monitor is active in Hyprland"
+          ]
+        },
+        "name": "omarchy-hyprland-monitor-external-active"
+      },
+      {
+        "fields": {
+          "summary": [
             "Enable, disable, toggle, or recover mirroring the internal display to an external monitor",
             "Enable, disable, toggle, or recover mirroring the internal display to every external monitor"
           ]
@@ -1527,6 +1540,19 @@
           ]
         },
         "name": "omarchy-hyprland-monitor-scaling"
+      },
+      {
+        "fields": {
+          "hidden": [
+            false,
+            true
+          ],
+          "summary": [
+            "Watch Hyprland monitor events and recover monitor toggles when a monitor is removed",
+            "Watch Hyprland monitor events and reconcile clamshell display state"
+          ]
+        },
+        "name": "omarchy-hyprland-monitor-watch"
       },
       {
         "fields": {
@@ -1645,6 +1671,15 @@
       },
       {
         "fields": {
+          "args": [
+            "[--inline] <path>",
+            "[--inline|--terminal] <path>"
+          ]
+        },
+        "name": "omarchy-launch-editor"
+      },
+      {
+        "fields": {
           "hidden": [
             false,
             true
@@ -1717,6 +1752,15 @@
           ]
         },
         "name": "omarchy-launch-terminal-herdr"
+      },
+      {
+        "fields": {
+          "args": [
+            "[--app-id=<app-id>] <command> [args...]",
+            "[--app-id=<app-id>] [--title=<title>] <command> [args...]"
+          ]
+        },
+        "name": "omarchy-launch-tui"
       },
       {
         "fields": {
@@ -2103,11 +2147,11 @@
       }
     ],
     "counts": {
-      "added": 237,
-      "changed": 67,
+      "added": 241,
+      "changed": 71,
       "from": 444,
       "removed": 20,
-      "to": 661
+      "to": 665
     },
     "removed": [
       "omarchy-install-chromium-google-account",
@@ -2253,6 +2297,7 @@
       "install.cli.hey",
       "install.cli.hunk",
       "install.gaming.moonlight",
+      "install.gaming.tools",
       "install.gaming.vibes",
       "install.service.dingtalk",
       "install.service.microsoft",
@@ -2306,6 +2351,7 @@
       "remove.dictation.voxtype",
       "remove.factory-reset",
       "remove.gaming.moonlight",
+      "remove.gaming.tools",
       "remove.gaming.vibes",
       "remove.icons",
       "remove.service.1password",
@@ -3216,11 +3262,11 @@
       }
     ],
     "counts": {
-      "added": 223,
+      "added": 225,
       "changed": 94,
       "from": 333,
       "removed": 78,
-      "to": 478
+      "to": 480
     },
     "removed": [
       "about",
@@ -3306,9 +3352,9 @@
   "migrations": {
     "counts": {
       "from": 106,
-      "new": 268,
+      "new": 276,
       "removed": 0,
-      "to": 374
+      "to": 382
     },
     "new": [
       {
@@ -4650,6 +4696,46 @@
         "date": "2026-11-28T09:01:58Z",
         "description": "Keep external USB3 controllers active on the ASUS Zenbook 14 (UX3480QA)",
         "file": "1795856518.sh"
+      },
+      {
+        "date": "2026-11-28T10:13:49Z",
+        "description": "Enable speaker tuning for the ASUS Zenbook 14 (UX3480QA)",
+        "file": "1795860829.sh"
+      },
+      {
+        "date": "2026-11-28T12:46:40Z",
+        "description": "Match Tokyo Night's boot splash and login screen colors to Plymouth's",
+        "file": "1795870000.sh"
+      },
+      {
+        "date": "2026-11-28T12:55:26Z",
+        "description": "Switch Chromium browsers that never chose a frame to the system title bar",
+        "file": "1795870526.sh"
+      },
+      {
+        "date": "2026-11-28T13:30:50Z",
+        "description": "Autoload the ntsync kernel module for Proton and Wine gaming performance",
+        "file": "1795872650.sh"
+      },
+      {
+        "date": "2026-11-29T09:34:07Z",
+        "description": "Tune kernel VM, split-lock, THP, and network defaults for desktop responsiveness",
+        "file": "1795944847.sh"
+      },
+      {
+        "date": "2026-11-29T09:35:06Z",
+        "description": "Enable cpuidle TEO governor and cap NVMe APST wake latency",
+        "file": "1795944906.sh"
+      },
+      {
+        "date": "2026-11-29T09:38:59Z",
+        "description": "Switch Btrfs fstab mounts to noatime and compress=zstd:1",
+        "file": "1795945139.sh"
+      },
+      {
+        "date": "2026-11-29T12:18:25Z",
+        "description": "Restore kernel default proactive memory compaction",
+        "file": "1795954705.sh"
       }
     ],
     "removed": []

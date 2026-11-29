@@ -1,5 +1,5 @@
 {
-  "count": 374,
+  "count": 382,
   "generatedFrom": "data/source/quattro-dev/migrations",
   "migrations": [
     {
@@ -6289,6 +6289,140 @@
       "touches": [
         "/etc/NetworkManager/conf.d",
         "/etc/udev/rules.d"
+      ]
+    },
+    {
+      "body": "echo \"Enable speaker tuning for the ASUS Zenbook 14 (UX3480QA)\"\n\nif ! omarchy-hw-aarch64-qualcomm || ! omarchy-hw-match \"UX3480QA\"; then\n  exit 0\nfi\n\nif [[ ! -r $OMARCHY_PATH/default/audio/tunings/asus-zenbook-14-ux3480qa/tuning.conf ]]; then\n  echo \"Waiting for omarchy-settings to ship the asus-zenbook-14-ux3480qa speaker tuning\"\n  exit 75\nfi\n\nif ! pacman -Q asus-zenbook-14-ux3480qa-audio >/dev/null 2>&1; then\n  if ! pacman -Si asus-zenbook-14-ux3480qa-audio >/dev/null 2>&1; then\n    echo \"Waiting for asus-zenbook-14-ux3480qa-audio to ship before enabling speaker tuning\"\n    exit 75\n  fi\n  omarchy-pkg-add asus-zenbook-14-ux3480qa-audio\n  omarchy-state set reboot-required\nfi\n\nif [[ ! -r /usr/share/wireplumber/wireplumber.conf.d/60-asus-zenbook-14-ux3480qa-soft-volume.conf ]]; then\n  echo \"Waiting for updated asus-zenbook-14-ux3480qa-audio soft-volume config before enabling speaker tuning\"\n  exit 75\nfi\n\nomarchy-pkg-add lsp-plugins-lv2\n\n# An update from a TTY or SSH has no audio session yet, so keep this migration\n# pending for the next graphical login without failing the update.\nif ! pactl info >/dev/null 2>&1; then\n  echo \"Waiting for an audio session to apply speaker tuning\"\n  exit 75\nfi\n\n# Preserve an existing EasyEffects setup rather than failing updates when\n# omarchy-audio-tuning refuses to coexist with it.\nif pactl list sinks short 2>/dev/null | awk '{print $2}' | grep -qx easyeffects_sink ||\n  pgrep -u \"$(id -u)\" -x easyeffects >/dev/null 2>&1 ||\n  systemctl --user is-active --quiet easyeffects.service 2>/dev/null; then\n  echo \"Skipping automatic speaker tuning while EasyEffects is active. To switch later, stop EasyEffects and run: omarchy audio tuning on\"",
+      "bodyTruncated": true,
+      "date": "2026-11-28T10:13:49Z",
+      "description": "Enable speaker tuning for the ASUS Zenbook 14 (UX3480QA)",
+      "file": "1795860829.sh",
+      "lineCount": 58,
+      "packagesAdded": [
+        "asus-zenbook-14-ux3480qa-audio",
+        "lsp-plugins-lv2"
+      ],
+      "packagesRemoved": [],
+      "path": "migrations/1795860829.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1795860829.sh",
+      "timestamp": 1795860829,
+      "touches": [
+        "/usr/share/wireplumber/wireplumber.conf.d/60-asus-zenbook-14-ux3480qa-soft-volume.conf"
+      ]
+    },
+    {
+      "body": "echo \"Match Tokyo Night's boot splash and login screen colors to Plymouth's\"\n\n# The current theme is a copy staged by omarchy-theme-set, so Tokyo Night's\n# splash_* overrides only reach it (and the ESP / login color files) once it is\n# refreshed.\ntheme=$(cat \"$HOME/.local/state/omarchy/current/theme.name\" 2>/dev/null || true)\nif [[ $theme == \"tokyo-night\" ]]; then\n  omarchy-theme-refresh\nfi",
+      "bodyTruncated": false,
+      "date": "2026-11-28T12:46:40Z",
+      "description": "Match Tokyo Night's boot splash and login screen colors to Plymouth's",
+      "file": "1795870000.sh",
+      "lineCount": 9,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1795870000.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1795870000.sh",
+      "timestamp": 1795870000,
+      "touches": [
+        "~/.local/state/omarchy/current/theme.name"
+      ]
+    },
+    {
+      "body": "echo \"Switch Chromium browsers that never chose a frame to the system title bar\"\n\n# On the system title bar a Chromium browser drops its own frame and gets\n# Omarchy's titlebar when it floats, in place of only the empty end of its tab\n# strip to drag it by. New profiles start that way; this brings along the ones\n# that already exist and never chose.\n#\n# A running browser writes its own Preferences back when it exits, so one that\n# is open can only be switched once it is closed. Rather than ask for it to be\n# closed mid-update, queue the switch for the next login and ask for a reboot:\n# it runs before a browser is open again.\nif ! running=$(omarchy-install-chromium-system-title-bar); then\n  # It names the running browsers when they are why it failed. Failing with\n  # none named is a write that did not go through, which stays pending.\n  [[ -n $running ]] || exit 1\n\n  omarchy-provision-next-boot add omarchy-install-chromium-system-title-bar\n  omarchy-state set reboot-required\nfi",
+      "bodyTruncated": false,
+      "date": "2026-11-28T12:55:26Z",
+      "description": "Switch Chromium browsers that never chose a frame to the system title bar",
+      "file": "1795870526.sh",
+      "lineCount": 19,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1795870526.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1795870526.sh",
+      "timestamp": 1795870526,
+      "touches": []
+    },
+    {
+      "body": "echo \"Autoload the ntsync kernel module for Proton and Wine gaming performance\"\n\nconf=\"/etc/modules-load.d/ntsync.conf\"\n\nif [[ ! -e $conf && ! -L $conf ]]; then\n  printf 'ntsync\\n' | sudo install -Dm644 /dev/stdin \"$conf\"\nfi\n\nif [[ ! -e /dev/ntsync && -f $conf ]] && grep -qx 'ntsync' \"$conf\" && modprobe -qn ntsync 2>/dev/null; then\n  sudo modprobe ntsync 2>/dev/null || true\nfi",
+      "bodyTruncated": false,
+      "date": "2026-11-28T13:30:50Z",
+      "description": "Autoload the ntsync kernel module for Proton and Wine gaming performance",
+      "file": "1795872650.sh",
+      "lineCount": 11,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1795872650.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1795872650.sh",
+      "timestamp": 1795872650,
+      "touches": [
+        "/etc/modules-load.d/ntsync.conf"
+      ]
+    },
+    {
+      "body": "echo \"Tune kernel VM, split-lock, THP, and network defaults for desktop responsiveness\"\n\nsysctl_dropin=/etc/sysctl.d/99-omarchy-desktop.conf\nthp_dropin=/etc/tmpfiles.d/omarchy-thp.conf\n\n# A dev checkout can run ahead of omarchy-settings: stay pending until both\n# drop-ins land so the settings persist across reboots too.\nif [[ ! -r $sysctl_dropin || ! -r $thp_dropin ]] ||\n  ! grep -Fq 'w! /sys/kernel/mm/transparent_hugepage/khugepaged/defrag' \"$thp_dropin\"; then\n  echo \"Waiting for omarchy-settings to ship desktop sysctl and THP drop-ins\"\n  exit 75\nfi\n\nsysctl_needs_apply=0\nfor pair in \\\n  \"/proc/sys/kernel/split_lock_mitigate=0\" \\\n  \"/proc/sys/vm/stat_interval=10\" \\\n  \"/proc/sys/net/ipv4/tcp_slow_start_after_idle=0\" \\\n  \"/proc/sys/net/ipv4/tcp_notsent_lowat=131072\" \\\n  \"/proc/sys/net/core/rmem_max=16777216\" \\\n  \"/proc/sys/net/core/wmem_max=16777216\"; do\n  path=${pair%%=*}\n  expected=${pair#*=}\n  if [[ -r $path && $(<\"$path\") != \"$expected\" ]]; then\n    sysctl_needs_apply=1\n    break\n  fi\ndone\n\nif (( sysctl_needs_apply == 0 )) && [[ -r /proc/sys/net/ipv4/tcp_wmem ]]; then\n  read -r wmem_min wmem_def wmem_max </proc/sys/net/ipv4/tcp_wmem\n  wmem=\"$wmem_min $wmem_def $wmem_max\"\n  if [[ $wmem != \"4096 16384 16777216\" ]]; then\n    sysctl_needs_apply=1\n  fi\nfi\n\n# Apply through the full sysctl.d precedence chain scoped to these keys so\n# later administrator overrides (e.g. /etc/sysctl.d/zz-local.conf) still win\n# and unrelated live settings remain untouched.",
+      "bodyTruncated": true,
+      "date": "2026-11-29T09:34:07Z",
+      "description": "Tune kernel VM, split-lock, THP, and network defaults for desktop responsiveness",
+      "file": "1795944847.sh",
+      "lineCount": 57,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1795944847.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1795944847.sh",
+      "timestamp": 1795944847,
+      "touches": [
+        "/etc/sysctl.d/99-omarchy-desktop.conf",
+        "/etc/tmpfiles.d/omarchy-thp.conf",
+        "/usr/bin/systemd-tmpfiles",
+        "/usr/lib/systemd/systemd-sysctl"
+      ]
+    },
+    {
+      "body": "echo \"Enable cpuidle TEO governor and cap NVMe APST wake latency\"\n\nnvme_rule=/etc/udev/rules.d/60-omarchy-nvme-tuning.rules\nrebuild_marker=/var/lib/omarchy/migrations/1795944906-boot\n\nif [[ ! -r $nvme_rule ]]; then\n  echo \"Waiting for omarchy-settings to ship $nvme_rule\"\n  exit 75\nfi\n\nif grep -qx 100000 /sys/class/nvme/nvme*/power/pm_qos_latency_tolerance_us 2>/dev/null; then\n  sudo udevadm control --reload\n  sudo udevadm trigger --subsystem-match=nvme --action=change\nfi\n\nbackends=$(omarchy-boot-backend --managed 2>/dev/null || true)\nif [[ ! -e $rebuild_marker && -n $backends && $backends != \"none\" ]] &&\n  ! grep -Eq '(^|[[:space:]])cpuidle\\.governor=' /proc/cmdline; then\n  if ! sudo omarchy-boot-rebuild; then\n    echo \"A boot image was not rebuilt. Fix the error above, then run omarchy-migrate again before rebooting.\" >&2\n    exit 1\n  fi\n  sudo install -Dm644 /dev/null \"$rebuild_marker\"\n  omarchy-state set reboot-required\nfi",
+      "bodyTruncated": false,
+      "date": "2026-11-29T09:35:06Z",
+      "description": "Enable cpuidle TEO governor and cap NVMe APST wake latency",
+      "file": "1795944906.sh",
+      "lineCount": 25,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1795944906.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1795944906.sh",
+      "timestamp": 1795944906,
+      "touches": [
+        "/etc/udev/rules.d/60-omarchy-nvme-tuning.rules",
+        "/var/lib/omarchy/migrations/1795944906-boot"
+      ]
+    },
+    {
+      "body": "echo \"Switch Btrfs fstab mounts to noatime and compress=zstd:1\"\n\n[[ -r /etc/fstab ]] || exit 0\nfstab=$(readlink -f /etc/fstab)\n\ntmp=$(mktemp)\nstaged=\"\"\ntrap 'rm -f \"$tmp\"; [[ -z $staged || ! -e $staged ]] || sudo rm -f \"$staged\"' EXIT\n\nawk '\n  !/^[[:space:]]*#/ && match($0, /^([[:space:]]*[^[:space:]]+[[:space:]]+[^[:space:]]+[[:space:]]+btrfs[[:space:]]+)([^[:space:]]+)(.*)$/, m) {\n    opts = \",\" m[2] \",\"\n    if (opts !~ /,r?bind,/) {\n      if (opts !~ /,(atime|strictatime|lazytime|nodiratime|diratime),/) {\n        while (gsub(/,relatime,/, \",noatime,\", opts)) {}\n      }\n      while (gsub(/,compress=zstd(:3)?,/, \",compress=zstd:1,\", opts)) {}\n      sub(/^,/, \"\", opts)\n      sub(/,$/, \"\", opts)\n      print m[1] opts m[3]\n      next\n    }\n  }\n  { print }\n' \"$fstab\" >\"$tmp\"\n\nif ! cmp -s \"$tmp\" \"$fstab\"; then\n  staged=$(sudo mktemp \"$(dirname \"$fstab\")/.fstab.XXXXXX\")\n  sudo cp --preserve=mode,ownership \"$fstab\" \"$staged\"\n  sudo tee \"$staged\" <\"$tmp\" >/dev/null\n  sudo mv -f \"$staged\" \"$fstab\"\nfi",
+      "bodyTruncated": false,
+      "date": "2026-11-29T09:38:59Z",
+      "description": "Switch Btrfs fstab mounts to noatime and compress=zstd:1",
+      "file": "1795945139.sh",
+      "lineCount": 32,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1795945139.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1795945139.sh",
+      "timestamp": 1795945139,
+      "touches": [
+        "/etc/fstab"
+      ]
+    },
+    {
+      "body": "echo \"Restore kernel default proactive memory compaction\"\n\nproactiveness=/proc/sys/vm/compaction_proactiveness\nsysctl_dropin=/etc/sysctl.d/99-omarchy-desktop.conf\n\n[[ -r $proactiveness ]] || exit 0\n\n# A dev checkout can run ahead of omarchy-settings: stay pending until the\n# updated drop-in removes vm.compaction_proactiveness so the change persists\n# across reboots too.\nif [[ -r $sysctl_dropin ]] &&\n  grep -Eq '^[[:space:]]*-?vm[./]compaction_proactiveness[[:space:]]*=' \"$sysctl_dropin\"; then\n  echo \"Waiting for omarchy-settings to drop vm.compaction_proactiveness from $sysctl_dropin\"\n  exit 75\nfi\n\n# Nothing to restore if proactive compaction is already non-zero.\n[[ $(<\"$proactiveness\") == \"0\" ]] || exit 0\n\n# Preserve any explicit setting from another sysctl.d drop-in (e.g. an\n# administrator's zz-local.conf), otherwise restore the kernel default (20).\nif ! sysctl_config=$(/usr/lib/systemd/systemd-sysctl --tldr --no-pager 2>/dev/null); then\n  sysctl_config=$(sudo /usr/lib/systemd/systemd-sysctl --tldr --no-pager)\nfi\n\nconfigured=$(\n  awk '\n    /^[[:space:]]*-?vm[./]compaction_proactiveness[[:space:]]*=/ {\n      val = $0\n      sub(/^[^=]*=/, \"\", val)\n      gsub(/^[[:space:]]+|[[:space:]]+$/, \"\", val)\n      next\n    }\n    /^[[:space:]]*-vm[./]compaction_proactiveness[[:space:]]*$/ {\n      val = \"\"\n    }\n    END { print val }\n  ' <<< \"$sysctl_config\"\n)\n",
+      "bodyTruncated": true,
+      "date": "2026-11-29T12:18:25Z",
+      "description": "Restore kernel default proactive memory compaction",
+      "file": "1795954705.sh",
+      "lineCount": 47,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1795954705.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1795954705.sh",
+      "timestamp": 1795954705,
+      "touches": [
+        "/etc/sysctl.d/99-omarchy-desktop.conf",
+        "/usr/lib/systemd/systemd-sysctl"
       ]
     }
   ],

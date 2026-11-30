@@ -1,5 +1,5 @@
 {
-  "count": 382,
+  "count": 389,
   "generatedFrom": "data/source/quattro-dev/migrations",
   "migrations": [
     {
@@ -5892,12 +5892,12 @@
       ]
     },
     {
-      "body": "echo \"Keep balanced power profile on balance_performance when on battery\"\n\ndropin=/etc/tmpfiles.d/omarchy-power-profiles.conf\nstate_file=/var/lib/power-profiles-daemon/state.ini\n\n# A dev checkout can run ahead of omarchy-settings: stay pending until the\n# drop-in lands so fresh state resets keep battery_aware=false too.\nif [[ ! -r $dropin ]]; then\n  echo \"Waiting for omarchy-settings to ship $dropin\"\n  exit 75\nfi\n\nif [[ -r $state_file ]] && grep -q '^battery_aware=false$' \"$state_file\"; then\n  exit 0\nfi\n\nwas_active=0\nif systemctl is-active --quiet power-profiles-daemon.service; then\n  was_active=1\n  sudo systemctl stop power-profiles-daemon.service\n  trap 'sudo systemctl start power-profiles-daemon.service || true' EXIT\nfi\n\nif [[ ! -f $state_file ]]; then\n  sudo systemd-tmpfiles --create \"$dropin\"\nelif grep -q '^battery_aware=' \"$state_file\"; then\n  sudo sed -i 's/^battery_aware=.*/battery_aware=false/' \"$state_file\"\nelif grep -q '^\\[State\\]$' \"$state_file\"; then\n  sudo sed -i '/^\\[State\\]$/a battery_aware=false' \"$state_file\"\nelse\n  sudo tee -a \"$state_file\" >/dev/null <<'EOF'\n\n[State]\nbattery_aware=false\nEOF\nfi\n\nif (( was_active )); then\n  trap - EXIT\n  sudo systemctl start power-profiles-daemon.service",
+      "body": "echo \"Keep balanced power profile on balance_performance when on battery\"\n\ndropin=/etc/tmpfiles.d/omarchy-power-profiles.conf\nstate_file=/var/lib/power-profiles-daemon/state.ini\n\n# A dev checkout can run ahead of omarchy-settings: stay pending until the\n# drop-in lands so fresh state resets keep battery_aware=false too.\nif [[ ! -r $dropin ]]; then\n  echo \"Waiting for omarchy-settings to ship $dropin\"\n  exit 75\nfi\n\nif [[ -r $state_file ]] && grep -q '^battery_aware=false$' \"$state_file\"; then\n  exit 0\nfi\n\nwas_active=0\nif systemctl is-active --quiet power-profiles-daemon.service; then\n  was_active=1\n  # A D-Bus client such as the shell starts the daemon again while it stops,\n  # which cancels the stop job and fails the update. A runtime mask holds it\n  # down until the state file is written.\n  trap 'sudo systemctl -q unmask --runtime power-profiles-daemon.service || true; sudo systemctl start power-profiles-daemon.service || true' EXIT\n  sudo systemctl -q mask --runtime power-profiles-daemon.service\n  sudo systemctl stop power-profiles-daemon.service\nfi\n\nif [[ ! -f $state_file ]]; then\n  sudo systemd-tmpfiles --create \"$dropin\"\nelif grep -q '^battery_aware=' \"$state_file\"; then\n  sudo sed -i 's/^battery_aware=.*/battery_aware=false/' \"$state_file\"\nelif grep -q '^\\[State\\]$' \"$state_file\"; then\n  sudo sed -i '/^\\[State\\]$/a battery_aware=false' \"$state_file\"\nelse\n  sudo tee -a \"$state_file\" >/dev/null <<'EOF'\n\n[State]\nbattery_aware=false\nEOF\nfi",
       "bodyTruncated": true,
       "date": "2026-11-27T09:13:03Z",
       "description": "Keep balanced power profile on balance_performance when on battery",
       "file": "1795770783.sh",
-      "lineCount": 41,
+      "lineCount": 46,
       "packagesAdded": [],
       "packagesRemoved": [],
       "path": "migrations/1795770783.sh",
@@ -6177,6 +6177,23 @@
       "touches": []
     },
     {
+      "body": "echo \"Install OpenRazer on Razer laptops so the keyboard lighting follows the theme\"\n\nomarchy-hw-razer && omarchy-pkg-present linux-omarchy || exit 0\n\n# The modules only install next to the kernel they were built with.\ninstalled=$(pacman -Q linux-omarchy | cut -d' ' -f2)\noffered=$(LC_ALL=C pacman -Si linux-omarchy-openrazer 2>/dev/null | awk '/^Version/ { print $3 }' || true)\n\nif [[ $offered != \"$installed\" ]] || ! pacman -Si openrazer-driver &>/dev/null; then\n  echo \"Waiting for linux-omarchy-openrazer $installed to reach this machine's packages\"\n  exit 75\nfi\n\nsudo env PATH=\"$PATH\" OMARCHY_PATH=\"$OMARCHY_PATH\" OMARCHY_INSTALL_USER=\"$USER\" bash -euo pipefail -c '\n  source \"$OMARCHY_PATH/install/hardware/razer.sh\"\n'\n\n# Only lands now if this session already holds the group; otherwise at the first theme change after a reboot.\nomarchy-theme-set-keyboard-razer",
+      "bodyTruncated": false,
+      "date": "2026-11-27T15:22:57Z",
+      "description": "Install OpenRazer on Razer laptops so the keyboard lighting follows the theme",
+      "file": "1795792977.sh",
+      "lineCount": 19,
+      "packagesAdded": [
+        "linux-omarchy-openrazer",
+        "openrazer-driver"
+      ],
+      "packagesRemoved": [],
+      "path": "migrations/1795792977.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1795792977.sh",
+      "timestamp": 1795792977,
+      "touches": []
+    },
+    {
       "body": "echo \"Remove the .NET 9 runtime Omarchy installed for Pinta\"\n\n# 1765846739 installed dotnet-runtime-9.0 for Pinta, which runs on\n# dotnet-runtime now. .NET 9 is out of support and Arch has dropped the\n# package, so the AUR helper tries to build it from source and fails the\n# update. It goes when pacman can remove it without breaking a dependency.\n# Required By can't tell that: it also names a package whose unversioned\n# dependency dotnet-runtime satisfies.\nif omarchy-pkg-present dotnet-runtime-9.0 &&\n  pacman -Rs --print dotnet-runtime-9.0 >/dev/null 2>&1; then\n  omarchy-pkg-drop dotnet-runtime-9.0\nfi",
       "bodyTruncated": false,
       "date": "2026-11-27T16:35:52Z",
@@ -6249,12 +6266,12 @@
       ]
     },
     {
-      "body": "echo \"Replace Plymouth with the Omarchy boot splash, and SDDM with greetd's login screen\"\n\n# omarchy-settings ships the splash, and the login screen greetd runs from\n# below, and can land after the omarchy package carrying this migration.\nif [[ ! -e /etc/initcpio/install/omarchy-splash ]]; then\n  echo \"Waiting for omarchy-settings with the Omarchy boot splash and login screen\"\n  exit 75\nfi\n\n# The splash is untested with systemd-boot, whether the machine boots it or is\n# switching to it (etc/initcpio/install/omarchy-splash): stop before changing\n# anything.\nif omarchy-boot-backend --managed | grep -qx systemd-boot; then\n  echo \"The Omarchy boot splash does not support systemd-boot yet\" >&2\n  exit 1\nfi\n\n# The boot splash's runtime and patched wlroots, beside Quickshell, and the\n# login screen's daemon. These ship together in the Omarchy package update.\nomarchy-pkg-add sway seatd wlroots0.20 greetd\n\n# greetd takes over as the display manager, signing in whoever SDDM did and\n# keeping its permanent autologin. Enable its alias before disabling SDDM:\n# a failed enable leaves SDDM intact, and a retry after the switch is harmless.\n# Neither daemon is stopped, so this session keeps working until the next boot.\nif systemctl is-enabled --quiet sddm.service 2>/dev/null; then\n  sudo omarchy-system-login --from-sddm\n  sudo systemctl enable --force greetd.service\n  sudo systemctl disable sddm.service\n  omarchy-state set reboot-required\nfi\n\n# The login screen and the boot splash take their colors from the theme. A\n# failure shouldn't stop the update: the next theme change tries again.\nomarchy-theme-set-login || echo \"Could not color the boot splash and login screen; the next theme change tries again\" >&2\n\n# An N1x lights its panel for the LUKS prompt with a hook placed after\n# plymouth's; place it after the splash's too.\nn1x_drop_in=/etc/mkinitcpio.conf.d/zz-omarchy-n1x-boot-brightness.conf\nif [[ -f $n1x_drop_in ]] && grep -qF '[[ $_omarchy_n1x_hook == plymouth ]] &&' \"$n1x_drop_in\"; then",
+      "body": "echo \"Replace Plymouth with the Omarchy boot splash, and SDDM with greetd's login screen\"\n\n# omarchy-settings ships the splash, and the login screen greetd runs from\n# below, and can land after the omarchy package carrying this migration.\nif [[ ! -e /etc/initcpio/install/omarchy-splash ]]; then\n  echo \"Waiting for omarchy-settings with the Omarchy boot splash and login screen\"\n  exit 75\nfi\n\n# The boot splash's runtime and patched wlroots, beside Quickshell, and the\n# login screen's daemon. These ship together in the Omarchy package update.\nomarchy-pkg-add sway seatd wlroots0.20 greetd\n\n# greetd takes over as the display manager, signing in whoever SDDM did and\n# keeping its permanent autologin. Enable its alias before disabling SDDM:\n# a failed enable leaves SDDM intact, and a retry after the switch is harmless.\n# Neither daemon is stopped, so this session keeps working until the next boot.\nif systemctl is-enabled --quiet sddm.service 2>/dev/null; then\n  sudo omarchy-system-login --from-sddm\n  sudo systemctl enable --force greetd.service\n  sudo systemctl disable sddm.service\n  omarchy-state set reboot-required\nfi\n\n# The login screen and the boot splash take their colors from the theme. A\n# failure shouldn't stop the update: the next theme change tries again.\nomarchy-theme-set-splash || echo \"Could not color the boot splash and login screen; the next theme change tries again\" >&2\n\n# An N1x lights its panel for the LUKS prompt with a hook placed after\n# plymouth's; place it after the splash's too.\nn1x_drop_in=/etc/mkinitcpio.conf.d/zz-omarchy-n1x-boot-brightness.conf\nif [[ -f $n1x_drop_in ]] && grep -qF '[[ $_omarchy_n1x_hook == plymouth ]] &&' \"$n1x_drop_in\"; then\n  sudo sed -i 's/\\[\\[ \\$_omarchy_n1x_hook == plymouth \\]\\] &&/[[ $_omarchy_n1x_hook == omarchy-splash || $_omarchy_n1x_hook == plymouth ]] \\&\\&/' \"$n1x_drop_in\"\nfi\n\n# Nothing rebuilds the boot image when a drop-in changes, so build it now that\n# the HOOKS baseline draws the prompt with omarchy-splash (where it does). The\n# rebuild is machine-wide: another user's migration must not repeat it.\nrebuild_marker=/var/lib/omarchy/migrations/1795834060\n[[ ! -e $rebuild_marker ]] || exit 0",
       "bodyTruncated": true,
       "date": "2026-11-28T02:47:40Z",
       "description": "Replace Plymouth with the Omarchy boot splash, and SDDM with greetd's login screen",
       "file": "1795834060.sh",
-      "lineCount": 82,
+      "lineCount": 74,
       "packagesAdded": [
         "greetd",
         "seatd",
@@ -6423,6 +6440,100 @@
       "touches": [
         "/etc/sysctl.d/99-omarchy-desktop.conf",
         "/usr/lib/systemd/systemd-sysctl"
+      ]
+    },
+    {
+      "body": "echo \"Name the HEY and Zoom windows in their launchers, so titlebars show their icons\"\n\n# HEY and Zoom open through their own link handlers, and their launchers\n# shipped without a StartupWMClass, so nothing tied their windows to them:\n# titlebars showed no icon and the page title in place of the app's name. An\n# earlier migration named HEY's window on the installs of its day; installs\n# made since copied the launcher as it shipped.\n\napplications=$HOME/.local/share/applications\n\nfor app in \"HEY|omarchy-webapp-handler-hey|https://app.hey.com\" \"Zoom|omarchy-webapp-handler-zoom|https://app.zoom.us/wc/home\"; do\n  IFS=\"|\" read -r name handler url <<<\"$app\"\n  desktop_file=$applications/$name.desktop\n\n  if [[ -f $desktop_file ]] && grep -q \"^Exec=$handler\" \"$desktop_file\" && ! grep -q '^StartupWMClass=' \"$desktop_file\"; then\n    printf 'StartupWMClass=%s\\n' \"$(omarchy-webapp-window-class \"$url\")\" >>\"$desktop_file\"\n  fi\ndone",
+      "bodyTruncated": false,
+      "date": "2026-11-29T14:18:25Z",
+      "description": "Name the HEY and Zoom windows in their launchers, so titlebars show their icons",
+      "file": "1795961905.sh",
+      "lineCount": 18,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1795961905.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1795961905.sh",
+      "timestamp": 1795961905,
+      "touches": [
+        "~/.local/share/applications"
+      ]
+    },
+    {
+      "body": "echo \"Show an agent's logo on its own in the titlebar of its terminal\"\n\n# An agent's launcher icon is its logo in a terminal window, which on the\n# titlebar of that terminal is a window inside a window. The launchers Omarchy\n# ships now name the logo alone for titlebars; the ones already installed are\n# copies, so each gets the line its shipped launcher has. A launcher that names\n# an icon for titlebars already, or that Omarchy doesn't ship, is left alone.\napplications=$HOME/.local/share/applications\n\nfor shipped in \"$OMARCHY_PATH\"/applications/*.desktop \"$OMARCHY_PATH\"/default/applications/omarchy-agent-*.desktop; do\n  installed=$applications/${shipped##*/}\n  [[ -f $installed ]] || continue\n\n  if key=$(grep -m1 '^X-Omarchy-Titlebar-Icon=' \"$shipped\") && ! grep -q '^X-Omarchy-Titlebar-Icon=' \"$installed\"; then\n    KEY=$key awk '!done && /^Icon=/ { print; print ENVIRON[\"KEY\"]; done = 1; next } { print }' \"$installed\" >\"$installed.omarchy-migrate\" &&\n      cat \"$installed.omarchy-migrate\" >\"$installed\"\n    rm -f \"$installed.omarchy-migrate\"\n  fi\ndone\n\n# Drawing the icon set puts the logos where titlebars look for them right away,\n# where they would otherwise wait for the next theme switch.\nomarchy-theme-set-icons || true",
+      "bodyTruncated": false,
+      "date": "2026-11-29T14:36:51Z",
+      "description": "Show an agent's logo on its own in the titlebar of its terminal",
+      "file": "1795963011.sh",
+      "lineCount": 23,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1795963011.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1795963011.sh",
+      "timestamp": 1795963011,
+      "touches": [
+        "~/.local/share/applications"
+      ]
+    },
+    {
+      "body": "echo \"Start Chromium browsers that have no profile yet on the system title bar\"\n\n# The earlier switch reached the profiles that existed when it ran. A browser\n# that was installed and never opened, as Chrome is on a fresh install, had\n# none, and made its first on a frame of its own. This gives such a browser a\n# first profile on the system title bar, and switches the ones made since.\n#\n# A running browser writes its own Preferences back when it exits, so one that\n# is open is queued for the next login, which runs before it is open again.\nif ! running=$(omarchy-install-chromium-system-title-bar); then\n  # It names the running browsers when they are why it failed. Failing with\n  # none named is a write that did not go through, which stays pending.\n  [[ -n $running ]] || exit 1\n\n  omarchy-provision-next-boot add omarchy-install-chromium-system-title-bar\n  omarchy-state set reboot-required\nfi",
+      "bodyTruncated": false,
+      "date": "2026-11-29T15:01:13Z",
+      "description": "Start Chromium browsers that have no profile yet on the system title bar",
+      "file": "1795964473.sh",
+      "lineCount": 17,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1795964473.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1795964473.sh",
+      "timestamp": 1795964473,
+      "touches": []
+    },
+    {
+      "body": "echo \"Hide the close button GTK apps and Firefox draw in their own header bar\"\n\n# Leave a layout the user picked alone; only GNOME's default changes.\nif [[ $(gsettings get org.gnome.desktop.wm.preferences button-layout) == \"'appmenu:close'\" ]]; then\n  gsettings set org.gnome.desktop.wm.preferences button-layout \":\"\nfi",
+      "bodyTruncated": false,
+      "date": "2026-11-29T15:59:17Z",
+      "description": "Hide the close button GTK apps and Firefox draw in their own header bar",
+      "file": "1795967957.sh",
+      "lineCount": 6,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1795967957.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1795967957.sh",
+      "timestamp": 1795967957,
+      "touches": []
+    },
+    {
+      "body": "echo \"Generate themed shutdown icon for the current theme\"\n\n[[ ! -f /var/lib/omarchy/login/shutdown.png ]] || exit 0\n\nif [[ ! -x /usr/bin/omarchy-theme-set-splash-colors || ! -x /usr/bin/omarchy-theme-set-splash-icon ]]; then\n  echo \"Waiting for omarchy update with omarchy-theme-set-splash\"\n  exit 75\nfi\n\nomarchy-theme-set-splash",
+      "bodyTruncated": false,
+      "date": "2026-11-29T17:17:09Z",
+      "description": "Generate themed shutdown icon for the current theme",
+      "file": "1795972629.sh",
+      "lineCount": 10,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1795972629.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1795972629.sh",
+      "timestamp": 1795972629,
+      "touches": [
+        "/usr/bin/omarchy-theme-set-splash-colors",
+        "/usr/bin/omarchy-theme-set-splash-icon",
+        "/var/lib/omarchy/login/shutdown.png"
+      ]
+    },
+    {
+      "body": "echo \"Enable nvidia-powerd Dynamic Boost on supported NVIDIA laptops\"\n\nif omarchy-hw-aarch64-n1x || ! omarchy-hw-nvidia-gsp || ! omarchy-battery-present ||\n  ! compgen -G \"/sys/bus/acpi/devices/NVDA0820:*\" >/dev/null; then\n  exit 0\nfi\n\nif [[ ! -f /usr/lib/systemd/system/nvidia-powerd.service ]]; then\n  exit 0\nfi\n\nstate=$(systemctl is-enabled nvidia-powerd.service 2>/dev/null || true)\ncase $state in\n  enabled | enabled-runtime | masked | masked-runtime) exit 0 ;;\nesac\n\nsudo systemctl enable --now nvidia-powerd.service",
+      "bodyTruncated": false,
+      "date": "2026-11-30T15:21:01Z",
+      "description": "Enable nvidia-powerd Dynamic Boost on supported NVIDIA laptops",
+      "file": "1796052061.sh",
+      "lineCount": 17,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796052061.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796052061.sh",
+      "timestamp": 1796052061,
+      "touches": [
+        "/usr/lib/systemd/system/nvidia-powerd.service"
       ]
     }
   ],

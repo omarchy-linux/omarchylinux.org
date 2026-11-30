@@ -893,9 +893,9 @@
       "changedAction": 89,
       "from": 228,
       "fromRecords": 228,
-      "removed": 31,
-      "to": 240,
-      "toRecords": 240
+      "removed": 32,
+      "to": 239,
+      "toRecords": 239
     },
     "note": null,
     "removed": [
@@ -978,6 +978,10 @@
       {
         "chord": "SUPER + L",
         "label": "Toggle workspace layout"
+      },
+      {
+        "chord": "SUPER + P",
+        "label": "Pseudo window"
       },
       {
         "chord": "SUPER + SHIFT + A",
@@ -1136,6 +1140,7 @@
       "omarchy-hw-nvidia-display",
       "omarchy-hw-pci",
       "omarchy-hw-platform",
+      "omarchy-hw-razer",
       "omarchy-hw-software-rendering",
       "omarchy-hw-vm",
       "omarchy-hw-wait-camera-access",
@@ -1152,6 +1157,7 @@
       "omarchy-hyprland-session-lock-stranded",
       "omarchy-hyprland-software-rendering",
       "omarchy-hyprland-window-minimize",
+      "omarchy-hyprland-window-tile",
       "omarchy-hyprland-window-transparency",
       "omarchy-hyprland-workspace-layout-current",
       "omarchy-hyprland-workspace-layout-default",
@@ -1184,6 +1190,7 @@
       "omarchy-install-video-decode",
       "omarchy-kernel",
       "omarchy-language",
+      "omarchy-launch-browser-prewarm",
       "omarchy-launch-files",
       "omarchy-launch-files-cwd",
       "omarchy-launch-manual",
@@ -1207,11 +1214,13 @@
       "omarchy-provision-hardware",
       "omarchy-provision-next-boot",
       "omarchy-realtime-repair",
+      "omarchy-refresh-dock",
       "omarchy-refresh-herdr-app",
       "omarchy-region",
       "omarchy-region-cn",
       "omarchy-region-formats",
       "omarchy-region-global",
+      "omarchy-region-set",
       "omarchy-remove-ai-amp",
       "omarchy-remove-ai-antigravity",
       "omarchy-remove-ai-chatgpt",
@@ -1227,6 +1236,7 @@
       "omarchy-remove-gaming-tools",
       "omarchy-remove-service-microsoft",
       "omarchy-remove-service-ssh-agent",
+      "omarchy-restart-browser",
       "omarchy-rollcall",
       "omarchy-security-functions",
       "omarchy-setup-git",
@@ -1255,9 +1265,11 @@
       "omarchy-theme-set-herdr-machines",
       "omarchy-theme-set-hunk",
       "omarchy-theme-set-icons",
-      "omarchy-theme-set-login",
-      "omarchy-theme-set-login-colors",
+      "omarchy-theme-set-keyboard-razer",
       "omarchy-theme-set-qt",
+      "omarchy-theme-set-splash",
+      "omarchy-theme-set-splash-colors",
+      "omarchy-theme-set-splash-icon",
       "omarchy-toggle-animations",
       "omarchy-toggle-fullscreen-desktop",
       "omarchy-toggle-theme-sync",
@@ -1567,11 +1579,11 @@
         "fields": {
           "args": [
             "",
-            "[back|dwindle|scrolling|floating]"
+            "[back|dwindle|floating|scrolling]"
           ],
           "summary": [
             "Toggle the layout on the current active workspace between dwindle and scrolling",
-            "Cycle the current active workspace through the dwindle, scrolling, and floating layouts, or set one"
+            "Cycle the current active workspace through the dwindle, floating, and scrolling layouts, or set one"
           ]
         },
         "name": "omarchy-hyprland-workspace-layout-toggle"
@@ -2147,11 +2159,11 @@
       }
     ],
     "counts": {
-      "added": 241,
+      "added": 249,
       "changed": 71,
       "from": 444,
       "removed": 20,
-      "to": 665
+      "to": 673
     },
     "removed": [
       "omarchy-install-chromium-google-account",
@@ -2193,17 +2205,16 @@
       "appearance.branding.screensaver.image",
       "appearance.branding.screensaver.text",
       "appearance.dock",
-      "appearance.dock.floating-only",
       "appearance.dock.position",
       "appearance.dock.position.bottom",
       "appearance.dock.position.left",
       "appearance.dock.position.right",
       "appearance.dock.position.top",
-      "appearance.dock.tiling",
       "appearance.dock.visibility",
       "appearance.dock.visibility.always",
       "appearance.dock.visibility.first-app",
       "appearance.dock.visibility.hidden",
+      "appearance.dock.visibility.off",
       "appearance.font",
       "appearance.icons",
       "appearance.theme",
@@ -2371,6 +2382,9 @@
       "setup.network.dns.alidns",
       "setup.network.hostname",
       "setup.region",
+      "setup.region.edition",
+      "setup.region.edition.cn",
+      "setup.region.edition.global",
       "setup.region.formats",
       "setup.region.language",
       "setup.region.timezone",
@@ -2401,9 +2415,11 @@
       "trigger.toggle.notifications-on",
       "trigger.toggle.screensaver-off",
       "trigger.toggle.screensaver-on",
+      "update.config.dock",
       "update.games",
       "update.icons",
-      "update.kernel"
+      "update.kernel",
+      "update.process.browser"
     ],
     "changed": [
       {
@@ -3262,11 +3278,11 @@
       }
     ],
     "counts": {
-      "added": 225,
+      "added": 229,
       "changed": 94,
       "from": 333,
       "removed": 78,
-      "to": 480
+      "to": 484
     },
     "removed": [
       "about",
@@ -3352,9 +3368,9 @@
   "migrations": {
     "counts": {
       "from": 106,
-      "new": 276,
+      "new": 283,
       "removed": 0,
-      "to": 382
+      "to": 389
     },
     "new": [
       {
@@ -4668,6 +4684,11 @@
         "file": "1795791705.sh"
       },
       {
+        "date": "2026-11-27T15:22:57Z",
+        "description": "Install OpenRazer on Razer laptops so the keyboard lighting follows the theme",
+        "file": "1795792977.sh"
+      },
+      {
         "date": "2026-11-27T16:35:52Z",
         "description": "Remove the .NET 9 runtime Omarchy installed for Pinta",
         "file": "1795797352.sh"
@@ -4736,6 +4757,36 @@
         "date": "2026-11-29T12:18:25Z",
         "description": "Restore kernel default proactive memory compaction",
         "file": "1795954705.sh"
+      },
+      {
+        "date": "2026-11-29T14:18:25Z",
+        "description": "Name the HEY and Zoom windows in their launchers, so titlebars show their icons",
+        "file": "1795961905.sh"
+      },
+      {
+        "date": "2026-11-29T14:36:51Z",
+        "description": "Show an agent's logo on its own in the titlebar of its terminal",
+        "file": "1795963011.sh"
+      },
+      {
+        "date": "2026-11-29T15:01:13Z",
+        "description": "Start Chromium browsers that have no profile yet on the system title bar",
+        "file": "1795964473.sh"
+      },
+      {
+        "date": "2026-11-29T15:59:17Z",
+        "description": "Hide the close button GTK apps and Firefox draw in their own header bar",
+        "file": "1795967957.sh"
+      },
+      {
+        "date": "2026-11-29T17:17:09Z",
+        "description": "Generate themed shutdown icon for the current theme",
+        "file": "1795972629.sh"
+      },
+      {
+        "date": "2026-11-30T15:21:01Z",
+        "description": "Enable nvidia-powerd Dynamic Boost on supported NVIDIA laptops",
+        "file": "1796052061.sh"
       }
     ],
     "removed": []

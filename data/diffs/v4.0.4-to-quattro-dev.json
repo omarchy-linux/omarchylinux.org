@@ -1104,6 +1104,7 @@
       "omarchy-cmd-default-browser",
       "omarchy-cmd-editor-mimetypes",
       "omarchy-crash-mute",
+      "omarchy-default-browser-offer-chrome",
       "omarchy-default-browser-switch-to-chrome",
       "omarchy-default-dictation",
       "omarchy-dev-notification-demo",
@@ -1174,6 +1175,7 @@
       "omarchy-input-method",
       "omarchy-install-ai-claude",
       "omarchy-install-ai-cli",
+      "omarchy-install-ai-cli-agy",
       "omarchy-install-ai-herdr",
       "omarchy-install-browser-extensions",
       "omarchy-install-camera",
@@ -1184,6 +1186,7 @@
       "omarchy-install-dictation-hex",
       "omarchy-install-dictation-superwhisper",
       "omarchy-install-dictation-voxtype",
+      "omarchy-install-gaming-epic",
       "omarchy-install-gaming-tools",
       "omarchy-install-service-microsoft",
       "omarchy-install-t3code-app",
@@ -1232,12 +1235,17 @@
       "omarchy-remove-dictation-hex",
       "omarchy-remove-dictation-superwhisper",
       "omarchy-remove-dictation-voxtype",
+      "omarchy-remove-gaming-epic",
       "omarchy-remove-gaming-moonlight",
       "omarchy-remove-gaming-tools",
       "omarchy-remove-service-microsoft",
       "omarchy-remove-service-ssh-agent",
       "omarchy-restart-browser",
       "omarchy-rollcall",
+      "omarchy-runs-browser",
+      "omarchy-runs-dropbox",
+      "omarchy-runs-hyprsunset",
+      "omarchy-runs-tailscale",
       "omarchy-security-functions",
       "omarchy-setup-git",
       "omarchy-setup-hostname",
@@ -1278,6 +1286,7 @@
       "omarchy-update-boot-splash",
       "omarchy-update-pacman",
       "omarchy-update-qualcomm-device-trees",
+      "omarchy-update-secure-bootloader",
       "omarchy-webapp-window-class",
       "omarchy-windows-key"
     ],
@@ -2159,15 +2168,17 @@
       }
     ],
     "counts": {
-      "added": 249,
+      "added": 258,
       "changed": 71,
       "from": 444,
-      "removed": 20,
-      "to": 673
+      "removed": 22,
+      "to": 680
     },
     "removed": [
       "omarchy-install-chromium-google-account",
       "omarchy-install-service-spotify",
+      "omarchy-installed-service-dropbox",
+      "omarchy-installed-service-tailscale",
       "omarchy-launch-config-editor",
       "omarchy-plymouth-current",
       "omarchy-plymouth-list",
@@ -2205,6 +2216,9 @@
       "appearance.branding.screensaver.image",
       "appearance.branding.screensaver.text",
       "appearance.dock",
+      "appearance.dock.backdrop",
+      "appearance.dock.backdrop.off",
+      "appearance.dock.backdrop.on",
       "appearance.dock.position",
       "appearance.dock.position.bottom",
       "appearance.dock.position.left",
@@ -2307,6 +2321,7 @@
       "install.cli.github",
       "install.cli.hey",
       "install.cli.hunk",
+      "install.gaming.epic",
       "install.gaming.moonlight",
       "install.gaming.tools",
       "install.gaming.vibes",
@@ -2315,6 +2330,7 @@
       "install.service.notion",
       "install.service.slack",
       "install.service.wechat",
+      "install.style.font.maple",
       "install.style.icons",
       "remove.ai.cli",
       "remove.ai.cli.amp",
@@ -2361,6 +2377,7 @@
       "remove.dictation.superwhisper",
       "remove.dictation.voxtype",
       "remove.factory-reset",
+      "remove.gaming.epic",
       "remove.gaming.moonlight",
       "remove.gaming.tools",
       "remove.gaming.vibes",
@@ -2415,6 +2432,7 @@
       "trigger.toggle.notifications-on",
       "trigger.toggle.screensaver-off",
       "trigger.toggle.screensaver-on",
+      "update.bootloader",
       "update.config.dock",
       "update.games",
       "update.icons",
@@ -2730,6 +2748,10 @@
       },
       {
         "fields": {
+          "label": [
+            "Heroic (Epic Games)",
+            "Heroic Launcher"
+          ],
           "when": [
             "! omarchy-pkg-present heroic-games-launcher-bin",
             "omarchy-hw-x86"
@@ -2965,6 +2987,15 @@
           ]
         },
         "id": "remove.dictation"
+      },
+      {
+        "fields": {
+          "label": [
+            "Heroic (Epic Games)",
+            "Heroic Launcher"
+          ]
+        },
+        "id": "remove.gaming.heroic"
       },
       {
         "fields": {
@@ -3278,11 +3309,11 @@
       }
     ],
     "counts": {
-      "added": 229,
-      "changed": 94,
+      "added": 236,
+      "changed": 95,
       "from": 333,
       "removed": 78,
-      "to": 484
+      "to": 491
     },
     "removed": [
       "about",
@@ -3368,9 +3399,9 @@
   "migrations": {
     "counts": {
       "from": 106,
-      "new": 283,
+      "new": 296,
       "removed": 0,
-      "to": 389
+      "to": 402
     },
     "new": [
       {
@@ -4704,6 +4735,11 @@
         "file": "1795805414.sh"
       },
       {
+        "date": "2026-11-27T19:55:57Z",
+        "description": "Enable Panel Self Refresh on the Microsoft Surface Pro 11 OLED",
+        "file": "1795809357.sh"
+      },
+      {
         "date": "2026-11-27T22:32:02Z",
         "description": "Switch machines on linux-omarchy from v4l2loopback-dkms to prebuilt linux-omarchy-v4l2loopback",
         "file": "1795818722.sh"
@@ -4745,7 +4781,7 @@
       },
       {
         "date": "2026-11-29T09:35:06Z",
-        "description": "Enable cpuidle TEO governor and cap NVMe APST wake latency",
+        "description": "Cap NVMe APST wake latency",
         "file": "1795944906.sh"
       },
       {
@@ -4784,9 +4820,69 @@
         "file": "1795972629.sh"
       },
       {
+        "date": "2026-11-29T21:10:13Z",
+        "description": "Put the MacBookPro16,1's panel on the Intel GPU at boot to avoid a hang after login",
+        "file": "1795986613.sh"
+      },
+      {
         "date": "2026-11-30T15:21:01Z",
         "description": "Enable nvidia-powerd Dynamic Boost on supported NVIDIA laptops",
         "file": "1796052061.sh"
+      },
+      {
+        "date": "2026-11-30T16:21:48Z",
+        "description": "Restore the last session in Chromium-family browsers by default",
+        "file": "1796055708.sh"
+      },
+      {
+        "date": "2026-11-30T18:48:22Z",
+        "description": "Remove agent launchers left for agents that are not installed",
+        "file": "1796064502.sh"
+      },
+      {
+        "date": "2026-11-30T19:33:14Z",
+        "description": "Remove cpuidle.governor=teo from boot entries",
+        "file": "1796067194.sh"
+      },
+      {
+        "date": "2026-11-30T20:01:50Z",
+        "description": "Move the dock to the right when the bar is at the bottom",
+        "file": "1796068910.sh"
+      },
+      {
+        "date": "2026-11-30T20:01:51Z",
+        "description": "Hide the dock until the pointer reaches its edge, unless workspaces float by default",
+        "file": "1796068911.sh"
+      },
+      {
+        "date": "2026-12-01T10:34:41Z",
+        "description": "Show the terminal prompt and cursor in Foot's titlebar",
+        "file": "1796121281.sh"
+      },
+      {
+        "date": "2026-12-01T11:05:40Z",
+        "description": "Show an unframed pulse icon in Activity Monitor's titlebar",
+        "file": "1796123140.sh"
+      },
+      {
+        "date": "2026-12-01T11:30:12Z",
+        "description": "Draw icon-set icons for local models and desktop AI apps",
+        "file": "1796124612.sh"
+      },
+      {
+        "date": "2026-12-01T11:58:46Z",
+        "description": "Redrawing app icons for newly added default and optional app icons",
+        "file": "1796126326.sh"
+      },
+      {
+        "date": "2026-12-01T12:30:15Z",
+        "description": "Enable alternate-screen rendering by default for Antigravity CLI",
+        "file": "1796128215.sh"
+      },
+      {
+        "date": "2026-12-01T22:19:54Z",
+        "description": "Play the Omarchy welcome tune the first time cliamp opens",
+        "file": "1796163594.sh"
       }
     ],
     "removed": []

@@ -1,5 +1,5 @@
 {
-  "count": 389,
+  "count": 402,
   "generatedFrom": "data/source/quattro-dev/migrations",
   "migrations": [
     {
@@ -5489,7 +5489,7 @@
       "date": "2026-11-23T13:43:03Z",
       "description": "Install coding agents and CLI tools as packages instead of mise tools",
       "file": "1795441383.sh",
-      "lineCount": 130,
+      "lineCount": 140,
       "packagesAdded": [],
       "packagesRemoved": [],
       "path": "migrations/1795441383.sh",
@@ -5636,12 +5636,12 @@
       ]
     },
     {
-      "body": "echo \"Offer to switch the default browser from Chromium to Google Chrome\"\n\n[[ $(omarchy-cmd-default-browser) == \"chromium.desktop\" ]] || exit 0\n\n# An update from a TTY or SSH has no desktop to show the offer on, so keep it\n# pending for the next graphical login without stopping the update.\nif ! omarchy-default-browser-switch-to-chrome --offer; then\n  echo \"No desktop to offer the switch on yet; it will be offered at the next login\"\n  exit 75\nfi",
+      "body": "echo \"Offer to switch the default browser from Chromium to Google Chrome\"\n\n[[ $(omarchy-cmd-default-browser) == \"chromium.desktop\" ]] || exit 0\n\n# The update that brings this ends by asking for a reboot, and an offer shown\n# now competes with that prompt. Make it at the next login instead, which also\n# covers an update run from a TTY or over SSH.\nomarchy-provision-next-boot add omarchy-default-browser-offer-chrome",
       "bodyTruncated": false,
       "date": "2026-11-25T10:26:16Z",
       "description": "Offer to switch the default browser from Chromium to Google Chrome",
       "file": "1795602376.sh",
-      "lineCount": 10,
+      "lineCount": 8,
       "packagesAdded": [],
       "packagesRemoved": [],
       "path": "migrations/1795602376.sh",
@@ -6177,14 +6177,13 @@
       "touches": []
     },
     {
-      "body": "echo \"Install OpenRazer on Razer laptops so the keyboard lighting follows the theme\"\n\nomarchy-hw-razer && omarchy-pkg-present linux-omarchy || exit 0\n\n# The modules only install next to the kernel they were built with.\ninstalled=$(pacman -Q linux-omarchy | cut -d' ' -f2)\noffered=$(LC_ALL=C pacman -Si linux-omarchy-openrazer 2>/dev/null | awk '/^Version/ { print $3 }' || true)\n\nif [[ $offered != \"$installed\" ]] || ! pacman -Si openrazer-driver &>/dev/null; then\n  echo \"Waiting for linux-omarchy-openrazer $installed to reach this machine's packages\"\n  exit 75\nfi\n\nsudo env PATH=\"$PATH\" OMARCHY_PATH=\"$OMARCHY_PATH\" OMARCHY_INSTALL_USER=\"$USER\" bash -euo pipefail -c '\n  source \"$OMARCHY_PATH/install/hardware/razer.sh\"\n'\n\n# Only lands now if this session already holds the group; otherwise at the first theme change after a reboot.\nomarchy-theme-set-keyboard-razer",
+      "body": "echo \"Install OpenRazer on Razer laptops so the keyboard lighting follows the theme\"\n\nomarchy-hw-razer && omarchy-pkg-present linux-omarchy || exit 0\n\n# The modules only install next to the kernel they were built with.\ninstalled=$(pacman -Q linux-omarchy | cut -d' ' -f2)\noffered=$(pacman -Si linux-omarchy-openrazer 2>/dev/null | grep -o 'linux-omarchy=[^ ]*' || true)\n\nif [[ $offered != \"linux-omarchy=$installed\" ]] || ! pacman -Si openrazer-driver &>/dev/null; then\n  echo \"Waiting for linux-omarchy-openrazer $installed to reach this machine's packages\"\n  exit 75\nfi\n\nsudo env PATH=\"$PATH\" OMARCHY_PATH=\"$OMARCHY_PATH\" OMARCHY_INSTALL_USER=\"$USER\" bash -euo pipefail -c '\n  source \"$OMARCHY_PATH/install/hardware/razer.sh\"\n'\n\n# Only lands now if this session already holds the group; otherwise at the first theme change after a reboot.\nomarchy-theme-set-keyboard-razer",
       "bodyTruncated": false,
       "date": "2026-11-27T15:22:57Z",
       "description": "Install OpenRazer on Razer laptops so the keyboard lighting follows the theme",
       "file": "1795792977.sh",
       "lineCount": 19,
       "packagesAdded": [
-        "linux-omarchy-openrazer",
         "openrazer-driver"
       ],
       "packagesRemoved": [],
@@ -6243,6 +6242,22 @@
       "timestamp": 1795805414,
       "touches": [
         "/usr/lib/modules"
+      ]
+    },
+    {
+      "body": "echo \"Enable Panel Self Refresh on the Microsoft Surface Pro 11 OLED\"\n\n# See install/hardware/microsoft/fix-surface-pro-11-boot.sh. Adds\n# msm.psr_enabled=1 to the surface-pro-11 boot drop-in and rebuilds the boot\n# image once per machine.\nrebuild_marker=\"${OMARCHY_LIMINE_REBUILD_MARKER:-/var/lib/omarchy/migrations/1795809357}\"\n\nsoc_id=/sys/devices/soc0/soc_id\n\n# The SoC check keeps out an LCD (X Plus, SoC 615) install still running the\n# OLED tree before the reboot that moves it to its own.\nif ! omarchy-hw-aarch64-qualcomm || ! omarchy-hw-match-device-tree microsoft,denali-oled ||\n  [[ ! -r $soc_id || $(<\"$soc_id\") == \"615\" ]]; then\n  exit 0\nfi\n\nsudo env PATH=\"$PATH\" OMARCHY_PATH=\"$OMARCHY_PATH\" bash -euo pipefail -c '\n  source \"$OMARCHY_PATH/install/hardware/microsoft/fix-surface-pro-11-boot.sh\"\n'\n\nif [[ ! -e $rebuild_marker ]]; then\n  if ! sudo omarchy-boot-rebuild; then\n    echo \"A boot image was not rebuilt. Fix the error above, then run omarchy-migrate again before rebooting.\" >&2\n    exit 1\n  fi\n\n  sudo install -Dm644 /dev/null \"$rebuild_marker\"\n  omarchy-state set reboot-required\nfi",
+      "bodyTruncated": false,
+      "date": "2026-11-27T19:55:57Z",
+      "description": "Enable Panel Self Refresh on the Microsoft Surface Pro 11 OLED",
+      "file": "1795809357.sh",
+      "lineCount": 29,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1795809357.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1795809357.sh",
+      "timestamp": 1795809357,
+      "touches": [
+        "/var/lib/omarchy/migrations/1795809357"
       ]
     },
     {
@@ -6393,20 +6408,19 @@
       ]
     },
     {
-      "body": "echo \"Enable cpuidle TEO governor and cap NVMe APST wake latency\"\n\nnvme_rule=/etc/udev/rules.d/60-omarchy-nvme-tuning.rules\nrebuild_marker=/var/lib/omarchy/migrations/1795944906-boot\n\nif [[ ! -r $nvme_rule ]]; then\n  echo \"Waiting for omarchy-settings to ship $nvme_rule\"\n  exit 75\nfi\n\nif grep -qx 100000 /sys/class/nvme/nvme*/power/pm_qos_latency_tolerance_us 2>/dev/null; then\n  sudo udevadm control --reload\n  sudo udevadm trigger --subsystem-match=nvme --action=change\nfi\n\nbackends=$(omarchy-boot-backend --managed 2>/dev/null || true)\nif [[ ! -e $rebuild_marker && -n $backends && $backends != \"none\" ]] &&\n  ! grep -Eq '(^|[[:space:]])cpuidle\\.governor=' /proc/cmdline; then\n  if ! sudo omarchy-boot-rebuild; then\n    echo \"A boot image was not rebuilt. Fix the error above, then run omarchy-migrate again before rebooting.\" >&2\n    exit 1\n  fi\n  sudo install -Dm644 /dev/null \"$rebuild_marker\"\n  omarchy-state set reboot-required\nfi",
+      "body": "echo \"Cap NVMe APST wake latency\"\n\nnvme_rule=/etc/udev/rules.d/60-omarchy-nvme-tuning.rules\n\nif [[ ! -r $nvme_rule ]]; then\n  echo \"Waiting for omarchy-settings to ship $nvme_rule\"\n  exit 75\nfi\n\nif grep -qx 100000 /sys/class/nvme/nvme*/power/pm_qos_latency_tolerance_us 2>/dev/null; then\n  sudo udevadm control --reload\n  sudo udevadm trigger --subsystem-match=nvme --action=change\nfi",
       "bodyTruncated": false,
       "date": "2026-11-29T09:35:06Z",
-      "description": "Enable cpuidle TEO governor and cap NVMe APST wake latency",
+      "description": "Cap NVMe APST wake latency",
       "file": "1795944906.sh",
-      "lineCount": 25,
+      "lineCount": 13,
       "packagesAdded": [],
       "packagesRemoved": [],
       "path": "migrations/1795944906.sh",
       "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1795944906.sh",
       "timestamp": 1795944906,
       "touches": [
-        "/etc/udev/rules.d/60-omarchy-nvme-tuning.rules",
-        "/var/lib/omarchy/migrations/1795944906-boot"
+        "/etc/udev/rules.d/60-omarchy-nvme-tuning.rules"
       ]
     },
     {
@@ -6521,6 +6535,22 @@
       ]
     },
     {
+      "body": "echo \"Put the MacBookPro16,1's panel on the Intel GPU at boot to avoid a hang after login\"\n\n# See install/hardware/apple/fix-mbp16-1-gpu-order.sh. The kernel parameter,\n# the initramfs modules and the softdep only take effect together once the boot\n# image is rebuilt, so the done marker goes down after the rebuild: a failed\n# rebuild leaves this pending and the next run repeats both. The leaf rewrites\n# its own files rather than adding to them, so a repeat never doubles the\n# parameter. The marker is machine-wide, so a second user's run does nothing.\ndone_marker=/var/lib/omarchy/migrations/1795986613-done\n\nif [[ -e $done_marker ]] || ! omarchy-hw-match \"MacBookPro16,1\"; then\n  exit 0\nfi\n\nsudo env PATH=\"$PATH\" OMARCHY_PATH=\"$OMARCHY_PATH\" \\\n  bash -euo pipefail \"$OMARCHY_PATH/install/hardware/apple/fix-mbp16-1-gpu-order.sh\"\n\nif ! sudo omarchy-boot-rebuild; then\n  echo \"A boot image was not rebuilt. Fix the error above, then run omarchy-migrate again before rebooting.\" >&2\n  exit 1\nfi\n\nomarchy-state set reboot-required\nsudo install -Dm644 /dev/null \"$done_marker\"",
+      "bodyTruncated": false,
+      "date": "2026-11-29T21:10:13Z",
+      "description": "Put the MacBookPro16,1's panel on the Intel GPU at boot to avoid a hang after login",
+      "file": "1795986613.sh",
+      "lineCount": 24,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1795986613.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1795986613.sh",
+      "timestamp": 1795986613,
+      "touches": [
+        "/var/lib/omarchy/migrations/1795986613-done"
+      ]
+    },
+    {
       "body": "echo \"Enable nvidia-powerd Dynamic Boost on supported NVIDIA laptops\"\n\nif omarchy-hw-aarch64-n1x || ! omarchy-hw-nvidia-gsp || ! omarchy-battery-present ||\n  ! compgen -G \"/sys/bus/acpi/devices/NVDA0820:*\" >/dev/null; then\n  exit 0\nfi\n\nif [[ ! -f /usr/lib/systemd/system/nvidia-powerd.service ]]; then\n  exit 0\nfi\n\nstate=$(systemctl is-enabled nvidia-powerd.service 2>/dev/null || true)\ncase $state in\n  enabled | enabled-runtime | masked | masked-runtime) exit 0 ;;\nesac\n\nsudo systemctl enable --now nvidia-powerd.service",
       "bodyTruncated": false,
       "date": "2026-11-30T15:21:01Z",
@@ -6534,6 +6564,177 @@
       "timestamp": 1796052061,
       "touches": [
         "/usr/lib/systemd/system/nvidia-powerd.service"
+      ]
+    },
+    {
+      "body": "echo \"Restore the last session in Chromium-family browsers by default\"\n\nsource \"$OMARCHY_PATH/install/helpers/browser-policy.sh\"\n\nfor dir in \"${BROWSER_POLICY_MANAGED_DIRS[@]}\"; do\n  browser_policy_dir_hardened \"$dir\" && browser_policy_parents_hardened \"$dir\" || continue\n  browser_policy_install_recommended \"$dir\"\ndone",
+      "bodyTruncated": false,
+      "date": "2026-11-30T16:21:48Z",
+      "description": "Restore the last session in Chromium-family browsers by default",
+      "file": "1796055708.sh",
+      "lineCount": 8,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796055708.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796055708.sh",
+      "timestamp": 1796055708,
+      "touches": []
+    },
+    {
+      "body": "echo \"Remove agent launchers left for agents that are not installed\"\n\n# 1794931275 gave a launcher to every agent found on PATH. Coming from 4.5 it\n# ran while Omarchy's lazy mise shims still put every declared agent there, and\n# 1795441383 then installed only the agents in use. The rest kept a launcher\n# that installs the agent with no prompt when clicked, so those go.\napplications=\"$HOME/.local/share/applications\"\nremoved=false\n\n# The upgrade from Omarchy 3 runs migrations without mise's shims on PATH, and\n# an agent the user's own mise config installs is found only there.\nPATH=\"$PATH:${MISE_SHIMS_DIR:-${MISE_DATA_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/mise}/shims}\"\n\nfor launcher in \"$applications\"/omarchy-agent-*.desktop; do\n  [[ -f $launcher && ! -L $launcher ]] || continue\n  agent=${launcher##*/omarchy-agent-}\n  agent=${agent%.desktop}\n  # Only an unchanged copy of Omarchy's launcher goes. One the user edited, to\n  # run the agent in a container say, is theirs.\n  cmp -s \"$launcher\" \"$OMARCHY_PATH/default/applications/omarchy-agent-$agent.desktop\" || continue\n  omarchy-default-agent --installed \"$agent\" 2>/dev/null && continue\n  rm -f \"$launcher\"\n  removed=true\ndone\n\nif $removed; then\n  update-desktop-database \"$applications\" 2>/dev/null || true\nfi",
+      "bodyTruncated": false,
+      "date": "2026-11-30T18:48:22Z",
+      "description": "Remove agent launchers left for agents that are not installed",
+      "file": "1796064502.sh",
+      "lineCount": 28,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796064502.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796064502.sh",
+      "timestamp": 1796064502,
+      "touches": [
+        "~/.local/share",
+        "~/.local/share/applications"
+      ]
+    },
+    {
+      "body": "echo \"Remove cpuidle.governor=teo from boot entries\"\n\ndefaults_conf=/etc/limine-entry-tool.d/omarchy-defaults.conf\nold_marker=/var/lib/omarchy/migrations/1795944906-boot\nrebuild_marker=/var/lib/omarchy/migrations/1796067194-boot\n\n[[ ! -e $rebuild_marker ]] || exit 0\n\nbackends=$(omarchy-boot-backend --managed 2>/dev/null || true)\n[[ -n $backends && $backends != \"none\" ]] || exit 0\n\nneeds_rebuild=false\nif [[ -e $old_marker ]]; then\n  needs_rebuild=true\nelif [[ -r /proc/cmdline ]] && grep -Eq '(^|[[:space:]])cpuidle\\.governor=teo([[:space:]]|$)' /proc/cmdline; then\n  needs_rebuild=true\nfi\n\n[[ $needs_rebuild == \"true\" ]] || exit 0\n\nif grep -qx 'limine' <<<\"$backends\" && [[ -r $defaults_conf ]] && grep -Fq 'cpuidle.governor=teo' \"$defaults_conf\"; then\n  echo \"Waiting for omarchy-settings to remove cpuidle.governor=teo from $defaults_conf\"\n  exit 75\nfi\n\nif ! sudo omarchy-boot-rebuild; then\n  echo \"A boot image was not rebuilt. Fix the error above, then run omarchy-migrate again before rebooting.\" >&2\n  exit 1\nfi\n\nsudo install -Dm644 /dev/null \"$rebuild_marker\"\nomarchy-state set reboot-required",
+      "bodyTruncated": false,
+      "date": "2026-11-30T19:33:14Z",
+      "description": "Remove cpuidle.governor=teo from boot entries",
+      "file": "1796067194.sh",
+      "lineCount": 32,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796067194.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796067194.sh",
+      "timestamp": 1796067194,
+      "touches": [
+        "/etc/limine-entry-tool.d/omarchy-defaults.conf",
+        "/var/lib/omarchy/migrations/1795944906-boot",
+        "/var/lib/omarchy/migrations/1796067194-boot"
+      ]
+    },
+    {
+      "body": "echo \"Move the dock to the right when the bar is at the bottom\"\n\n# The dock now shows on every workspace, and on the bar's edge it stacks on top\n# of the bar, so a bar moved to the bottom sends the dock to the right. A\n# shell.json that can't be read fails here, leaving the migration pending.\nbar_position=$(omarchy-bar position)\ndock_position=$(omarchy-dock position)\n[[ $bar_position == \"bottom\" && $dock_position == \"bottom\" ]] || exit 0\n\nomarchy-dock position right",
+      "bodyTruncated": false,
+      "date": "2026-11-30T20:01:50Z",
+      "description": "Move the dock to the right when the bar is at the bottom",
+      "file": "1796068910.sh",
+      "lineCount": 10,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796068910.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796068910.sh",
+      "timestamp": 1796068910,
+      "touches": []
+    },
+    {
+      "body": "echo \"Hide the dock until the pointer reaches its edge, unless workspaces float by default\"\n\n# The dock only used to show on floating workspaces, so a desktop that tiles by\n# default never had one in the way. It now shows on every workspace, so there\n# it stays hidden, and a desktop that floats by default keeps it out until the\n# first app opens. A visibility already chosen stays, as does autohide, which\n# the dock reads as hidden.\nconfig_file=\"$HOME/.config/omarchy/shell.json\"\nif [[ -s $config_file ]] && jq -e '.dock.visibility != null or .dock.autohide == true' \"$config_file\" >/dev/null 2>&1; then\n  exit 0\nfi\n\nif [[ $(omarchy-hyprland-workspace-layout-default) == \"floating\" ]]; then\n  omarchy-dock visibility first-app\nelse\n  omarchy-dock visibility hidden\nfi",
+      "bodyTruncated": false,
+      "date": "2026-11-30T20:01:51Z",
+      "description": "Hide the dock until the pointer reaches its edge, unless workspaces float by default",
+      "file": "1796068911.sh",
+      "lineCount": 17,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796068911.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796068911.sh",
+      "timestamp": 1796068911,
+      "touches": [
+        "~/.config/omarchy/shell.json"
+      ]
+    },
+    {
+      "body": "echo \"Show the terminal prompt and cursor in Foot's titlebar\"\n\n# Foot's launcher icon is its footprint inside a terminal window, which on the\n# titlebar of a terminal is a window inside a window. The shipped launcher now\n# names the unframed terminal prompt and cursor for titlebars; an existing\n# install's copy gets the same line unless it already sets one.\nshipped=$OMARCHY_PATH/applications/foot.desktop\ninstalled=$HOME/.local/share/applications/foot.desktop\n\nif [[ -f $installed ]] && key=$(grep -m1 '^X-Omarchy-Titlebar-Icon=' \"$shipped\") && ! grep -q '^X-Omarchy-Titlebar-Icon=' \"$installed\"; then\n  KEY=$key awk '!done && /^Icon=/ { print; print ENVIRON[\"KEY\"]; done = 1; next } { print }' \"$installed\" >\"$installed.omarchy-migrate\" &&\n    cat \"$installed.omarchy-migrate\" >\"$installed\"\n  rm -f \"$installed.omarchy-migrate\"\nfi\n\n# Drawing the icon set puts the unframed terminal icon where titlebars look for\n# it right away, where it would otherwise wait for the next theme switch.\nomarchy-theme-set-icons || true",
+      "bodyTruncated": false,
+      "date": "2026-12-01T10:34:41Z",
+      "description": "Show the terminal prompt and cursor in Foot's titlebar",
+      "file": "1796121281.sh",
+      "lineCount": 18,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796121281.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796121281.sh",
+      "timestamp": 1796121281,
+      "touches": [
+        "~/.local/share/applications/foot.desktop"
+      ]
+    },
+    {
+      "body": "echo \"Show an unframed pulse icon in Activity Monitor's titlebar\"\n\n# Activity Monitor's launcher icon is a full btop dashboard inside a terminal\n# window, which reads as cramped on a titlebar. The shipped launcher now names\n# an unframed pulse icon for titlebars; an existing install's copy gets the\n# same line unless it already sets one.\nshipped=\"$OMARCHY_PATH/applications/Activity Monitor.desktop\"\ninstalled=\"$HOME/.local/share/applications/Activity Monitor.desktop\"\n\nif [[ -f $installed ]] && key=$(grep -m1 '^X-Omarchy-Titlebar-Icon=' \"$shipped\") && ! grep -q '^X-Omarchy-Titlebar-Icon=' \"$installed\"; then\n  KEY=$key awk '!done && /^Icon=/ { print; print ENVIRON[\"KEY\"]; done = 1; next } { print }' \"$installed\" >\"$installed.omarchy-migrate\" &&\n    cat \"$installed.omarchy-migrate\" >\"$installed\"\n  rm -f \"$installed.omarchy-migrate\"\nfi\n\n# Drawing the icon set puts the unframed pulse icon where titlebars look for it\n# right away, where it would otherwise wait for the next theme switch.\nomarchy-theme-set-icons || true",
+      "bodyTruncated": false,
+      "date": "2026-12-01T11:05:40Z",
+      "description": "Show an unframed pulse icon in Activity Monitor's titlebar",
+      "file": "1796123140.sh",
+      "lineCount": 18,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796123140.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796123140.sh",
+      "timestamp": 1796123140,
+      "touches": [
+        "~/.local/share/applications/Activity"
+      ]
+    },
+    {
+      "body": "echo \"Draw icon-set icons for local models and desktop AI apps\"\n\n# Earlier runs of omarchy-models-launchers wrote regular fallback SVGs straight\n# into the user's hicolor icon directory, which kept omarchy-theme-set-icons\n# from linking the active icon set's themed icons over them. Clear only the\n# dark tiles omarchy-models-launchers generated, leaving any user-drawn SVG.\nicons_dir=\"${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor/scalable/apps\"\nshopt -s nullglob\nfor icon in \"$icons_dir\"/omarchy-models-*.svg; do\n  [[ -f $icon && ! -L $icon ]] || continue\n  if grep -q '<rect x=\"32\" y=\"32\" width=\"448\" height=\"448\" rx=\"104\" fill=\"#16161e\"' \"$icon\"; then\n    rm -f \"$icon\"\n  fi\ndone\n\n# Render the new local-model and desktop AI app icons right away, then refresh\n# any existing local-model launchers so they pick up X-Omarchy-Titlebar-Icon\n# and seed fallback tiles for the Original icon set.\nomarchy-theme-set-icons || true\nlaunchers=(\"${XDG_DATA_HOME:-$HOME/.local/share}/applications\"/omarchy-models-*.desktop)\nif (( ${#launchers[@]} > 0 )); then\n  omarchy-models-launchers || true\nfi",
+      "bodyTruncated": false,
+      "date": "2026-12-01T11:30:12Z",
+      "description": "Draw icon-set icons for local models and desktop AI apps",
+      "file": "1796124612.sh",
+      "lineCount": 23,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796124612.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796124612.sh",
+      "timestamp": 1796124612,
+      "touches": [
+        "~/.local/share"
+      ]
+    },
+    {
+      "body": "echo \"Redrawing app icons for newly added default and optional app icons\"\n\nomarchy-theme-set-icons",
+      "bodyTruncated": false,
+      "date": "2026-12-01T11:58:46Z",
+      "description": "Redrawing app icons for newly added default and optional app icons",
+      "file": "1796126326.sh",
+      "lineCount": 3,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796126326.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796126326.sh",
+      "timestamp": 1796126326,
+      "touches": []
+    },
+    {
+      "body": "echo \"Enable alternate-screen rendering by default for Antigravity CLI\"\n\n# Inline rendering clears and replays scrollback on window resize, flashing\n# blank when tiled windows open or close beside agy. Re-running its installer\n# when agy is already present skips package installation and fills in\n# altScreenMode without overwriting a choice the user made.\nif omarchy-install-ai-cli --check agy; then\n  omarchy-install-ai-cli-agy\nfi",
+      "bodyTruncated": false,
+      "date": "2026-12-01T12:30:15Z",
+      "description": "Enable alternate-screen rendering by default for Antigravity CLI",
+      "file": "1796128215.sh",
+      "lineCount": 9,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796128215.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796128215.sh",
+      "timestamp": 1796128215,
+      "touches": []
+    },
+    {
+      "body": "echo \"Play the Omarchy welcome tune the first time cliamp opens\"\n\nomarchy-cmd-present cliamp || exit 0\n\n# cliamp makes its config directory on its first launch, so one that is\n# missing means cliamp was never opened. Anyone who has opened it is left alone.\nconfig_dir=\"${XDG_CONFIG_HOME:-$HOME/.config}/cliamp\"\n[[ ! -e $config_dir && ! -L $config_dir ]] || exit 0\n\nshipped=\"$OMARCHY_PATH/config/cliamp/config.toml\"\nif [[ ! -f $shipped ]]; then\n  echo \"Waiting for omarchy-settings to ship $shipped\"\n  exit 75\nfi\n\n# Staged and renamed into place, so an interrupted run never leaves a directory\n# that the next run would read as cliamp having been opened.\nmkdir -p \"${config_dir%/*}\"\nstaging=$(mktemp -d \"${config_dir%/*}/.cliamp.XXXXXX\")\nif ! cp \"$shipped\" \"$staging/config.toml\" || ! chmod 755 \"$staging\" || ! mv -T \"$staging\" \"$config_dir\"; then\n  rm -rf \"$staging\"\n  exit 1\nfi",
+      "bodyTruncated": false,
+      "date": "2026-12-01T22:19:54Z",
+      "description": "Play the Omarchy welcome tune the first time cliamp opens",
+      "file": "1796163594.sh",
+      "lineCount": 23,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796163594.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796163594.sh",
+      "timestamp": 1796163594,
+      "touches": [
+        "~/.config"
       ]
     }
   ],

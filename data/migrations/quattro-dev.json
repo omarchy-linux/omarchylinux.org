@@ -1,5 +1,5 @@
 {
-  "count": 402,
+  "count": 412,
   "generatedFrom": "data/source/quattro-dev/migrations",
   "migrations": [
     {
@@ -4911,12 +4911,12 @@
       ]
     },
     {
-      "body": "echo \"Take the T2 Mac packages from the Omarchy repository\"\n\n# Omarchy builds linux-t2 and the T2 support packages in its own repository\n# now, so the extra repository T2 installs used to add is no longer needed.\n# Done once per machine; other users find the marker.\nmarker=\"${OMARCHY_T2_REPO_MARKER:-/var/lib/omarchy/migrations/1794859637}\"\n[[ ! -e $marker ]] || exit 0\n\npacman_conf=/etc/pacman.conf\nold_repo=arch-mact2\nt2_packages=(linux-t2 linux-t2-headers apple-t2-audio-config apple-bcm-firmware-fetcher t2fanrd)\n\nrepos=$(pacman-conf --repo-list)\ngrep -qx \"$old_repo\" <<<\"$repos\" || exit 0\n\n# Every installed T2 package must come from [omarchy]. Reinstall them from\n# there by name first, while the old repository is still configured, so a\n# failed transaction leaves this migration pending with nothing removed.\ntargets=()\nfor pkg in \"${t2_packages[@]}\"; do\n  pacman -Q -- \"$pkg\" &>/dev/null || continue\n  if ! pacman -Si \"omarchy/$pkg\" &>/dev/null; then\n    echo \"omarchy/$pkg is not available on this channel yet; leaving the $old_repo repository in place\" >&2\n    exit 1\n  fi\n  targets+=(\"omarchy/$pkg\")\ndone\nif (( ${#targets[@]} )); then\n  sudo pacman -S --noconfirm \"${targets[@]}\"\nfi\n\n# Drop the section the way pacman reads headers: trimmed of whitespace and\n# carriage returns, a line in brackets starts a section.\nnew_conf=$(sudo mktemp /etc/pacman.conf.XXXXXX)\nsudo chmod 644 \"$new_conf\"\nsudo awk -v drop=\"[$old_repo]\" '\n  { header = $0; gsub(/^[[:space:]]+|[[:space:]]+$/, \"\", header) }\n  header ~ /^\\[.*\\]$/ { skip = (header == drop) }\n  !skip\n' \"$pacman_conf\" | sudo tee \"$new_conf\" >/dev/null",
+      "body": "echo \"Take the T2 Mac packages from the Omarchy repository\"\n\n# Omarchy builds linux-t2 and the T2 support packages in its own repository\n# now, so the extra repository T2 installs used to add is no longer needed.\n# Done once per machine; other users find the marker.\nmarker=\"${OMARCHY_T2_REPO_MARKER:-/var/lib/omarchy/migrations/1794859637}\"\n[[ ! -e $marker ]] || exit 0\n\npacman_conf=/etc/pacman.conf\nold_repo=arch-mact2\nt2_packages=(linux-t2 linux-t2-headers apple-t2-audio-config apple-bcm-firmware-fetcher t2fanrd)\n\nrepos=$(pacman-conf --repo-list)\ngrep -qx \"$old_repo\" <<<\"$repos\" || exit 0\n\n# Every installed T2 package must come from [omarchy]. Reinstall them from\n# there by name first, while the old repository is still configured, so a\n# failed transaction leaves this migration pending with nothing removed.\ntargets=()\nfor pkg in \"${t2_packages[@]}\"; do\n  # pacman -Q also answers for a package that only provides the name, like\n  # t2bce_audio-alsa-ucm-conf for apple-t2-audio-config; leave those alone.\n  [[ $(pacman -Qq -- \"$pkg\" 2>/dev/null) == \"$pkg\" ]] || continue\n  if ! pacman -Si \"omarchy/$pkg\" &>/dev/null; then\n    echo \"omarchy/$pkg is not available on this channel yet; leaving the $old_repo repository in place\" >&2\n    exit 1\n  fi\n  targets+=(\"omarchy/$pkg\")\ndone\nif (( ${#targets[@]} )); then\n  sudo pacman -S --noconfirm \"${targets[@]}\"\nfi\n\n# Walk pacman.conf and its Include files (whole-line '#' comments only,\n# canonical paths) to find every file defining [arch-mact2].\ncanon=$(realpath -e -- \"$pacman_conf\")\nconf_files=(\"$canon\")\ndeclare -A seen=([\"$canon\"]=1)\nholders=()\n",
       "bodyTruncated": true,
       "date": "2026-11-16T20:07:17Z",
       "description": "Take the T2 Mac packages from the Omarchy repository",
       "file": "1794859637.sh",
-      "lineCount": 51,
+      "lineCount": 135,
       "packagesAdded": [],
       "packagesRemoved": [],
       "path": "migrations/1794859637.sh",
@@ -4924,8 +4924,8 @@
       "timestamp": 1794859637,
       "touches": [
         "/etc/pacman.conf",
-        "/etc/pacman.conf.XXXXXX",
-        "/var/lib/omarchy/migrations/1794859637"
+        "/var/lib/omarchy/migrations/1794859637",
+        "/var/lib/omarchy/t2-repo-backup"
       ]
     },
     {
@@ -6286,7 +6286,7 @@
       "date": "2026-11-28T02:47:40Z",
       "description": "Replace Plymouth with the Omarchy boot splash, and SDDM with greetd's login screen",
       "file": "1795834060.sh",
-      "lineCount": 74,
+      "lineCount": 90,
       "packagesAdded": [
         "greetd",
         "seatd",
@@ -6301,6 +6301,7 @@
         "/etc/initcpio/install/omarchy-splash",
         "/etc/mkinitcpio.conf",
         "/etc/mkinitcpio.conf.d/",
+        "/etc/mkinitcpio.conf.d/omarchy_hooks.conf.pacnew",
         "/etc/mkinitcpio.conf.d/zz-omarchy-n1x-boot-brightness.conf",
         "/etc/vconsole.conf",
         "/var/lib/omarchy/migrations/1795834060"
@@ -6386,6 +6387,24 @@
       "timestamp": 1795872650,
       "touches": [
         "/etc/modules-load.d/ntsync.conf"
+      ]
+    },
+    {
+      "body": "echo \"Install the Tiny background and boot entry\"\n\n# Tiny shows its background with omarchy-tiny-background, now a base\n# package, so it works offline. A checkout can run ahead of the package.\nif ! pacman -Si omarchy-tiny-background &>/dev/null; then\n  echo \"Waiting for the omarchy-tiny-background package to reach the repository\" >&2\n  exit 75\nfi\n\nomarchy-pkg-add omarchy-tiny-background\n\n# Publish the Tiny Omarchy systemd-boot entry right away rather than waiting\n# for the next snapshot or kernel update.\nif omarchy-boot-backend --managed 2>/dev/null | grep -qx 'systemd-boot' &&\n  ! grep -q \"^omarchy-tiny\"$'\\t' /var/lib/omarchy/boot/entries 2>/dev/null; then\n  sudo omarchy-boot-sync sync\nfi",
+      "bodyTruncated": false,
+      "date": "2026-11-29T09:04:37Z",
+      "description": "Install the Tiny background and boot entry",
+      "file": "1795943077.sh",
+      "lineCount": 17,
+      "packagesAdded": [
+        "omarchy-tiny-background"
+      ],
+      "packagesRemoved": [],
+      "path": "migrations/1795943077.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1795943077.sh",
+      "timestamp": 1795943077,
+      "touches": [
+        "/var/lib/omarchy/boot/entries"
       ]
     },
     {
@@ -6708,6 +6727,23 @@
       "touches": []
     },
     {
+      "body": "echo \"Move the agent account dispatchers to ~/.local/state/omarchy\"\n\n# ~/.local/share/omarchy is a link to /usr/share/omarchy on an install upgraded\n# from Omarchy 3, where the dispatchers can't be written. Any an earlier release\n# wrote in the old directory stay: a session from before this has only those.\npam_env=/etc/security/pam_env.conf\nif grep -qF '@{HOME}/.local/share/omarchy/agent-accounts/bin' \"$pam_env\"; then\n  sudo sed -i 's|@{HOME}/\\.local/share/omarchy/agent-accounts/bin|@{HOME}/.local/state/omarchy/agent-accounts/bin|' \"$pam_env\"\nfi\n\nomarchy-agent-account-dispatch",
+      "bodyTruncated": false,
+      "date": "2026-12-01T12:20:12Z",
+      "description": "Move the agent account dispatchers to ~/.local/state/omarchy",
+      "file": "1796127612.sh",
+      "lineCount": 11,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796127612.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796127612.sh",
+      "timestamp": 1796127612,
+      "touches": [
+        "/etc/security/pam_env.conf",
+        "~/.local/state/omarchy"
+      ]
+    },
+    {
       "body": "echo \"Enable alternate-screen rendering by default for Antigravity CLI\"\n\n# Inline rendering clears and replays scrollback on window resize, flashing\n# blank when tiled windows open or close beside agy. Re-running its installer\n# when agy is already present skips package installation and fills in\n# altScreenMode without overwriting a choice the user made.\nif omarchy-install-ai-cli --check agy; then\n  omarchy-install-ai-cli-agy\nfi",
       "bodyTruncated": false,
       "date": "2026-12-01T12:30:15Z",
@@ -6720,6 +6756,22 @@
       "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796128215.sh",
       "timestamp": 1796128215,
       "touches": []
+    },
+    {
+      "body": "echo \"Enable Apple Silicon GPU support in btop\"\n\nbtop_conf=\"$HOME/.config/btop/btop.conf\"\n\nif [[ -f $btop_conf ]]; then\n  current=$(sed -n '/^[[:space:]]*shown_gpus[[:space:]]*=[[:space:]]*\"\\([^\"]*\\)\".*/{s//\\1/p;q;}' \"$btop_conf\")\n  if grep -Eq '^[[:space:]]*shown_gpus[[:space:]]*=' \"$btop_conf\" && [[ \" $current \" != *\" apple \"* ]]; then\n    if [[ -n $current ]]; then\n      updated=\"$current apple\"\n    else\n      updated=\"apple\"\n    fi\n    sed -i --follow-symlinks -E \"s|^([[:space:]]*shown_gpus[[:space:]]*=[[:space:]]*\\\")[^\\\"]*(\\\".*)|\\1${updated}\\2|\" \"$btop_conf\"\n  fi\nfi",
+      "bodyTruncated": false,
+      "date": "2026-12-01T21:17:53Z",
+      "description": "Enable Apple Silicon GPU support in btop",
+      "file": "1796159873.sh",
+      "lineCount": 15,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796159873.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796159873.sh",
+      "timestamp": 1796159873,
+      "touches": [
+        "~/.config/btop/btop.conf"
+      ]
     },
     {
       "body": "echo \"Play the Omarchy welcome tune the first time cliamp opens\"\n\nomarchy-cmd-present cliamp || exit 0\n\n# cliamp makes its config directory on its first launch, so one that is\n# missing means cliamp was never opened. Anyone who has opened it is left alone.\nconfig_dir=\"${XDG_CONFIG_HOME:-$HOME/.config}/cliamp\"\n[[ ! -e $config_dir && ! -L $config_dir ]] || exit 0\n\nshipped=\"$OMARCHY_PATH/config/cliamp/config.toml\"\nif [[ ! -f $shipped ]]; then\n  echo \"Waiting for omarchy-settings to ship $shipped\"\n  exit 75\nfi\n\n# Staged and renamed into place, so an interrupted run never leaves a directory\n# that the next run would read as cliamp having been opened.\nmkdir -p \"${config_dir%/*}\"\nstaging=$(mktemp -d \"${config_dir%/*}/.cliamp.XXXXXX\")\nif ! cp \"$shipped\" \"$staging/config.toml\" || ! chmod 755 \"$staging\" || ! mv -T \"$staging\" \"$config_dir\"; then\n  rm -rf \"$staging\"\n  exit 1\nfi",
@@ -6736,6 +6788,121 @@
       "touches": [
         "~/.config"
       ]
+    },
+    {
+      "body": "echo \"Switch NVIDIA 580xx machines on linux-omarchy from DKMS to prebuilt modules\"\n\n# linux-omarchy-nvidia-580xx ships the modules built and signed with each\n# kernel, so kernel updates no longer compile them through DKMS. It only\n# covers linux-omarchy, so a machine with another kernel installed stays on\n# DKMS. A transient marker keeps a failed boot-image rebuild retryable without\n# repeating rebuilds for other users on the same machine.\npending=\"/var/lib/omarchy/migrations/1796165559.rebuild\"\n\nif omarchy-pkg-present nvidia-580xx-dkms linux-omarchy &&\n  [[ $(cat /usr/lib/modules/*/pkgbase 2>/dev/null | sort -u) == \"linux-omarchy\" ]]; then\n  if ! info=$(LC_ALL=C pacman -Si linux-omarchy-nvidia-580xx 2>&1); then\n    if [[ $info == \"error: package 'linux-omarchy-nvidia-580xx' was not found\" ]]; then\n      echo \"Waiting for linux-omarchy-nvidia-580xx to reach this machine's packages\"\n      exit 75\n    fi\n    printf '%s\\n' \"$info\" >&2\n    exit 1\n  fi\n\n  deps=$(awk '/^Depends On/{sub(/^[^:]*:[[:space:]]*/, \"\"); p=1; printf \"%s \", $0; next} p && /^[[:space:]]/{printf \"%s \", $0; next} {p=0}' <<<\"$info\")\n  read -ra reqs <<<\"$deps\"\n  if (( ! ${#reqs[@]} )) || [[ ${reqs[0]} == \"None\" ]]; then\n    echo \"Could not parse linux-omarchy-nvidia-580xx dependencies\" >&2\n    exit 1\n  fi\n\n  dep_err=$(mktemp)\n  dep_rc=0\n  LC_ALL=C pacman -T \"${reqs[@]}\" >/dev/null 2>\"$dep_err\" || dep_rc=$?\n  if (( dep_rc == 127 )) && [[ ! -s $dep_err ]]; then\n    rm -f \"$dep_err\"\n    echo \"Waiting for matching linux-omarchy-nvidia-580xx (${reqs[*]}) to reach this machine's packages\"\n    exit 75\n  elif (( dep_rc != 0 )); then\n    cat \"$dep_err\" >&2\n    rm -f \"$dep_err\"\n    exit \"$dep_rc\"\n  fi\n  rm -f \"$dep_err\"",
+      "bodyTruncated": true,
+      "date": "2026-12-01T22:52:39Z",
+      "description": "Switch NVIDIA 580xx machines on linux-omarchy from DKMS to prebuilt modules",
+      "file": "1796165559.sh",
+      "lineCount": 51,
+      "packagesAdded": [
+        "linux-omarchy-nvidia-580xx"
+      ],
+      "packagesRemoved": [],
+      "path": "migrations/1796165559.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796165559.sh",
+      "timestamp": 1796165559,
+      "touches": [
+        "/usr/lib/modules/",
+        "/var/lib/omarchy/migrations/1796165559.rebuild"
+      ]
+    },
+    {
+      "body": "echo \"Give a console keymap the XKB layout the boot splash types the disk password with, where the splash's migration skipped it\"\n\n# 1795834060 skipped this on a machine whose edited omarchy_hooks.conf still set\n# Plymouth's line, then marked itself done, so merging the .pacnew later left the\n# splash a KEYMAP it cannot type with. Machine-wide, like that migration.\nmarker=/var/lib/omarchy/migrations/1796207640\n[[ ! -e $marker ]] || exit 0\n\nhooks=$(bash -c 'source <(cat -- /etc/mkinitcpio.conf /etc/mkinitcpio.conf.d/*.conf 2>/dev/null) && echo \" ${HOOKS[*]} \"')\npending=\"\"\nif [[ -e /etc/mkinitcpio.conf.d/omarchy_hooks.conf.pacnew && $hooks == *\" udev \"* && $hooks == *\" plymouth \"* && $hooks != *\" systemd \"* ]]; then\n  pending=$(bash -c '\n    files=(/etc/mkinitcpio.conf)\n    for file in /etc/mkinitcpio.conf.d/*.conf; do\n      if [[ $file == */omarchy_hooks.conf ]]; then\n        file+=.pacnew\n      fi\n      files+=(\"$file\")\n    done\n    source <(cat -- \"${files[@]}\" 2>/dev/null) && echo \" ${HOOKS[*]} \"\n  ')\nfi\n\n# Recorded before the lines go in, so a failed rebuild is retried once they are\n# there and the keymap no longer needs them.\nrebuild=$marker.rebuild\n\nsource \"$OMARCHY_PATH/install/provisioning/setup-form.sh\"\nvconsole_keymap=$(unset KEYMAP XKBLAYOUT; . /etc/vconsole.conf 2>/dev/null || true; [[ -n ${XKBLAYOUT:-} ]] || printf %s \"${KEYMAP:-}\")\nif [[ $hooks == *\" omarchy-splash \"* || $pending == *\" omarchy-splash \"* ]] && vconsole_xkb=$(omarchy_keymap_xkb_settings \"$vconsole_keymap\"); then\n  echo \"Giving console keymap $vconsole_keymap the XKB layout the boot splash types the disk password with\"\n  sudo install -Dm644 /dev/null \"$rebuild\"\n  { [[ -z $(tail -c 1 /etc/vconsole.conf) ]] || echo; printf '%s\\n' \"$vconsole_xkb\"; } | sudo tee -a /etc/vconsole.conf >/dev/null\nfi\n\n# Only an image the splash draws reads the new lines.\nif [[ -e $rebuild && $hooks == *\" omarchy-splash \"* ]] && ! sudo omarchy-update-boot-splash; then\n  echo \"A boot image was not rebuilt. Fix the error above, then run omarchy-migrate again before rebooting.\" >&2\n  exit 1\nfi",
+      "bodyTruncated": true,
+      "date": "2026-12-02T10:34:00Z",
+      "description": "Give a console keymap the XKB layout the boot splash types the disk password with, where the splash's migration skipped it",
+      "file": "1796207640.sh",
+      "lineCount": 43,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796207640.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796207640.sh",
+      "timestamp": 1796207640,
+      "touches": [
+        "/etc/mkinitcpio.conf",
+        "/etc/mkinitcpio.conf.d/",
+        "/etc/mkinitcpio.conf.d/omarchy_hooks.conf.pacnew",
+        "/etc/vconsole.conf",
+        "/var/lib/omarchy/migrations/1796207640"
+      ]
+    },
+    {
+      "body": "echo \"Redraw the Cursor editor's icon as Grok Build's mark\"\n\n# Icons are drawn from the set's templates on a theme or icon switch, whether\n# or not the app is installed, so redraw now rather than at the next switch.\nomarchy-theme-set-icons || true",
+      "bodyTruncated": false,
+      "date": "2026-12-02T12:14:45Z",
+      "description": "Redraw the Cursor editor's icon as Grok Build's mark",
+      "file": "1796213685.sh",
+      "lineCount": 5,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796213685.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796213685.sh",
+      "timestamp": 1796213685,
+      "touches": []
+    },
+    {
+      "body": "echo \"Tune T2 Mac fan curve to stay quiet under bursty loads\"\n\nif ! omarchy-hw-pci 106b:1801 106b:1802; then\n  exit 0\nfi\n\nfan_conf=/etc/t2fand.conf\n[[ ! -L $fan_conf && -f $fan_conf && -r $fan_conf ]] || exit 0\n\n# Only replace Omarchy's unmodified 55/75 linear default so custom curves and\n# multi-fan configs such as Mac Pro stay untouched.\nold_default=$(cat <<'EOF'\n[Fan1]\nlow_temp=55\nhigh_temp=75\nspeed_curve=linear\nalways_full_speed=false\n[Fan2]\nlow_temp=55\nhigh_temp=75\nspeed_curve=linear\nalways_full_speed=false\nEOF\n)\n\nif [[ $(awk 'NF' \"$fan_conf\") != \"$old_default\" ]]; then\n  exit 0\nfi\n\nsudo tee \"$fan_conf\" >/dev/null <<'EOF'\n[Fan1]\nlow_temp=60\nhigh_temp=85\nspeed_curve=exponential\nalways_full_speed=false\n\n[Fan2]\nlow_temp=60\nhigh_temp=85\nspeed_curve=exponential",
+      "bodyTruncated": true,
+      "date": "2026-12-02T13:12:45Z",
+      "description": "Tune T2 Mac fan curve to stay quiet under bursty loads",
+      "file": "1796217165.sh",
+      "lineCount": 46,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796217165.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796217165.sh",
+      "timestamp": 1796217165,
+      "touches": [
+        "/etc/t2fand.conf"
+      ]
+    },
+    {
+      "body": "echo \"Give the HP OmniBook Ultra 14 working speakers and microphones\"\n\n# See install/hardware/hp/fix-hp-omnibook-ultra-14-speakers.sh. Migrations run\n# once per user, so a later user finds the package installed and leaves the\n# machine as it is.\nif ! omarchy-hw-aarch64-qualcomm || ! omarchy-hw-match-device-tree hp,omnibook-ultra-kg0xxx || omarchy-pkg-present hp-omnibook-ultra-14-audio; then\n  exit 0\nfi\n\nomarchy-pkg-add hp-omnibook-ultra-14-audio\nomarchy-state set reboot-required",
+      "bodyTruncated": false,
+      "date": "2026-12-02T14:23:43Z",
+      "description": "Give the HP OmniBook Ultra 14 working speakers and microphones",
+      "file": "1796221423.sh",
+      "lineCount": 11,
+      "packagesAdded": [
+        "hp-omnibook-ultra-14-audio"
+      ],
+      "packagesRemoved": [],
+      "path": "migrations/1796221423.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796221423.sh",
+      "timestamp": 1796221423,
+      "touches": []
+    },
+    {
+      "body": "echo \"Select the V4L2 hardware video decoder in Chromium on Snapdragon laptops\"\n\nif omarchy-hw-aarch64-qualcomm; then\n  omarchy-install-video-decode\nfi",
+      "bodyTruncated": false,
+      "date": "2026-12-02T16:40:00Z",
+      "description": "Select the V4L2 hardware video decoder in Chromium on Snapdragon laptops",
+      "file": "1796229600.sh",
+      "lineCount": 5,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796229600.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796229600.sh",
+      "timestamp": 1796229600,
+      "touches": []
+    },
+    {
+      "body": "echo \"Enable s2idle deep sleep and USB power management on the HP OmniBook Ultra 14\"\n\n# See install/hardware/hp/fix-hp-omnibook-ultra-14-sleep.sh. Migrations run once\n# per user, so a later user finds the package installed and leaves the machine\n# as it is.\nif ! omarchy-hw-aarch64-qualcomm || ! omarchy-hw-match-device-tree hp,omnibook-ultra-kg0xxx || omarchy-pkg-present hp-omnibook-ultra-14-support; then\n  exit 0\nfi\n\n# Reliable open-lid s2idle requires linux-omarchy-dtbs >= 7.3-97 (drops\n# wakeup-event-action from switch-lid and disables unused uart21 so sync_state\n# completes) installed and booted on the running kernel.\ndt_root=\"${OMARCHY_DT_ROOT:-/sys/firmware/devicetree/base}\"\ndtbs_ver=$(pacman -Q linux-omarchy-dtbs 2>/dev/null | awk '{print $2}') || dtbs_ver=\"\"\nif [[ -z $dtbs_ver ]] || (( $(vercmp \"$dtbs_ver\" 7.3-97) < 0 )); then\n  echo \"Waiting for linux-omarchy-dtbs >= 7.3-97 before enabling s2idle sleep\"\n  exit 75\nfi\n\nif [[ ! -d $dt_root/gpio-keys/switch-lid || -e $dt_root/gpio-keys/switch-lid/wakeup-event-action ]]; then\n  omarchy-state set reboot-required\n  echo \"Reboot required to load the updated HP OmniBook Ultra 14 device tree before enabling s2idle sleep\"\n  exit 75\nfi\n\nif ! pacman -Si hp-omnibook-ultra-14-support &>/dev/null; then\n  echo \"Waiting for hp-omnibook-ultra-14-support to land in the configured repositories\"\n  exit 75\nfi\n\nomarchy-pkg-add hp-omnibook-ultra-14-support\nsudo udevadm control --reload >/dev/null 2>&1 || true\nsudo udevadm trigger --action=change --subsystem-match=platform --subsystem-match=pci >/dev/null 2>&1 || true",
+      "bodyTruncated": false,
+      "date": "2026-12-03T00:27:30Z",
+      "description": "Enable s2idle deep sleep and USB power management on the HP OmniBook Ultra 14",
+      "file": "1796257650.sh",
+      "lineCount": 33,
+      "packagesAdded": [
+        "hp-omnibook-ultra-14-support"
+      ],
+      "packagesRemoved": [],
+      "path": "migrations/1796257650.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796257650.sh",
+      "timestamp": 1796257650,
+      "touches": []
     }
   ],
   "prerelease": true,

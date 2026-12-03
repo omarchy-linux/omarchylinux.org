@@ -785,6 +785,14 @@
       },
       {
         "action": [
+          "omarchy-hyprland-monitor-clamshell",
+          "omarchy-system-lid-open"
+        ],
+        "chord": "switch:off:Lid Switch",
+        "label": null
+      },
+      {
+        "action": [
           "omarchy-audio-output-volume lower",
           "{ audio = \"lower\" }"
         ],
@@ -890,7 +898,7 @@
     ],
     "counts": {
       "added": 43,
-      "changedAction": 89,
+      "changedAction": 90,
       "from": 228,
       "fromRecords": 228,
       "removed": 32,
@@ -1087,6 +1095,7 @@
       "omarchy-boot-backend",
       "omarchy-boot-cmdline",
       "omarchy-boot-notify",
+      "omarchy-boot-partitions",
       "omarchy-boot-rebuild",
       "omarchy-boot-switch",
       "omarchy-boot-sync",
@@ -1186,6 +1195,7 @@
       "omarchy-install-dictation-hex",
       "omarchy-install-dictation-superwhisper",
       "omarchy-install-dictation-voxtype",
+      "omarchy-install-flatpak",
       "omarchy-install-gaming-epic",
       "omarchy-install-gaming-tools",
       "omarchy-install-service-microsoft",
@@ -1257,9 +1267,12 @@
       "omarchy-sleep-disabled",
       "omarchy-system",
       "omarchy-system-lid-inhibit",
+      "omarchy-system-lid-open",
       "omarchy-system-login",
       "omarchy-system-login-recover",
+      "omarchy-system-reboot-tiny",
       "omarchy-system-sleep-facetimehd",
+      "omarchy-system-stats-memory",
       "omarchy-system-wait-drm",
       "omarchy-theme-available",
       "omarchy-theme-bg-boot-intro",
@@ -1605,6 +1618,19 @@
           ]
         },
         "name": "omarchy-install-ai-t3-code"
+      },
+      {
+        "fields": {
+          "examples": [
+            [
+              "omarchy install and launch Cursor cursor-bin cursor"
+            ],
+            [
+              "omarchy install and launch 'Grok Build' cursor-bin cursor"
+            ]
+          ]
+        },
+        "name": "omarchy-install-and-launch"
       },
       {
         "fields": {
@@ -2028,6 +2054,15 @@
       {
         "fields": {
           "summary": [
+            "Sync Omarchy theme to VS Code, VSCodium, and Cursor",
+            "Sync Omarchy theme to VS Code, VSCodium, and Grok Build"
+          ]
+        },
+        "name": "omarchy-theme-set-vscode"
+      },
+      {
+        "fields": {
+          "summary": [
             "Toggle bar visibility without killing the Omarchy shell",
             "Toggle bar visibility without killing the Omarchy shell (on hides the bar, off shows it)"
           ]
@@ -2168,11 +2203,11 @@
       }
     ],
     "counts": {
-      "added": 258,
-      "changed": 71,
+      "added": 263,
+      "changed": 73,
       "from": 444,
       "removed": 22,
-      "to": 680
+      "to": 685
     },
     "removed": [
       "omarchy-install-chromium-google-account",
@@ -2216,9 +2251,10 @@
       "appearance.branding.screensaver.image",
       "appearance.branding.screensaver.text",
       "appearance.dock",
-      "appearance.dock.backdrop",
-      "appearance.dock.backdrop.off",
-      "appearance.dock.backdrop.on",
+      "appearance.dock.background",
+      "appearance.dock.background.auto",
+      "appearance.dock.background.clear",
+      "appearance.dock.background.glassy",
       "appearance.dock.position",
       "appearance.dock.position.bottom",
       "appearance.dock.position.left",
@@ -2411,6 +2447,7 @@
       "system.firmware",
       "system.snapshots",
       "system.snapshots.restore",
+      "system.tiny",
       "trigger.clipboard-history",
       "trigger.hardware.hybrid-gpu-off",
       "trigger.hardware.hybrid-gpu-on",
@@ -2667,6 +2704,14 @@
       },
       {
         "fields": {
+          "action": [
+            "omarchy-install-and-launch Cursor cursor-bin cursor",
+            "omarchy-install-and-launch 'Grok Build' cursor-bin cursor"
+          ],
+          "label": [
+            "Cursor",
+            "Grok Build"
+          ],
           "when": [
             "! omarchy-pkg-present cursor-bin",
             "omarchy-region-global"
@@ -3089,6 +3134,10 @@
       },
       {
         "fields": {
+          "label": [
+            "Cursor",
+            "Grok Build"
+          ],
           "when": [
             "omarchy-cmd-present cursor",
             null
@@ -3309,11 +3358,11 @@
       }
     ],
     "counts": {
-      "added": 236,
+      "added": 238,
       "changed": 95,
       "from": 333,
       "removed": 78,
-      "to": 491
+      "to": 493
     },
     "removed": [
       "about",
@@ -3399,9 +3448,9 @@
   "migrations": {
     "counts": {
       "from": 106,
-      "new": 296,
+      "new": 306,
       "removed": 0,
-      "to": 402
+      "to": 412
     },
     "new": [
       {
@@ -4775,6 +4824,11 @@
         "file": "1795872650.sh"
       },
       {
+        "date": "2026-11-29T09:04:37Z",
+        "description": "Install the Tiny background and boot entry",
+        "file": "1795943077.sh"
+      },
+      {
         "date": "2026-11-29T09:34:07Z",
         "description": "Tune kernel VM, split-lock, THP, and network defaults for desktop responsiveness",
         "file": "1795944847.sh"
@@ -4875,14 +4929,59 @@
         "file": "1796126326.sh"
       },
       {
+        "date": "2026-12-01T12:20:12Z",
+        "description": "Move the agent account dispatchers to ~/.local/state/omarchy",
+        "file": "1796127612.sh"
+      },
+      {
         "date": "2026-12-01T12:30:15Z",
         "description": "Enable alternate-screen rendering by default for Antigravity CLI",
         "file": "1796128215.sh"
       },
       {
+        "date": "2026-12-01T21:17:53Z",
+        "description": "Enable Apple Silicon GPU support in btop",
+        "file": "1796159873.sh"
+      },
+      {
         "date": "2026-12-01T22:19:54Z",
         "description": "Play the Omarchy welcome tune the first time cliamp opens",
         "file": "1796163594.sh"
+      },
+      {
+        "date": "2026-12-01T22:52:39Z",
+        "description": "Switch NVIDIA 580xx machines on linux-omarchy from DKMS to prebuilt modules",
+        "file": "1796165559.sh"
+      },
+      {
+        "date": "2026-12-02T10:34:00Z",
+        "description": "Give a console keymap the XKB layout the boot splash types the disk password with, where the splash's migration skipped it",
+        "file": "1796207640.sh"
+      },
+      {
+        "date": "2026-12-02T12:14:45Z",
+        "description": "Redraw the Cursor editor's icon as Grok Build's mark",
+        "file": "1796213685.sh"
+      },
+      {
+        "date": "2026-12-02T13:12:45Z",
+        "description": "Tune T2 Mac fan curve to stay quiet under bursty loads",
+        "file": "1796217165.sh"
+      },
+      {
+        "date": "2026-12-02T14:23:43Z",
+        "description": "Give the HP OmniBook Ultra 14 working speakers and microphones",
+        "file": "1796221423.sh"
+      },
+      {
+        "date": "2026-12-02T16:40:00Z",
+        "description": "Select the V4L2 hardware video decoder in Chromium on Snapdragon laptops",
+        "file": "1796229600.sh"
+      },
+      {
+        "date": "2026-12-03T00:27:30Z",
+        "description": "Enable s2idle deep sleep and USB power management on the HP OmniBook Ultra 14",
+        "file": "1796257650.sh"
       }
     ],
     "removed": []

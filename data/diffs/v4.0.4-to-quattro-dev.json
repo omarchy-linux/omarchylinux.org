@@ -1083,6 +1083,7 @@
       "omarchy-agent-usage-synthetic",
       "omarchy-agent-usage-vibe",
       "omarchy-agent-usage-zai",
+      "omarchy-apply-bluetooth-privacy",
       "omarchy-apply-fingerprint-pam",
       "omarchy-apply-gpu-memory",
       "omarchy-apply-high-memory",
@@ -1110,6 +1111,7 @@
       "omarchy-capture-screenrecording-process",
       "omarchy-chromium-add-feature",
       "omarchy-cmd-browser-handoff",
+      "omarchy-cmd-complete",
       "omarchy-cmd-default-browser",
       "omarchy-cmd-editor-mimetypes",
       "omarchy-crash-mute",
@@ -1129,7 +1131,9 @@
       "omarchy-dictation-voxtype",
       "omarchy-dock",
       "omarchy-drive-automount",
+      "omarchy-drive-mount",
       "omarchy-drive-unlock",
+      "omarchy-drive-unmount",
       "omarchy-font-cjk",
       "omarchy-games-vibes-copy",
       "omarchy-games-vibes-install",
@@ -1221,6 +1225,7 @@
       "omarchy-network-ethernet",
       "omarchy-network-wifi",
       "omarchy-network-wifi-connected",
+      "omarchy-network-wifi-powersave",
       "omarchy-pkg-add-curated",
       "omarchy-pkg-defaults",
       "omarchy-powerprofiles-floor",
@@ -1270,9 +1275,9 @@
       "omarchy-system-lid-open",
       "omarchy-system-login",
       "omarchy-system-login-recover",
-      "omarchy-system-reboot-tiny",
       "omarchy-system-sleep-facetimehd",
       "omarchy-system-stats-memory",
+      "omarchy-system-tiny",
       "omarchy-system-wait-drm",
       "omarchy-theme-available",
       "omarchy-theme-bg-boot-intro",
@@ -1280,6 +1285,7 @@
       "omarchy-theme-bg-intro",
       "omarchy-theme-default",
       "omarchy-theme-icon-palette",
+      "omarchy-theme-logo-colors",
       "omarchy-theme-set-fcitx5",
       "omarchy-theme-set-glass",
       "omarchy-theme-set-herdr-app",
@@ -1291,12 +1297,15 @@
       "omarchy-theme-set-splash",
       "omarchy-theme-set-splash-colors",
       "omarchy-theme-set-splash-icon",
+      "omarchy-theme-set-tiny",
       "omarchy-toggle-animations",
       "omarchy-toggle-fullscreen-desktop",
       "omarchy-toggle-theme-sync",
       "omarchy-tray-context-menu",
+      "omarchy-update-apple-graphics",
       "omarchy-update-boot",
       "omarchy-update-boot-splash",
+      "omarchy-update-legacy-mac-check",
       "omarchy-update-pacman",
       "omarchy-update-qualcomm-device-trees",
       "omarchy-update-secure-bootloader",
@@ -1911,6 +1920,15 @@
       {
         "fields": {
           "summary": [
+            "Remove the xpadneo Xbox controller driver and undo its module/blacklist config.",
+            "Remove the xpadneo Xbox controller driver and its module config."
+          ]
+        },
+        "name": "omarchy-remove-gaming-xbox-controllers"
+      },
+      {
+        "fields": {
+          "summary": [
             "Disable the OpenSSH server, close the firewall port, and optionally remove authorized keys",
             "Disable the OpenSSH server, remove standard firewall rules, and optionally remove authorized keys"
           ]
@@ -1981,7 +1999,7 @@
         "fields": {
           "args": [
             "<create|restore>",
-            "<create|list|boot NUMBER|restore [NUMBER|backup|--cancel]>"
+            "create | list | boot <number> | restore [backup|--cancel] | restore <number>"
           ],
           "examples": [
             [],
@@ -2203,11 +2221,11 @@
       }
     ],
     "counts": {
-      "added": 263,
-      "changed": 73,
+      "added": 272,
+      "changed": 74,
       "from": 444,
       "removed": 22,
-      "to": 685
+      "to": 694
     },
     "removed": [
       "omarchy-install-chromium-google-account",
@@ -3044,6 +3062,15 @@
       },
       {
         "fields": {
+          "when": [
+            "omarchy-pkg-present xpadneo-dkms",
+            "omarchy-pkg-present xpadneo || omarchy-pkg-present xpadneo-dkms"
+          ]
+        },
+        "id": "remove.gaming.xbox-controllers"
+      },
+      {
+        "fields": {
           "action": [
             "omarchy-launch-config-editor \"$HOME/.config/hypr/hyprland.lua\"",
             "omarchy-launch-editor \"$HOME/.config/hypr/hyprland.lua\""
@@ -3359,7 +3386,7 @@
     ],
     "counts": {
       "added": 238,
-      "changed": 95,
+      "changed": 96,
       "from": 333,
       "removed": 78,
       "to": 493
@@ -3448,9 +3475,9 @@
   "migrations": {
     "counts": {
       "from": 106,
-      "new": 306,
+      "new": 316,
       "removed": 0,
-      "to": 412
+      "to": 422
     },
     "new": [
       {
@@ -3492,6 +3519,11 @@
         "date": "2026-08-25T17:42:55Z",
         "description": "Drop saved workspace layouts belonging to named workspaces",
         "file": "1787679775.sh"
+      },
+      {
+        "date": "2026-08-25T20:30:09Z",
+        "description": "Restore wired Xbox controller support alongside xpadneo",
+        "file": "1787689809.sh"
       },
       {
         "date": "2026-08-30T22:46:35Z",
@@ -4664,11 +4696,6 @@
         "file": "1795725833.sh"
       },
       {
-        "date": "2026-11-26T20:52:21Z",
-        "description": "Enable Wi-Fi power save on the ASUS Zenbook A16 (UX3607OA)",
-        "file": "1795726341.sh"
-      },
-      {
         "date": "2026-11-27T01:40:53Z",
         "description": "Point git's retired gh shim credentials at the packaged gh",
         "file": "1795743653.sh"
@@ -4697,11 +4724,6 @@
         "date": "2026-11-27T10:30:00Z",
         "description": "Enable intel-lpmd dynamic WLT optimization on Meteor Lake laptops",
         "file": "1795775400.sh"
-      },
-      {
-        "date": "2026-11-27T10:31:40Z",
-        "description": "Enable Wi-Fi power save on Intel Meteor Lake CNVi Wi-Fi 6E (AX211)",
-        "file": "1795775500.sh"
       },
       {
         "date": "2026-11-27T10:57:22Z",
@@ -4954,6 +4976,11 @@
         "file": "1796165559.sh"
       },
       {
+        "date": "2026-12-02T05:46:04Z",
+        "description": "Enable Bluetooth device privacy so Xbox controllers keep their pairing",
+        "file": "1796190364.sh"
+      },
+      {
         "date": "2026-12-02T10:34:00Z",
         "description": "Give a console keymap the XKB layout the boot splash types the disk password with, where the splash's migration skipped it",
         "file": "1796207640.sh"
@@ -4979,9 +5006,59 @@
         "file": "1796229600.sh"
       },
       {
+        "date": "2026-12-02T17:25:42Z",
+        "description": "Switch single-kernel linux-omarchy systems to the prebuilt Intel IPU7 modules",
+        "file": "1796232342.sh"
+      },
+      {
         "date": "2026-12-03T00:27:30Z",
         "description": "Enable s2idle deep sleep and USB power management on the HP OmniBook Ultra 14",
         "file": "1796257650.sh"
+      },
+      {
+        "date": "2026-12-03T08:47:04Z",
+        "description": "Switch Xbox controller support on linux-omarchy from xpadneo-dkms to the prebuilt, signed module",
+        "file": "1796287624.sh"
+      },
+      {
+        "date": "2026-12-03T09:51:40Z",
+        "description": "Swap stock Mesa and vulkan-asahi to mesa-aurora and vulkan-aurora for linux-aurora 7.3+",
+        "file": "1796291500.sh"
+      },
+      {
+        "date": "2026-12-03T09:53:21Z",
+        "description": "Move legacy Apple Silicon screen-share picker and voxtype builds to packaged builds",
+        "file": "1796291601.sh"
+      },
+      {
+        "date": "2026-12-03T10:03:32Z",
+        "description": "Install and enable intel-lpmd on Arrow Lake-H Intel laptops",
+        "file": "1796292212.sh"
+      },
+      {
+        "date": "2026-12-03T11:18:30Z",
+        "description": "Install omarchy-boot-secure for opt-in UEFI Secure Boot",
+        "file": "1796296710.sh"
+      },
+      {
+        "date": "2026-12-03T12:29:06Z",
+        "description": "Make Bluetooth Xbox controllers work out of the box on linux-omarchy",
+        "file": "1796300946.sh"
+      },
+      {
+        "date": "2026-12-03T15:15:05Z",
+        "description": "Switch Wi-Fi power save to battery-only management for verified radios",
+        "file": "1796310905.sh"
+      },
+      {
+        "date": "2026-12-03T17:17:51Z",
+        "description": "Install the Tiny status bar",
+        "file": "1796318271.sh"
+      },
+      {
+        "date": "2026-12-03T18:05:25Z",
+        "description": "Install the Tiny launcher",
+        "file": "1796321125.sh"
       }
     ],
     "removed": []

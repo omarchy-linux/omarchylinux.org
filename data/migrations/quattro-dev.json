@@ -1,5 +1,5 @@
 {
-  "count": 412,
+  "count": 422,
   "generatedFrom": "data/source/quattro-dev/migrations",
   "migrations": [
     {
@@ -1633,6 +1633,23 @@
       "timestamp": 1787679775,
       "touches": [
         "~/.local/state"
+      ]
+    },
+    {
+      "body": "echo \"Restore wired Xbox controller support alongside xpadneo\"\n\nlegacy_blacklist=/etc/modprobe.d/blacklist-xpad.conf\n\n# hid-tmff2 suggests this same file for Thrustmaster wheels, so only where the Xbox installer ran: xpadneo-dkms or its modules-load file.\n# Not the xpadneo package, which becomes a default and says nothing about who wrote the file.\nif [[ -f $legacy_blacklist ]] && { [[ -e /etc/modules-load.d/xpadneo.conf ]] || omarchy-pkg-present xpadneo-dkms; }; then\n  # The installer's sudo tee could leave it unreadable; a failed read must stop here rather than pass as someone else's file.\n  if [[ -r $legacy_blacklist ]]; then\n    contents=$(<\"$legacy_blacklist\")\n  else\n    contents=$(sudo cat -- \"$legacy_blacklist\")\n  fi\n\n  if [[ $contents == \"blacklist xpad\" ]]; then\n    sudo rm -f -- \"$legacy_blacklist\"\n\n    # --use-blacklist leaves xpad alone where another driver, such as xone, still blacklists it.\n    # A kernel upgraded in this update has removed the running kernel's modules; udev loads xpad after the reboot.\n    if ! sudo modprobe --use-blacklist xpad; then\n      echo \"Reboot to load the wired Xbox controller driver.\"\n    fi\n  fi\nfi",
+      "bodyTruncated": false,
+      "date": "2026-08-25T20:30:09Z",
+      "description": "Restore wired Xbox controller support alongside xpadneo",
+      "file": "1787689809.sh",
+      "lineCount": 24,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1787689809.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1787689809.sh",
+      "timestamp": 1787689809,
+      "touches": [
+        "/etc/modprobe.d/blacklist-xpad.conf",
+        "/etc/modules-load.d/xpadneo.conf"
       ]
     },
     {
@@ -5846,20 +5863,6 @@
       ]
     },
     {
-      "body": "echo \"Enable Wi-Fi power save on the ASUS Zenbook A16 (UX3607OA)\"\n\nif ! omarchy-hw-aarch64-qualcomm || ! omarchy-hw-match \"UX3607OA\"; then\n  exit 0\nfi\n\nsudo env PATH=\"$PATH\" OMARCHY_PATH=\"$OMARCHY_PATH\" bash -euo pipefail -c '\n  source \"$OMARCHY_PATH/install/hardware/asus/fix-asus-zenbook-a16-wifi.sh\"\n  nmcli general reload conf >/dev/null 2>&1 || true\n\n  # NetworkManager only applies wifi.powersave when a connection activates, so\n  # also enable it directly for the running session unless the active profile\n  # explicitly overrides 802-11-wireless.powersave (1=ignore, 2=disable).\n  shopt -s nullglob\n  for wireless in /sys/class/net/*/wireless; do\n    iface=$(basename \"$(dirname \"$wireless\")\")\n    conn=$(nmcli -g GENERAL.CONNECTION dev show \"$iface\" 2>/dev/null || true)\n    powersave=\"\"\n    if [[ -n $conn && $conn != \"--\" ]]; then\n      powersave=$(nmcli -g 802-11-wireless.powersave con show \"$conn\" 2>/dev/null || true)\n    fi\n    if [[ -z $powersave || $powersave == 0* || $powersave == 3* || $powersave == \"default\" || $powersave == \"enable\" ]]; then\n      iw dev \"$iface\" set power_save on 2>/dev/null || true\n    fi\n  done\n'",
-      "bodyTruncated": false,
-      "date": "2026-11-26T20:52:21Z",
-      "description": "Enable Wi-Fi power save on the ASUS Zenbook A16 (UX3607OA)",
-      "file": "1795726341.sh",
-      "lineCount": 26,
-      "packagesAdded": [],
-      "packagesRemoved": [],
-      "path": "migrations/1795726341.sh",
-      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1795726341.sh",
-      "timestamp": 1795726341,
-      "touches": []
-    },
-    {
       "body": "echo \"Point git's retired gh shim credentials at the packaged gh\"\n\n# A user-owned mise gh keeps its shim and must keep its credential helper.\nshim=\"${MISE_SHIMS_DIR:-${MISE_DATA_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/mise}/shims}/gh\"\nshim_pattern=$(printf '%s' \"$shim\" | sed 's/[][\\\\.^$*+?(){}|]/\\\\&/g')\nstale=\"(/mise/shims/gh|$shim_pattern)([[:space:]\\\"']|$)\"\nif [[ ! -e $shim ]] &&\n  git config --global --get-regexp '^credential\\.https://(github\\.com|gist\\.github\\.com)\\.helper$' 2>/dev/null | grep -qE \"$stale\"; then\n  if omarchy-cmd-present gh && gh auth status >/dev/null 2>&1; then\n    gh auth setup-git\n  else\n    for host in https://github.com https://gist.github.com; do\n      git config --global --unset-all \"credential.$host.helper\" \"$stale\" || (( $? == 5 ))\n    done\n  fi\nfi",
       "bodyTruncated": false,
       "date": "2026-11-27T01:40:53Z",
@@ -5956,22 +5959,6 @@
       "touches": [
         "/etc/intel_lpmd/omarchy-mtl.xml",
         "/etc/systemd/system/intel_lpmd.service.d/10-omarchy-mtl.conf"
-      ]
-    },
-    {
-      "body": "echo \"Enable Wi-Fi power save on Intel Meteor Lake CNVi Wi-Fi 6E (AX211)\"\n\nif ! omarchy-hw-pci 8086:7e40; then\n  exit 0\nfi\n\nif [[ -f /etc/NetworkManager/conf.d/zz-intel-ax211-wifi-powersave.conf ]]; then\n  exit 0\nfi\n\nsudo env PATH=\"$PATH\" OMARCHY_PATH=\"$OMARCHY_PATH\" bash -euo pipefail -c '\n  source \"$OMARCHY_PATH/install/hardware/intel/fix-ax211-wifi-powersave.sh\"\n  nmcli general reload conf >/dev/null 2>&1 || true\n\n  # NetworkManager only applies wifi.powersave when a connection activates, so\n  # also enable it directly for the running session on the matching 8086:7e40\n  # device unless its active profile explicitly overrides 802-11-wireless.powersave\n  # (1=ignore, 2=disable).\n  shopt -s nullglob\n  for device in /sys/bus/pci/devices/*; do\n    [[ -r $device/vendor && -r $device/device ]] || continue\n    vendor=$(<\"$device/vendor\")\n    dev_id=$(<\"$device/device\")\n    [[ ${vendor,,} == \"0x8086\" && ${dev_id,,} == \"0x7e40\" ]] || continue\n\n    for net_dir in \"$device\"/net/*; do\n      [[ -d $net_dir/wireless ]] || continue\n      iface=$(basename \"$net_dir\")\n      uuid=$(nmcli -g GENERAL.CON-UUID dev show \"$iface\" 2>/dev/null || true)\n      powersave=\"\"\n      if [[ -n $uuid && $uuid != \"--\" ]]; then\n        if ! powersave=$(nmcli -g 802-11-wireless.powersave con show uuid \"$uuid\" 2>/dev/null); then\n          continue\n        fi\n      fi\n      if [[ -z $powersave || $powersave == 0* || $powersave == 3* || $powersave == \"default\" || $powersave == \"enable\" ]]; then\n        iw dev \"$iface\" set power_save on 2>/dev/null || true\n      fi\n    done\n  done",
-      "bodyTruncated": true,
-      "date": "2026-11-27T10:31:40Z",
-      "description": "Enable Wi-Fi power save on Intel Meteor Lake CNVi Wi-Fi 6E (AX211)",
-      "file": "1795775500.sh",
-      "lineCount": 41,
-      "packagesAdded": [],
-      "packagesRemoved": [],
-      "path": "migrations/1795775500.sh",
-      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1795775500.sh",
-      "timestamp": 1795775500,
-      "touches": [
-        "/etc/NetworkManager/conf.d/zz-intel-ax211-wifi-powersave.conf"
       ]
     },
     {
@@ -6163,12 +6150,12 @@
       ]
     },
     {
-      "body": "echo \"Enable power tuning and PSCI deep sleep on the ASUS Zenbook 14 (UX3480QA)\"\n\nif ! omarchy-hw-aarch64-qualcomm || ! omarchy-hw-match \"UX3480QA\"; then\n  exit 0\nfi\n\ndt_root=\"${OMARCHY_DT_ROOT:-/sys/firmware/devicetree/base}\"\n\n# Apply Wi-Fi 6E power save and USB/PHY runtime PM + webcam wakeup rules\n# immediately; both are safe on any kernel/DTB version.\nsudo env PATH=\"$PATH\" OMARCHY_PATH=\"$OMARCHY_PATH\" bash -euo pipefail -c '\n  source \"$OMARCHY_PATH/install/hardware/asus/fix-asus-zenbook-14-ux3480qa-power.sh\"\n  nmcli general reload conf >/dev/null 2>&1 || true\n\n  # NetworkManager only applies wifi.powersave when a connection activates, so\n  # also enable it directly for the running session unless the active profile\n  # explicitly overrides 802-11-wireless.powersave (1=ignore, 2=disable).\n  shopt -s nullglob\n  for wireless in /sys/class/net/*/wireless; do\n    iface=$(basename \"$(dirname \"$wireless\")\")\n    uuid=$(nmcli -g GENERAL.CON-UUID dev show \"$iface\" 2>/dev/null || true)\n    powersave=\"\"\n    if [[ -n $uuid && $uuid != \"--\" ]]; then\n      if ! powersave=$(nmcli -g 802-11-wireless.powersave con show uuid \"$uuid\" 2>/dev/null); then\n        continue\n      fi\n    fi\n    if [[ -z $powersave || $powersave == 0* || $powersave == 3* || $powersave == \"default\" || $powersave == \"enable\" ]]; then\n      iw dev \"$iface\" set power_save on 2>/dev/null || true\n    fi\n  done\n'\n\n# Switching from s2idle to PSCI deep sleep requires linux-omarchy-dtbs >= 7.3-77\n# (drops wakeup-event-action from switch-lid so open-lid deep suspend does not\n# wake on CX collapse exit) booted on the running kernel.\ndtbs_ver=$(pacman -Q linux-omarchy-dtbs 2>/dev/null | awk '{print $2}') || dtbs_ver=\"\"\nif [[ -z $dtbs_ver ]] || (( $(vercmp \"$dtbs_ver\" 7.3-77) < 0 )); then\n  echo \"Waiting for linux-omarchy-dtbs >= 7.3-77 before switching to deep sleep\"\n  exit 75",
-      "bodyTruncated": true,
+      "body": "echo \"Enable power tuning and PSCI deep sleep on the ASUS Zenbook 14 (UX3480QA)\"\n\nif ! omarchy-hw-aarch64-qualcomm || ! omarchy-hw-match \"UX3480QA\"; then\n  exit 0\nfi\n\ndt_root=\"${OMARCHY_DT_ROOT:-/sys/firmware/devicetree/base}\"\n\n# Apply USB/PHY runtime PM + webcam wakeup rules immediately; safe on any\n# kernel/DTB version. (Wi-Fi power save on WCN6855 is handled dynamically on\n# battery by omarchy-network-wifi-powersave.)\nsudo env PATH=\"$PATH\" OMARCHY_PATH=\"$OMARCHY_PATH\" bash -euo pipefail -c '\n  source \"$OMARCHY_PATH/install/hardware/asus/fix-asus-zenbook-14-ux3480qa-power.sh\"\n'\n\n# Switching from s2idle to PSCI deep sleep requires linux-omarchy-dtbs >= 7.3-77\n# (drops wakeup-event-action from switch-lid so open-lid deep suspend does not\n# wake on CX collapse exit) booted on the running kernel.\ndtbs_ver=$(pacman -Q linux-omarchy-dtbs 2>/dev/null | awk '{print $2}') || dtbs_ver=\"\"\nif [[ -z $dtbs_ver ]] || (( $(vercmp \"$dtbs_ver\" 7.3-77) < 0 )); then\n  echo \"Waiting for linux-omarchy-dtbs >= 7.3-77 before switching to deep sleep\"\n  exit 75\nfi\n\nif [[ ! -d $dt_root/gpio-keys/switch-lid || -e $dt_root/gpio-keys/switch-lid/wakeup-event-action ]]; then\n  omarchy-state set reboot-required\n  echo \"Reboot required to load the updated ASUS Zenbook 14 device tree before switching to deep sleep\"\n  exit 75\nfi\n\nsudo env PATH=\"$PATH\" OMARCHY_PATH=\"$OMARCHY_PATH\" OMARCHY_ZENBOOK_UX3480QA_DT_ROOT=\"$dt_root\" bash -euo pipefail -c '\n  source \"$OMARCHY_PATH/install/hardware/asus/fix-asus-zenbook-14-ux3480qa-boot.sh\"\n'",
+      "bodyTruncated": false,
       "date": "2026-11-27T15:01:45Z",
       "description": "Enable power tuning and PSCI deep sleep on the ASUS Zenbook 14 (UX3480QA)",
       "file": "1795791705.sh",
-      "lineCount": 51,
+      "lineCount": 33,
       "packagesAdded": [],
       "packagesRemoved": [],
       "path": "migrations/1795791705.sh",
@@ -6809,6 +6796,23 @@
       ]
     },
     {
+      "body": "echo \"Enable Bluetooth device privacy so Xbox controllers keep their pairing\"\n\n# Xbox controller support installed before the installer set this up leaves\n# BLE controllers flashing after pairing. Controllers paired before the change\n# must be forgotten and paired again to pick up the identity key. Only where\n# someone ran the Xbox installer: xpadneo itself becomes a default package, and\n# turning privacy on can make other LE devices paired here need pairing again.\nif omarchy-pkg-present xpadneo-dkms || [[ -e /etc/modules-load.d/xpadneo.conf ]]; then\n  # Only enable privacy automatically when the privileged check confirms there are no paired devices.\n  # sudo -n: without cached credentials, as from the login reminder, it gives the advice below instead of a password prompt.\n  if bonds=$(sudo -n bash -c 'compgen -G \"/var/lib/bluetooth/*/*/info\" >/dev/null || echo none' 2>/dev/null) &&\n    [[ $bonds == \"none\" ]]; then\n    # Left for the next start of Bluetooth: a device connected without pairing would drop on a restart.\n    omarchy-apply-bluetooth-privacy --no-restart\n    echo \"If an Xbox controller still flashes after pairing, forget it and pair it again.\"\n  else\n    omarchy-apply-bluetooth-privacy --check || echo \"If Bluetooth Xbox controllers keep flashing after pairing, run omarchy-apply-bluetooth-privacy. Other Bluetooth LE devices may then need pairing again.\"\n  fi\nfi",
+      "bodyTruncated": false,
+      "date": "2026-12-02T05:46:04Z",
+      "description": "Enable Bluetooth device privacy so Xbox controllers keep their pairing",
+      "file": "1796190364.sh",
+      "lineCount": 19,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796190364.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796190364.sh",
+      "timestamp": 1796190364,
+      "touches": [
+        "/etc/modules-load.d/xpadneo.conf",
+        "/var/lib/bluetooth/"
+      ]
+    },
+    {
       "body": "echo \"Give a console keymap the XKB layout the boot splash types the disk password with, where the splash's migration skipped it\"\n\n# 1795834060 skipped this on a machine whose edited omarchy_hooks.conf still set\n# Plymouth's line, then marked itself done, so merging the .pacnew later left the\n# splash a KEYMAP it cannot type with. Machine-wide, like that migration.\nmarker=/var/lib/omarchy/migrations/1796207640\n[[ ! -e $marker ]] || exit 0\n\nhooks=$(bash -c 'source <(cat -- /etc/mkinitcpio.conf /etc/mkinitcpio.conf.d/*.conf 2>/dev/null) && echo \" ${HOOKS[*]} \"')\npending=\"\"\nif [[ -e /etc/mkinitcpio.conf.d/omarchy_hooks.conf.pacnew && $hooks == *\" udev \"* && $hooks == *\" plymouth \"* && $hooks != *\" systemd \"* ]]; then\n  pending=$(bash -c '\n    files=(/etc/mkinitcpio.conf)\n    for file in /etc/mkinitcpio.conf.d/*.conf; do\n      if [[ $file == */omarchy_hooks.conf ]]; then\n        file+=.pacnew\n      fi\n      files+=(\"$file\")\n    done\n    source <(cat -- \"${files[@]}\" 2>/dev/null) && echo \" ${HOOKS[*]} \"\n  ')\nfi\n\n# Recorded before the lines go in, so a failed rebuild is retried once they are\n# there and the keymap no longer needs them.\nrebuild=$marker.rebuild\n\nsource \"$OMARCHY_PATH/install/provisioning/setup-form.sh\"\nvconsole_keymap=$(unset KEYMAP XKBLAYOUT; . /etc/vconsole.conf 2>/dev/null || true; [[ -n ${XKBLAYOUT:-} ]] || printf %s \"${KEYMAP:-}\")\nif [[ $hooks == *\" omarchy-splash \"* || $pending == *\" omarchy-splash \"* ]] && vconsole_xkb=$(omarchy_keymap_xkb_settings \"$vconsole_keymap\"); then\n  echo \"Giving console keymap $vconsole_keymap the XKB layout the boot splash types the disk password with\"\n  sudo install -Dm644 /dev/null \"$rebuild\"\n  { [[ -z $(tail -c 1 /etc/vconsole.conf) ]] || echo; printf '%s\\n' \"$vconsole_xkb\"; } | sudo tee -a /etc/vconsole.conf >/dev/null\nfi\n\n# Only an image the splash draws reads the new lines.\nif [[ -e $rebuild && $hooks == *\" omarchy-splash \"* ]] && ! sudo omarchy-update-boot-splash; then\n  echo \"A boot image was not rebuilt. Fix the error above, then run omarchy-migrate again before rebooting.\" >&2\n  exit 1\nfi",
       "bodyTruncated": true,
       "date": "2026-12-02T10:34:00Z",
@@ -6889,6 +6893,26 @@
       "touches": []
     },
     {
+      "body": "echo \"Switch single-kernel linux-omarchy systems to the prebuilt Intel IPU7 modules\"\n\nomarchy-pkg-present intel-ipu7-drivers-dkms linux-omarchy || exit 0\n\n# The prebuilt driver has modules for linux-omarchy only.\npkgbases=$(cat /usr/lib/modules/*/pkgbase 2>/dev/null | sort -u || true)\n[[ $pkgbases == \"linux-omarchy\" ]] || exit 0\n\nhard_dependents=$(expac -Q '%n %D' | awk '\n  {\n    for (i = 2; i <= NF; i++) {\n      if ($i ~ /^intel-ipu7-drivers-dkms([<>=]|$)/) {\n        print $1\n        break\n      }\n    }\n  }\n' | paste -sd ' ' -)\nif [[ -n $hard_dependents ]]; then\n  echo \"Keeping intel-ipu7-drivers-dkms for packages that require it: $hard_dependents\"\n  exit 0\nfi\n\nkernel_version=$(expac -Q '%v' linux-omarchy)\n# The driver package can have its own release number.\ndriver_targets_installed_kernel() {\n  expac \"$1\" -l $'\\n' '%D' linux-omarchy-ipu7 2>/dev/null | grep -Fx -- \"linux-omarchy=$kernel_version\" >/dev/null\n}\n\nreason_flag=\"--asdeps\"\nif pacman -Qqe intel-ipu7-drivers-dkms &>/dev/null; then\n  reason_flag=\"--asexplicit\"\nfi\n\nif ! driver_targets_installed_kernel -Q; then\n  if ! driver_targets_installed_kernel -S1; then\n    echo \"Waiting for linux-omarchy-ipu7 matching linux-omarchy $kernel_version\"\n    exit 75\n  fi\n",
+      "bodyTruncated": true,
+      "date": "2026-12-02T17:25:42Z",
+      "description": "Switch single-kernel linux-omarchy systems to the prebuilt Intel IPU7 modules",
+      "file": "1796232342.sh",
+      "lineCount": 58,
+      "packagesAdded": [
+        "linux-omarchy-ipu7"
+      ],
+      "packagesRemoved": [
+        "intel-ipu7-drivers-dkms"
+      ],
+      "path": "migrations/1796232342.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796232342.sh",
+      "timestamp": 1796232342,
+      "touches": [
+        "/usr/lib/modules/"
+      ]
+    },
+    {
       "body": "echo \"Enable s2idle deep sleep and USB power management on the HP OmniBook Ultra 14\"\n\n# See install/hardware/hp/fix-hp-omnibook-ultra-14-sleep.sh. Migrations run once\n# per user, so a later user finds the package installed and leaves the machine\n# as it is.\nif ! omarchy-hw-aarch64-qualcomm || ! omarchy-hw-match-device-tree hp,omnibook-ultra-kg0xxx || omarchy-pkg-present hp-omnibook-ultra-14-support; then\n  exit 0\nfi\n\n# Reliable open-lid s2idle requires linux-omarchy-dtbs >= 7.3-97 (drops\n# wakeup-event-action from switch-lid and disables unused uart21 so sync_state\n# completes) installed and booted on the running kernel.\ndt_root=\"${OMARCHY_DT_ROOT:-/sys/firmware/devicetree/base}\"\ndtbs_ver=$(pacman -Q linux-omarchy-dtbs 2>/dev/null | awk '{print $2}') || dtbs_ver=\"\"\nif [[ -z $dtbs_ver ]] || (( $(vercmp \"$dtbs_ver\" 7.3-97) < 0 )); then\n  echo \"Waiting for linux-omarchy-dtbs >= 7.3-97 before enabling s2idle sleep\"\n  exit 75\nfi\n\nif [[ ! -d $dt_root/gpio-keys/switch-lid || -e $dt_root/gpio-keys/switch-lid/wakeup-event-action ]]; then\n  omarchy-state set reboot-required\n  echo \"Reboot required to load the updated HP OmniBook Ultra 14 device tree before enabling s2idle sleep\"\n  exit 75\nfi\n\nif ! pacman -Si hp-omnibook-ultra-14-support &>/dev/null; then\n  echo \"Waiting for hp-omnibook-ultra-14-support to land in the configured repositories\"\n  exit 75\nfi\n\nomarchy-pkg-add hp-omnibook-ultra-14-support\nsudo udevadm control --reload >/dev/null 2>&1 || true\nsudo udevadm trigger --action=change --subsystem-match=platform --subsystem-match=pci >/dev/null 2>&1 || true",
       "bodyTruncated": false,
       "date": "2026-12-03T00:27:30Z",
@@ -6902,6 +6926,155 @@
       "path": "migrations/1796257650.sh",
       "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796257650.sh",
       "timestamp": 1796257650,
+      "touches": []
+    },
+    {
+      "body": "echo \"Switch Xbox controller support on linux-omarchy from xpadneo-dkms to the prebuilt, signed module\"\n\n# Under Secure Boot the kernel refuses the module xpadneo-dkms signs locally; linux-omarchy-xpadneo carries the\n# kernel build's own signature. Machines with any other kernel installed stay on DKMS.\nomarchy-pkg-present xpadneo-dkms linux-omarchy || exit 0\n\n# Kernels are the packages owning a modules.builtin; the tree kernel-modules-hook keeps for the running one has no owner.\nkernels=$(pacman -Qqo /usr/lib/modules/*/modules.builtin 2>/dev/null | sort -u || true)\nif [[ -z $kernels ]]; then\n  echo \"Waiting for the kernel package to finish installing\"\n  exit 75\nfi\n[[ $kernels == \"linux-omarchy\" ]] || exit 0\n\n# A kernel pinned with IgnorePkg never moves in step with the module package, which would then block updates; it stays on DKMS.\nwhile read -r pattern; do\n  case linux-omarchy in $pattern) exit 0 ;; esac\ndone < <(LC_ALL=C pacman-conf IgnorePkg 2>/dev/null || true)\n\ninstalled=$(pacman -Q linux-omarchy | cut -d' ' -f2)\noffered=$(pacman -Si linux-omarchy-xpadneo 2>/dev/null | grep -o -m1 'linux-omarchy=[^ ]*' || true)\n\nif [[ $offered != \"linux-omarchy=$installed\" ]] || ! pacman -Si xpadneo &>/dev/null; then\n  echo \"Waiting for linux-omarchy-xpadneo $installed to reach this machine's packages\"\n  exit 75\nfi\n\n# Both packages conflict with xpadneo-dkms, so --ask 4 swaps it out in the same transaction and a driver stays installed.\nsudo pacman -S --noconfirm --needed --ask 4 linux-omarchy-xpadneo xpadneo\n\n# Loads the signed module now where Secure Boot refused the DKMS one; after a kernel update it waits for the reboot.\nsudo modprobe hid_xpadneo 2>/dev/null || true",
+      "bodyTruncated": false,
+      "date": "2026-12-03T08:47:04Z",
+      "description": "Switch Xbox controller support on linux-omarchy from xpadneo-dkms to the prebuilt, signed module",
+      "file": "1796287624.sh",
+      "lineCount": 32,
+      "packagesAdded": [
+        "linux-omarchy-xpadneo",
+        "xpadneo"
+      ],
+      "packagesRemoved": [],
+      "path": "migrations/1796287624.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796287624.sh",
+      "timestamp": 1796287624,
+      "touches": [
+        "/usr/lib/modules/"
+      ]
+    },
+    {
+      "body": "echo \"Swap stock Mesa and vulkan-asahi to mesa-aurora and vulkan-aurora for linux-aurora 7.3+\"\n\n# The update that ships bin/omarchy-update-apple-graphics still executes the\n# previous bin/omarchy-update in memory, which does not call it directly yet.\n# Running it here covers that first update before reboot; bin/omarchy-update\n# also calls it directly so later 7.2 -> 7.3 upgrades are covered too.\nomarchy-update-apple-graphics",
+      "bodyTruncated": false,
+      "date": "2026-12-03T09:51:40Z",
+      "description": "Swap stock Mesa and vulkan-asahi to mesa-aurora and vulkan-aurora for linux-aurora 7.3+",
+      "file": "1796291500.sh",
+      "lineCount": 7,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796291500.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796291500.sh",
+      "timestamp": 1796291500,
+      "touches": []
+    },
+    {
+      "body": "echo \"Move legacy Apple Silicon screen-share picker and voxtype builds to packaged builds\"\n\n# Legacy omarchy-mac installed hyprland-preview-share-picker-git and built\n# voxtype from AUR source on aarch64. Match exact package names on Apple\n# Silicon only so x86 user opt-ins and voxtype-bin (which provides voxtype)\n# stay untouched, while still catching packages backed by a leftover\n# [omarchy-aarch64] sync database.\nomarchy-hw-aarch64-apple || exit 0\n\ninstalled=$(pacman -Qq)\n\nif grep -Fxq 'voxtype' <<<\"$installed\"; then\n  if ! pacman -Si omarchy/voxtype-bin >/dev/null 2>&1; then\n    echo \"Waiting for omarchy/voxtype-bin before replacing voxtype\"\n    exit 75\n  fi\n  omarchy-update-pacman -S --needed --noconfirm --ask=4 omarchy/voxtype-bin\nfi\n\nif grep -Fxq 'hyprland-preview-share-picker-git' <<<\"$installed\"; then\n  picker_ver=$(LC_ALL=C pacman -Si omarchy/hyprland-preview-share-picker 2>/dev/null | awk '/^Version[[:space:]]*:/ { print $NF; exit }') || picker_ver=\"\"\n  if [[ -z $picker_ver ]] || (( $(vercmp \"$picker_ver\" 0.3.0.r3.g07602ef-3) < 0 )); then\n    echo \"Waiting for omarchy/hyprland-preview-share-picker >= 0.3.0.r3.g07602ef-3 before replacing hyprland-preview-share-picker-git\"\n    exit 75\n  fi\n  omarchy-update-pacman -S --needed --noconfirm --ask=4 omarchy/hyprland-preview-share-picker\nfi",
+      "bodyTruncated": false,
+      "date": "2026-12-03T09:53:21Z",
+      "description": "Move legacy Apple Silicon screen-share picker and voxtype builds to packaged builds",
+      "file": "1796291601.sh",
+      "lineCount": 27,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796291601.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796291601.sh",
+      "timestamp": 1796291601,
+      "touches": []
+    },
+    {
+      "body": "echo \"Install and enable intel-lpmd on Arrow Lake-H Intel laptops\"\n\nif ! omarchy-hw-intel || ! omarchy-battery-present; then\n  exit 0\nfi\n\ncpu_model=$(grep -m1 \"^model\\s*:\" /proc/cpuinfo 2>/dev/null | cut -d: -f2 | tr -d ' ')\nif [[ $cpu_model != \"197\" ]]; then\n  exit 0\nfi\n\nstate=$(systemctl is-enabled intel_lpmd.service 2>/dev/null || true)\ncase $state in\n  masked | masked-runtime) exit 0 ;;\nesac\n\nomarchy-pkg-add intel-lpmd\n\nstate=$(systemctl is-enabled intel_lpmd.service 2>/dev/null || true)\ncase $state in\n  masked | masked-runtime) exit 0 ;;\n  enabled | enabled-runtime)\n    if ! systemctl is-active --quiet intel_lpmd.service 2>/dev/null; then\n      sudo systemctl start intel_lpmd.service\n    fi\n    exit 0\n    ;;\nesac\n\nsudo systemctl enable --now intel_lpmd.service",
+      "bodyTruncated": false,
+      "date": "2026-12-03T10:03:32Z",
+      "description": "Install and enable intel-lpmd on Arrow Lake-H Intel laptops",
+      "file": "1796292212.sh",
+      "lineCount": 30,
+      "packagesAdded": [
+        "intel-lpmd"
+      ],
+      "packagesRemoved": [],
+      "path": "migrations/1796292212.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796292212.sh",
+      "timestamp": 1796292212,
+      "touches": []
+    },
+    {
+      "body": "echo \"Install omarchy-boot-secure for opt-in UEFI Secure Boot\"\n\n# omarchy-boot-secure has no aarch64 build (install/omarchy-x86_64-only.packages).\nif omarchy-hw-x86; then\n  omarchy-pkg-add omarchy-boot-secure\nfi",
+      "bodyTruncated": false,
+      "date": "2026-12-03T11:18:30Z",
+      "description": "Install omarchy-boot-secure for opt-in UEFI Secure Boot",
+      "file": "1796296710.sh",
+      "lineCount": 6,
+      "packagesAdded": [
+        "omarchy-boot-secure"
+      ],
+      "packagesRemoved": [],
+      "path": "migrations/1796296710.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796296710.sh",
+      "timestamp": 1796296710,
+      "touches": []
+    },
+    {
+      "body": "echo \"Make Bluetooth Xbox controllers work out of the box on linux-omarchy\"\n\nomarchy-pkg-present linux-omarchy || exit 0\n\n# Already set up, through the Xbox installer or the move off xpadneo-dkms just before this.\nif omarchy-pkg-present xpadneo || omarchy-pkg-present xpadneo-dkms; then\n  exit 0\nfi\n\n# Kernels are the packages owning a modules.builtin, which the tree kernel-modules-hook keeps for the running one is not.\nkernels=$(pacman -Qqo /usr/lib/modules/*/modules.builtin 2>/dev/null | sort -u || true)\nif [[ -z $kernels ]]; then\n  echo \"Waiting for the kernel package to finish installing\"\n  exit 75\nfi\n# Another kernel needs DKMS, which stays a choice in Install > Gaming > Xbox Controllers.\n[[ $kernels == \"linux-omarchy\" ]] || exit 0\n\n# A kernel pinned with IgnorePkg never moves in step with the module package, which would then block updates.\nwhile read -r pattern; do\n  case linux-omarchy in $pattern) exit 0 ;; esac\ndone < <(LC_ALL=C pacman-conf IgnorePkg 2>/dev/null || true)\n\ninstalled=$(pacman -Q linux-omarchy | cut -d' ' -f2)\noffered=$(pacman -Si linux-omarchy-xpadneo 2>/dev/null | grep -o -m1 'linux-omarchy=[^ ]*' || true)\n\nif [[ $offered != \"linux-omarchy=$installed\" ]] || ! pacman -Si xpadneo &>/dev/null; then\n  echo \"Waiting for linux-omarchy-xpadneo $installed to reach this machine's packages\"\n  exit 75\nfi\n\nomarchy-pkg-add linux-omarchy-xpadneo xpadneo",
+      "bodyTruncated": false,
+      "date": "2026-12-03T12:29:06Z",
+      "description": "Make Bluetooth Xbox controllers work out of the box on linux-omarchy",
+      "file": "1796300946.sh",
+      "lineCount": 32,
+      "packagesAdded": [
+        "linux-omarchy-xpadneo",
+        "xpadneo"
+      ],
+      "packagesRemoved": [],
+      "path": "migrations/1796300946.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796300946.sh",
+      "timestamp": 1796300946,
+      "touches": [
+        "/usr/lib/modules/"
+      ]
+    },
+    {
+      "body": "echo \"Switch Wi-Fi power save to battery-only management for verified radios\"\n\nsudo env PATH=\"$PATH\" OMARCHY_PATH=\"$OMARCHY_PATH\" bash -euo pipefail -c '\n  removed=0\n  for legacy in \\\n    /etc/NetworkManager/conf.d/zz-intel-ax211-wifi-powersave.conf \\\n    /etc/NetworkManager/conf.d/zz-zenbook-a16-wifi-powersave.conf \\\n    /etc/NetworkManager/conf.d/zz-zenbook-14-ux3480qa-wifi-powersave.conf; do\n    if [[ -e $legacy ]]; then\n      rm -f \"$legacy\"\n      removed=1\n    fi\n  done\n\n  if (( removed )) && command -v nmcli >/dev/null 2>&1; then\n    nmcli general reload conf >/dev/null 2>&1 || true\n  fi\n\n  if [[ -d /run/udev ]] && ! systemd-detect-virt --chroot -q 2>/dev/null && command -v udevadm >/dev/null 2>&1; then\n    udevadm control --reload >/dev/null 2>&1 || true\n  fi\n\n  if [[ -x /usr/bin/omarchy-network-wifi-powersave ]]; then\n    /usr/bin/omarchy-network-wifi-powersave auto || true\n  elif [[ -x \"$OMARCHY_PATH/bin/omarchy-network-wifi-powersave\" ]]; then\n    \"$OMARCHY_PATH/bin/omarchy-network-wifi-powersave\" auto || true\n  fi\n'",
+      "bodyTruncated": false,
+      "date": "2026-12-03T15:15:05Z",
+      "description": "Switch Wi-Fi power save to battery-only management for verified radios",
+      "file": "1796310905.sh",
+      "lineCount": 28,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796310905.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796310905.sh",
+      "timestamp": 1796310905,
+      "touches": [
+        "/etc/NetworkManager/conf.d/zz-intel-ax211-wifi-powersave.conf",
+        "/etc/NetworkManager/conf.d/zz-zenbook-14-ux3480qa-wifi-powersave.conf",
+        "/etc/NetworkManager/conf.d/zz-zenbook-a16-wifi-powersave.conf",
+        "/usr/bin/omarchy-network-wifi-powersave"
+      ]
+    },
+    {
+      "body": "echo \"Install the Tiny status bar\"\n\n# Tiny shows a status bar with omarchy-tiny-status, now a base package, so it\n# works offline. A checkout can run ahead of the package.\nif ! pacman -Si omarchy-tiny-status &>/dev/null; then\n  echo \"Waiting for the omarchy-tiny-status package to reach the repository\" >&2\n  exit 75\nfi\n\nomarchy-pkg-add omarchy-tiny-status",
+      "bodyTruncated": false,
+      "date": "2026-12-03T17:17:51Z",
+      "description": "Install the Tiny status bar",
+      "file": "1796318271.sh",
+      "lineCount": 10,
+      "packagesAdded": [
+        "omarchy-tiny-status"
+      ],
+      "packagesRemoved": [],
+      "path": "migrations/1796318271.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796318271.sh",
+      "timestamp": 1796318271,
+      "touches": []
+    },
+    {
+      "body": "echo \"Install the Tiny launcher\"\n\n# Tiny opens apps with omarchy-tiny-launcher on Super+Space, now a base\n# package, so it works offline. A checkout can run ahead of the package.\nif ! pacman -Si omarchy-tiny-launcher &>/dev/null; then\n  echo \"Waiting for the omarchy-tiny-launcher package to reach the repository\" >&2\n  exit 75\nfi\n\nomarchy-pkg-add omarchy-tiny-launcher",
+      "bodyTruncated": false,
+      "date": "2026-12-03T18:05:25Z",
+      "description": "Install the Tiny launcher",
+      "file": "1796321125.sh",
+      "lineCount": 10,
+      "packagesAdded": [
+        "omarchy-tiny-launcher"
+      ],
+      "packagesRemoved": [],
+      "path": "migrations/1796321125.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796321125.sh",
+      "timestamp": 1796321125,
       "touches": []
     }
   ],

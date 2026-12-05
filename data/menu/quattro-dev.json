@@ -7121,6 +7121,24 @@
       "when": null
     },
     {
+      "action": "omarchy-launch-floating-terminal-with-presentation omarchy-setup-security-secure-boot",
+      "aliases": [],
+      "checked": null,
+      "command": null,
+      "declared": true,
+      "depth": 2,
+      "icon": "󰒃",
+      "iconFont": null,
+      "id": "setup.security.secure-boot",
+      "kind": "action",
+      "label": "Secure Boot",
+      "parent": "setup.security",
+      "provider": null,
+      "target": null,
+      "title": null,
+      "when": "omarchy-pkg-present omarchy-boot-secure && { [[ $(omarchy-boot-backend) == \"systemd-boot\" ]] || omarchy-boot-switch --available; }"
+    },
+    {
       "action": "omarchy-launch-floating-terminal-with-presentation omarchy-setup-security-ssh-agent",
       "aliases": [],
       "checked": null,
@@ -7233,7 +7251,7 @@
       "when": "[[ -d /sys/firmware/efi ]]"
     },
     {
-      "action": "systemctl hibernate",
+      "action": "omarchy-system hibernate",
       "aliases": [],
       "checked": null,
       "command": null,
@@ -7377,7 +7395,7 @@
       "when": "grep -q '/[.]snapshots/[0-9]*/snapshot' /proc/cmdline && [[ $(omarchy-boot-backend) == systemd-boot ]]"
     },
     {
-      "action": "systemctl suspend",
+      "action": "omarchy-system suspend",
       "aliases": [],
       "checked": null,
       "command": null,
@@ -7455,7 +7473,7 @@
       "when": null
     },
     {
-      "action": "pkill hyprpicker || hyprpicker -a",
+      "action": "omarchy-capture-color",
       "aliases": [],
       "checked": null,
       "command": null,
@@ -8408,24 +8426,6 @@
       "target": null,
       "title": null,
       "when": null
-    },
-    {
-      "action": "omarchy-launch-floating-terminal-with-presentation omarchy-update-secure-bootloader",
-      "aliases": [],
-      "checked": null,
-      "command": null,
-      "declared": true,
-      "depth": 1,
-      "icon": "󰒃",
-      "iconFont": null,
-      "id": "update.bootloader",
-      "kind": "action",
-      "label": "Secure Bootloader",
-      "parent": "update",
-      "provider": null,
-      "target": null,
-      "title": null,
-      "when": "[[ $(omarchy-boot-backend) == \"limine\" ]] && omarchy-boot-switch --available"
     },
     {
       "action": null,
@@ -10992,7 +10992,7 @@
               "when": null
             },
             {
-              "action": "pkill hyprpicker || hyprpicker -a",
+              "action": "omarchy-capture-color",
               "aliases": [],
               "checked": null,
               "children": [],
@@ -12326,6 +12326,25 @@
               "target": null,
               "title": null,
               "when": null
+            },
+            {
+              "action": "omarchy-launch-floating-terminal-with-presentation omarchy-setup-security-secure-boot",
+              "aliases": [],
+              "checked": null,
+              "children": [],
+              "command": null,
+              "declared": true,
+              "depth": 2,
+              "icon": "󰒃",
+              "iconFont": null,
+              "id": "setup.security.secure-boot",
+              "kind": "action",
+              "label": "Secure Boot",
+              "parent": "setup.security",
+              "provider": null,
+              "target": null,
+              "title": null,
+              "when": "omarchy-pkg-present omarchy-boot-secure && { [[ $(omarchy-boot-backend) == \"systemd-boot\" ]] || omarchy-boot-switch --available; }"
             }
           ],
           "command": null,
@@ -17521,25 +17540,6 @@
           "when": null
         },
         {
-          "action": "omarchy-launch-floating-terminal-with-presentation omarchy-update-secure-bootloader",
-          "aliases": [],
-          "checked": null,
-          "children": [],
-          "command": null,
-          "declared": true,
-          "depth": 1,
-          "icon": "󰒃",
-          "iconFont": null,
-          "id": "update.bootloader",
-          "kind": "action",
-          "label": "Secure Bootloader",
-          "parent": "update",
-          "provider": null,
-          "target": null,
-          "title": null,
-          "when": "[[ $(omarchy-boot-backend) == \"limine\" ]] && omarchy-boot-switch --available"
-        },
-        {
           "action": null,
           "aliases": [],
           "checked": null,
@@ -18253,7 +18253,7 @@
           "when": null
         },
         {
-          "action": "systemctl suspend",
+          "action": "omarchy-system suspend",
           "aliases": [],
           "checked": null,
           "children": [],
@@ -18272,7 +18272,7 @@
           "when": "! omarchy-toggle-enabled suspend-off && ! omarchy-sleep-disabled"
         },
         {
-          "action": "systemctl hibernate",
+          "action": "omarchy-system hibernate",
           "aliases": [],
           "checked": null,
           "children": [],

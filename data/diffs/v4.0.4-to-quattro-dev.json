@@ -641,6 +641,14 @@
       },
       {
         "action": [
+          "pkill hyprpicker || hyprpicker -a",
+          "omarchy-capture-color"
+        ],
+        "chord": "SUPER + PRINT",
+        "label": "Color picker"
+      },
+      {
+        "action": [
           "{ omarchy = \"terminal\" }",
           "o.launch_terminal()"
         ],
@@ -898,7 +906,7 @@
     ],
     "counts": {
       "added": 43,
-      "changedAction": 90,
+      "changedAction": 91,
       "from": 228,
       "fromRecords": 228,
       "removed": 32,
@@ -1108,12 +1116,16 @@
       "omarchy-camera-relay",
       "omarchy-camera-relay-daemon",
       "omarchy-camera-tuning",
+      "omarchy-capture-color",
       "omarchy-capture-screenrecording-process",
       "omarchy-chromium-add-feature",
+      "omarchy-clipboard-send",
       "omarchy-cmd-browser-handoff",
+      "omarchy-cmd-browser-prewarm-stop",
       "omarchy-cmd-complete",
       "omarchy-cmd-default-browser",
       "omarchy-cmd-editor-mimetypes",
+      "omarchy-cmd-run",
       "omarchy-crash-mute",
       "omarchy-default-browser-offer-chrome",
       "omarchy-default-browser-switch-to-chrome",
@@ -1229,6 +1241,7 @@
       "omarchy-pkg-add-curated",
       "omarchy-pkg-defaults",
       "omarchy-powerprofiles-floor",
+      "omarchy-powerprofiles-monitor",
       "omarchy-provision-hardware",
       "omarchy-provision-next-boot",
       "omarchy-realtime-repair",
@@ -1268,6 +1281,8 @@
       "omarchy-setup-keyboard",
       "omarchy-setup-security-fingerprint-enroll",
       "omarchy-setup-security-passwordless-login",
+      "omarchy-setup-security-secure-boot",
+      "omarchy-setup-security-secure-boot-resume",
       "omarchy-setup-security-ssh-agent",
       "omarchy-sleep-disabled",
       "omarchy-system",
@@ -1294,6 +1309,7 @@
       "omarchy-theme-set-icons",
       "omarchy-theme-set-keyboard-razer",
       "omarchy-theme-set-qt",
+      "omarchy-theme-set-retroarch",
       "omarchy-theme-set-splash",
       "omarchy-theme-set-splash-colors",
       "omarchy-theme-set-splash-icon",
@@ -1308,7 +1324,6 @@
       "omarchy-update-legacy-mac-check",
       "omarchy-update-pacman",
       "omarchy-update-qualcomm-device-trees",
-      "omarchy-update-secure-bootloader",
       "omarchy-webapp-window-class",
       "omarchy-windows-key"
     ],
@@ -1378,6 +1393,15 @@
           ]
         },
         "name": "omarchy-bar"
+      },
+      {
+        "fields": {
+          "args": [
+            "[--no-osd] [--monitor name] [+N%|N%-|N%|off|on]",
+            "[--no-osd] [--monitor <name>] [<+N%>|<N%->|<N%>|off|on]"
+          ]
+        },
+        "name": "omarchy-brightness-display"
       },
       {
         "fields": {
@@ -1561,7 +1585,7 @@
         "fields": {
           "args": [
             "[up|down|SCALE]",
-            "[--monitor NAME] [up|down|SCALE]"
+            "[--monitor <name>] [up|down|<scale>]"
           ],
           "examples": [
             [
@@ -1876,10 +1900,28 @@
         "fields": {
           "args": [
             "[--app-name <app-name>] [-g <glyph>] [-u <low|normal|critical>] [-i <icon>] [-t <ms>] [-r <id>] [-p] [--image <path-or-uri>] <headline> [description] [--exec <program> [args...]]",
-            "[--app-name <app-name>] [-g <glyph>] [-u <low|normal|critical>] [-i <icon>] [-t <ms>] [-r <id>] [-p] [--transient] [--sticky] [--image <path-or-uri>] <headline> [description] [--exec <program> [args...] | --action <label> <program> [words...]... [--with <args...>]]"
+            "[--app-name <app-name>] [-g <glyph>] [-u <low|normal|critical>] [-i <icon>] [-t <ms>] [-r <id>] [-p] [--transient] [--sticky] [--body-text <text>] [--image <path-or-uri>] <headline> [description] [--exec <program> [args...] | --action <label> <program> [words...]... [--with <args...>]]"
           ]
         },
         "name": "omarchy-notification-send"
+      },
+      {
+        "fields": {
+          "args": [
+            "[git-url] [--enable] [--yes]",
+            "[git-url] [--enable] [placement] [--yes]"
+          ],
+          "examples": [
+            [
+              "omarchy plugin add https://github.com/acme/omarchy-weather.git --enable"
+            ],
+            [
+              "omarchy plugin add https://github.com/acme/omarchy-weather.git --enable",
+              "omarchy plugin add https://github.com/acme/omarchy-weather.git --section tray --yes"
+            ]
+          ]
+        },
+        "name": "omarchy-plugin-add"
       },
       {
         "fields": {
@@ -2221,11 +2263,11 @@
       }
     ],
     "counts": {
-      "added": 272,
-      "changed": 74,
+      "added": 279,
+      "changed": 76,
       "from": 444,
       "removed": 22,
-      "to": 694
+      "to": 701
     },
     "removed": [
       "omarchy-install-chromium-google-account",
@@ -2460,6 +2502,7 @@
       "setup.region.language",
       "setup.region.timezone",
       "setup.security.passwordless-login",
+      "setup.security.secure-boot",
       "setup.security.ssh-agent",
       "system.about",
       "system.firmware",
@@ -2487,7 +2530,6 @@
       "trigger.toggle.notifications-on",
       "trigger.toggle.screensaver-off",
       "trigger.toggle.screensaver-on",
-      "update.bootloader",
       "update.config.dock",
       "update.games",
       "update.icons",
@@ -3322,6 +3364,10 @@
       },
       {
         "fields": {
+          "action": [
+            "systemctl hibernate",
+            "omarchy-system hibernate"
+          ],
           "when": [
             "omarchy-hibernation-available",
             "omarchy-hibernation-available && ! omarchy-sleep-disabled"
@@ -3358,12 +3404,25 @@
       },
       {
         "fields": {
+          "action": [
+            "systemctl suspend",
+            "omarchy-system suspend"
+          ],
           "when": [
             "! omarchy-toggle-enabled suspend-off",
             "! omarchy-toggle-enabled suspend-off && ! omarchy-sleep-disabled"
           ]
         },
         "id": "system.suspend"
+      },
+      {
+        "fields": {
+          "action": [
+            "pkill hyprpicker || hyprpicker -a",
+            "omarchy-capture-color"
+          ]
+        },
+        "id": "trigger.capture.color"
       },
       {
         "fields": {
@@ -3386,7 +3445,7 @@
     ],
     "counts": {
       "added": 238,
-      "changed": 96,
+      "changed": 97,
       "from": 333,
       "removed": 78,
       "to": 493
@@ -3475,9 +3534,9 @@
   "migrations": {
     "counts": {
       "from": 106,
-      "new": 316,
+      "new": 323,
       "removed": 0,
-      "to": 422
+      "to": 429
     },
     "new": [
       {
@@ -5011,6 +5070,11 @@
         "file": "1796232342.sh"
       },
       {
+        "date": "2026-12-02T21:46:12Z",
+        "description": "Switch multi-kernel linux-omarchy NVIDIA systems from DKMS to prebuilt modules",
+        "file": "1796247972.sh"
+      },
+      {
         "date": "2026-12-03T00:27:30Z",
         "description": "Enable s2idle deep sleep and USB power management on the HP OmniBook Ultra 14",
         "file": "1796257650.sh"
@@ -5059,6 +5123,36 @@
         "date": "2026-12-03T18:05:25Z",
         "description": "Install the Tiny launcher",
         "file": "1796321125.sh"
+      },
+      {
+        "date": "2026-12-04T01:00:00Z",
+        "description": "Disable Limine snapshot sync when Limine is not the active boot loader",
+        "file": "1796346000.sh"
+      },
+      {
+        "date": "2026-12-04T08:10:30Z",
+        "description": "Update the sleep-lock service lifetime on upgraded installs",
+        "file": "1796371830.sh"
+      },
+      {
+        "date": "2026-12-04T08:19:12Z",
+        "description": "Grant local seat access to DRM accelerator devices (Intel NPU)",
+        "file": "1796372352.sh"
+      },
+      {
+        "date": "2026-12-04T08:19:13Z",
+        "description": "Install intel-lpmd wake-boost sleep hook on laptops with LP-E core confinement",
+        "file": "1796372353.sh"
+      },
+      {
+        "date": "2026-12-04T10:15:25Z",
+        "description": "Install ROCm's GPU tools for AMD GPUs, so btop shows the GPU",
+        "file": "1796379325.sh"
+      },
+      {
+        "date": "2026-12-05T07:56:39Z",
+        "description": "Move Files (Folio) pinned folders to Folio's own bookmarks file",
+        "file": "1796457399.sh"
       }
     ],
     "removed": []

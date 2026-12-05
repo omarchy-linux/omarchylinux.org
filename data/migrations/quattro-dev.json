@@ -1,5 +1,5 @@
 {
-  "count": 422,
+  "count": 429,
   "generatedFrom": "data/source/quattro-dev/migrations",
   "migrations": [
     {
@@ -234,12 +234,12 @@
       "touches": []
     },
     {
-      "body": "echo \"Normalize Snapper snapshot services\"\n\nOMARCHY_PATH=\"${OMARCHY_PATH:-/usr/share/omarchy}\"\nsnapper_config_script=/usr/share/omarchy/install/config/snapper.sh\nif [[ ! -f $snapper_config_script ]]; then\n  snapper_config_script=\"$OMARCHY_PATH/install/config/snapper.sh\"\nfi\n\nas_root() {\n  if (( EUID == 0 )); then\n    \"$@\"\n  else\n    sudo \"$@\"\n  fi\n}\n\nunit_enabled() {\n  systemctl is-enabled --quiet \"$1\" >/dev/null 2>&1\n}\n\nunit_active() {\n  systemctl is-active --quiet \"$1\" >/dev/null 2>&1\n}\n\nneeds_repair=0\n\n[[ -f /etc/snapper/configs/root ]] || needs_repair=1\n\nif ! unit_enabled snapper-cleanup.timer || ! unit_active snapper-cleanup.timer; then\n  needs_repair=1\nfi\n\nif ! unit_enabled limine-snapper-sync.service || ! unit_active limine-snapper-sync.service; then\n  needs_repair=1\nfi\n\n(( needs_repair )) || exit 0\n\nas_root env OMARCHY_PATH=\"$OMARCHY_PATH\" bash -euo pipefail \"$snapper_config_script\"",
-      "bodyTruncated": false,
+      "body": "echo \"Normalize Snapper snapshot services\"\n\nOMARCHY_PATH=\"${OMARCHY_PATH:-/usr/share/omarchy}\"\nsnapper_config_script=/usr/share/omarchy/install/config/snapper.sh\nif [[ ! -f $snapper_config_script ]]; then\n  snapper_config_script=\"$OMARCHY_PATH/install/config/snapper.sh\"\nfi\n\nas_root() {\n  if (( EUID == 0 )); then\n    \"$@\"\n  else\n    sudo \"$@\"\n  fi\n}\n\nunit_enabled() {\n  systemctl is-enabled --quiet \"$1\" >/dev/null 2>&1\n}\n\nunit_active() {\n  systemctl is-active --quiet \"$1\" >/dev/null 2>&1\n}\n\nneeds_repair=0\nsnapper_root_config=\"${OMARCHY_SNAPPER_ROOT_CONFIG:-/etc/snapper/configs/root}\"\n\n[[ -f $snapper_root_config ]] || needs_repair=1\n\nif ! unit_enabled snapper-cleanup.timer || ! unit_active snapper-cleanup.timer; then\n  needs_repair=1\nfi\n\n# Mirror install/config/snapper.sh, which only enables limine-snapper-sync.service\n# when the active boot backend is limine.\nif [[ $(omarchy-boot-backend 2>/dev/null || true) == \"limine\" ]]; then\n  if ! unit_enabled limine-snapper-sync.service || ! unit_active limine-snapper-sync.service; then\n    needs_repair=1\n  fi\nfi",
+      "bodyTruncated": true,
       "date": "2026-06-20T19:44:37Z",
       "description": "Normalize Snapper snapshot services",
       "file": "1781984677.sh",
-      "lineCount": 39,
+      "lineCount": 44,
       "packagesAdded": [],
       "packagesRemoved": [],
       "path": "migrations/1781984677.sh",
@@ -305,12 +305,12 @@
       ]
     },
     {
-      "body": "echo \"Keep non-Latin keyboard layouts out of the initramfs so the LUKS passphrase stays typeable\"\n\n# Bundling vconsole.conf in the initramfs makes Plymouth apply the user's\n# layout at the LUKS prompt. For layouts that don't type Latin letters, that\n# makes the (Latin) passphrase untypeable and locks the user out (#6229).\n# Drop the bundling for those layouts and rebuild the UKI. The packaged\n# omarchy_hooks.conf now applies the same condition on every rebuild.\n\nhooks_conf=\"/etc/mkinitcpio.conf.d/omarchy_hooks.conf\"\n\n# vconsole.conf only guarantees KEYMAP, and it need not exist at all. Sourcing\n# one that isn't there fails, and under omarchy-migrate's `bash -euo pipefail`\n# that aborts every migration behind this one. Unset first so an exported\n# XKBLAYOUT can't answer for a file that sets none.\nlayout=\"\"\n[[ -f /etc/vconsole.conf ]] && layout=$(unset XKBLAYOUT; . /etc/vconsole.conf; echo \"${XKBLAYOUT:-}\")\nlayout=\"${layout%%,*}\"\n\nif [[ $layout =~ ^(af|am|ara|bd|bg|by|et|ge|gr|il|in|iq|ir|kg|kh|kz|la|lk|mk|mm|mn|mv|np|rs|ru|sy|th|tj|ua)$ ]] &&\n  [[ -f $hooks_conf ]] && grep -qx 'FILES+=(/etc/vconsole.conf)' \"$hooks_conf\"; then\n  sudo sed -i '\\|^FILES+=(/etc/vconsole.conf)$|d' \"$hooks_conf\"\n\n  if omarchy-cmd-present limine-mkinitcpio; then\n    sudo limine-mkinitcpio\n  fi\nfi",
-      "bodyTruncated": false,
+      "body": "echo \"Keep non-Latin keyboard layouts out of the initramfs so the LUKS passphrase stays typeable\"\n\n# Bundling vconsole.conf in the initramfs makes Plymouth apply the user's\n# layout at the LUKS prompt. For layouts that don't type Latin letters, that\n# makes the (Latin) passphrase untypeable and locks the user out (#6229).\n# Drop the bundling for those layouts and rebuild the UKI. The packaged\n# omarchy_hooks.conf now applies the same condition on every rebuild.\n\nhooks_conf=\"${OMARCHY_MKINITCPIO_HOOKS_CONF:-/etc/mkinitcpio.conf.d/omarchy_hooks.conf}\"\nvconsole_conf=\"${OMARCHY_VCONSOLE_CONF:-/etc/vconsole.conf}\"\nmkinitcpio_cmd=\"${OMARCHY_BOOT_MKINITCPIO:-/usr/bin/mkinitcpio}\"\nrebuild_pending=\"${OMARCHY_VCONSOLE_REBUILD_PENDING:-/var/lib/omarchy/migrations/1784476564.rebuild-pending}\"\n\n# vconsole.conf only guarantees KEYMAP, and it need not exist at all. Sourcing\n# one that isn't there fails, and under omarchy-migrate's `bash -euo pipefail`\n# that aborts every migration behind this one. Unset first so an exported\n# XKBLAYOUT can't answer for a file that sets none.\nlayout=\"\"\n[[ -f $vconsole_conf ]] && layout=$(unset XKBLAYOUT; . \"$vconsole_conf\"; echo \"${XKBLAYOUT:-}\")\nlayout=\"${layout%%,*}\"\n\nneeds_edit=0\nif [[ $layout =~ ^(af|am|ara|bd|bg|by|et|ge|gr|il|in|iq|ir|kg|kh|kz|la|lk|mk|mm|mn|mv|np|rs|ru|sy|th|tj|ua)$ ]] &&\n  [[ -f $hooks_conf ]] && grep -qx 'FILES+=(/etc/vconsole.conf)' \"$hooks_conf\"; then\n  needs_edit=1\nfi\n(( needs_edit )) || [[ -e $rebuild_pending ]] || exit 0\n\nrebuild=()\nbackends=$(omarchy-boot-backend --managed 2>/dev/null || true)\nif [[ -n $backends && $backends != \"none\" ]]; then\n  rebuild=(omarchy-boot-rebuild)\nelif omarchy-hw-aarch64-apple && [[ -x $mkinitcpio_cmd ]]; then\n  rebuild=(\"$mkinitcpio_cmd\" -P)\nfi\n\nif (( needs_edit )); then\n  # Record the rebuild before removing the line that triggers it.\n  if (( ${#rebuild[@]} )); then\n    sudo install -Dm644 /dev/null \"$rebuild_pending\"",
+      "bodyTruncated": true,
       "date": "2026-07-19T15:56:04Z",
       "description": "Keep non-Latin keyboard layouts out of the initramfs so the LUKS passphrase stays typeable",
       "file": "1784476564.sh",
-      "lineCount": 26,
+      "lineCount": 52,
       "packagesAdded": [],
       "packagesRemoved": [],
       "path": "migrations/1784476564.sh",
@@ -318,7 +318,9 @@
       "timestamp": 1784476564,
       "touches": [
         "/etc/mkinitcpio.conf.d/omarchy_hooks.conf",
-        "/etc/vconsole.conf"
+        "/etc/vconsole.conf",
+        "/usr/bin/mkinitcpio",
+        "/var/lib/omarchy/migrations/1784476564.rebuild-pending"
       ]
     },
     {
@@ -514,12 +516,12 @@
       "touches": []
     },
     {
-      "body": "echo \"Unpack the initramfs synchronously so Plymouth survives early boot\"\n\n# Kernel 7.1 unpacks the initramfs asynchronously, which races /init: the\n# early /proc, /sys, /dev, and /run mounts fail while unpacking settles, so\n# plymouthd exits when it can't read /proc/cmdline and encrypted boots fall\n# back to an unthemed text LUKS prompt. Force synchronous unpacking until the\n# race is fixed upstream. The packaged omarchy-defaults.conf now carries the\n# same parameter for fresh installs.\n\nif omarchy-cmd-present limine-mkinitcpio &&\n  [[ -f /etc/limine-entry-tool.d/omarchy-defaults.conf ]] &&\n  ! grep -rqs \"initramfs_async\" /etc/limine-entry-tool.d/ /etc/default/limine; then\n  echo 'KERNEL_CMDLINE[default]+=\" initramfs_async=0\"' |\n    sudo tee -a /etc/limine-entry-tool.d/omarchy-defaults.conf >/dev/null\n\n  sudo limine-mkinitcpio\nfi",
+      "body": "echo \"Unpack the initramfs synchronously so Plymouth survives early boot\"\n\n# Kernel 7.1 unpacks the initramfs asynchronously, which races /init: the\n# early /proc, /sys, /dev, and /run mounts fail while unpacking settles, so\n# plymouthd exits when it can't read /proc/cmdline and encrypted boots fall\n# back to an unthemed text LUKS prompt. Force synchronous unpacking until the\n# race is fixed upstream. The packaged omarchy-defaults.conf now carries the\n# same parameter for fresh installs.\n\ndefaults_conf=\"${OMARCHY_LIMINE_DEFAULTS_CONF:-/etc/limine-entry-tool.d/omarchy-defaults.conf}\"\ndefaults_dir=\"${OMARCHY_LIMINE_CONFIG_DIR:-/etc/limine-entry-tool.d}\"\nlimine_default=\"${OMARCHY_LIMINE_DEFAULT:-/etc/default/limine}\"\n\nbackends=$(omarchy-boot-backend --managed 2>/dev/null) || backends=\"\"\nif [[ -n $backends ]]; then\n  grep -qx 'limine' <<<\"$backends\" || exit 0\nfi\n\nif omarchy-cmd-present limine-mkinitcpio &&\n  [[ -f $defaults_conf ]] &&\n  ! grep -rqs \"initramfs_async\" \"$defaults_dir/\" \"$limine_default\"; then\n  echo 'KERNEL_CMDLINE[default]+=\" initramfs_async=0\"' |\n    sudo tee -a \"$defaults_conf\" >/dev/null\n\n  sudo limine-mkinitcpio\nfi",
       "bodyTruncated": false,
       "date": "2026-07-24T18:25:31Z",
       "description": "Unpack the initramfs synchronously so Plymouth survives early boot",
       "file": "1784917531.sh",
-      "lineCount": 17,
+      "lineCount": 26,
       "packagesAdded": [],
       "packagesRemoved": [],
       "path": "migrations/1784917531.sh",
@@ -527,7 +529,7 @@
       "timestamp": 1784917531,
       "touches": [
         "/etc/default/limine",
-        "/etc/limine-entry-tool.d/",
+        "/etc/limine-entry-tool.d",
         "/etc/limine-entry-tool.d/omarchy-defaults.conf"
       ]
     },
@@ -1202,12 +1204,12 @@
       ]
     },
     {
-      "body": "echo \"Rebuild the boot image when it predates the Limine kernel command line\"\n\n# 1784917531 gated its rebuild on initramfs_async=0 being present in the Limine\n# config, but omarchy-settings ships omarchy-defaults.conf with that parameter\n# already in it. On a machine that installed the package and ran the migration\n# in the same update, the guard matched the config the package had just\n# written, skipped the rebuild, and left a boot image baked before the config\n# landed. Such a machine boots without any of omarchy-defaults.conf's command\n# line — including initramfs_async=0, so Plymouth still loses the LUKS prompt.\n\ndefaults_conf=\"${OMARCHY_LIMINE_DEFAULTS_CONF:-/etc/limine-entry-tool.d/omarchy-defaults.conf}\"\nrunning_cmdline=\"${OMARCHY_RUNNING_CMDLINE:-/proc/cmdline}\"\nrebuild_marker=\"${OMARCHY_LIMINE_REBUILD_MARKER:-/var/lib/omarchy/migrations/1786482992}\"\n\nomarchy-cmd-present limine-mkinitcpio || exit 0\n[[ -f $defaults_conf && -r $running_cmdline ]] || exit 0\n\n# The running kernel keeps its old command line until reboot, so a marker\n# records the machine-wide rebuild instead: another user's migration must not\n# repeat it before then, while a missing marker still retries an interrupted\n# rebuild.\n[[ ! -e $rebuild_marker ]] || exit 0\n\nbooted=$(<\"$running_cmdline\")\nmissing=()\n\nfor param in $(sed -n 's/^KERNEL_CMDLINE\\[default\\]+=\"\\(.*\\)\"[[:space:]]*$/\\1/p' \"$defaults_conf\"); do\n  [[ \" $booted \" == *\" $param \"* ]] || missing+=(\"$param\")\ndone\n\n(( ${#missing[@]} )) || exit 0\n\necho \"The booted kernel is missing ${missing[*]}; rebuilding the boot image\"\nsudo limine-mkinitcpio\nsudo install -Dm644 /dev/null \"$rebuild_marker\"",
+      "body": "echo \"Rebuild the boot image when it predates the Limine kernel command line\"\n\n# 1784917531 gated its rebuild on initramfs_async=0 being present in the Limine\n# config, but omarchy-settings ships omarchy-defaults.conf with that parameter\n# already in it. On a machine that installed the package and ran the migration\n# in the same update, the guard matched the config the package had just\n# written, skipped the rebuild, and left a boot image baked before the config\n# landed. Such a machine boots without any of omarchy-defaults.conf's command\n# line — including initramfs_async=0, so Plymouth still loses the LUKS prompt.\n\ndefaults_conf=\"${OMARCHY_LIMINE_DEFAULTS_CONF:-/etc/limine-entry-tool.d/omarchy-defaults.conf}\"\nrunning_cmdline=\"${OMARCHY_RUNNING_CMDLINE:-/proc/cmdline}\"\nrebuild_marker=\"${OMARCHY_LIMINE_REBUILD_MARKER:-/var/lib/omarchy/migrations/1786482992}\"\n\nbackends=$(omarchy-boot-backend --managed 2>/dev/null) || backends=\"\"\nif [[ -n $backends ]]; then\n  grep -qx 'limine' <<<\"$backends\" || exit 0\nfi\nomarchy-cmd-present limine-mkinitcpio || exit 0\n[[ -f $defaults_conf && -r $running_cmdline ]] || exit 0\n\n# The running kernel keeps its old command line until reboot, so a marker\n# records the machine-wide rebuild instead: another user's migration must not\n# repeat it before then, while a missing marker still retries an interrupted\n# rebuild.\n[[ ! -e $rebuild_marker ]] || exit 0\n\nbooted=$(<\"$running_cmdline\")\nmissing=()\n\nfor param in $(sed -n 's/^KERNEL_CMDLINE\\[default\\]+=\"\\(.*\\)\"[[:space:]]*$/\\1/p' \"$defaults_conf\"); do\n  [[ \" $booted \" == *\" $param \"* ]] || missing+=(\"$param\")\ndone\n\n(( ${#missing[@]} )) || exit 0\n\necho \"The booted kernel is missing ${missing[*]}; rebuilding the boot image\"\nsudo limine-mkinitcpio\nsudo install -Dm644 /dev/null \"$rebuild_marker\"",
       "bodyTruncated": false,
       "date": "2026-08-11T21:16:32Z",
       "description": "Rebuild the boot image when it predates the Limine kernel command line",
       "file": "1786482992.sh",
-      "lineCount": 35,
+      "lineCount": 39,
       "packagesAdded": [],
       "packagesRemoved": [],
       "path": "migrations/1786482992.sh",
@@ -3036,12 +3038,12 @@
       "touches": []
     },
     {
-      "body": "echo \"Stop the boot from waiting on a black screen for the console to answer\"\n\n# systemd asks the console for its size when PID 1 starts and waits for the\n# reply. With Plymouth holding the screen the reply sometimes never comes, and\n# about 1 boot in 10 sits on a black screen until a key is pressed.\n# omarchy-defaults.conf now carries systemd.tty.term.console=dumb, which makes\n# systemd skip the query. The package has already written that file by the\n# time this runs; the boot image still holds the old command line until it is\n# rebuilt.\n\ndefaults_conf=\"${OMARCHY_LIMINE_DEFAULTS_CONF:-/etc/limine-entry-tool.d/omarchy-defaults.conf}\"\nrunning_cmdline=\"${OMARCHY_RUNNING_CMDLINE:-/proc/cmdline}\"\nrebuild_marker=\"${OMARCHY_LIMINE_REBUILD_MARKER:-/var/lib/omarchy/migrations/1791581004}\"\nmodules_dir=\"${OMARCHY_KERNEL_MODULES_DIR:-/usr/lib/modules}\"\nlimine_functions=\"${OMARCHY_LIMINE_FUNCTIONS:-/usr/lib/limine/limine-common-functions}\"\nparam=\"systemd.tty.term.console=dumb\"\n\n# Whether a command line carries the parameter as systemd reads it: split on\n# spaces, tabs and newlines outside single or double quotes, which it drops, the\n# last assignment of the key winning, even one an unclosed quote runs to the end.\ncarries_param() {\n  local cmdline=$1 word=\"\" last=\"\" quote=\"\" char i\n  for ((i = 0; i < ${#cmdline}; i++)); do\n    char=${cmdline:i:1}\n    if [[ -z $quote && ($char == '\"' || $char == \"'\") ]]; then\n      quote=$char\n    elif [[ $char == \"$quote\" ]]; then\n      quote=\"\"\n    elif [[ -z $quote && $' \\t\\n\\r' == *\"$char\"* ]]; then\n      [[ $word != \"${param%%=*}=\"* ]] || last=$word\n      word=\"\"\n    else\n      word+=$char\n    fi\n  done\n  [[ $word != \"${param%%=*}=\"* ]] || last=$word\n  [[ $last == \"$param\" ]]\n}\n\nomarchy-cmd-present limine-mkinitcpio || exit 0",
+      "body": "echo \"Stop the boot from waiting on a black screen for the console to answer\"\n\n# systemd asks the console for its size when PID 1 starts and waits for the\n# reply. With Plymouth holding the screen the reply sometimes never comes, and\n# about 1 boot in 10 sits on a black screen until a key is pressed.\n# omarchy-defaults.conf now carries systemd.tty.term.console=dumb, which makes\n# systemd skip the query. The package has already written that file by the\n# time this runs; the boot image still holds the old command line until it is\n# rebuilt.\n\ndefaults_conf=\"${OMARCHY_LIMINE_DEFAULTS_CONF:-/etc/limine-entry-tool.d/omarchy-defaults.conf}\"\nrunning_cmdline=\"${OMARCHY_RUNNING_CMDLINE:-/proc/cmdline}\"\nrebuild_marker=\"${OMARCHY_LIMINE_REBUILD_MARKER:-/var/lib/omarchy/migrations/1791581004}\"\nmodules_dir=\"${OMARCHY_KERNEL_MODULES_DIR:-/usr/lib/modules}\"\nlimine_functions=\"${OMARCHY_LIMINE_FUNCTIONS:-/usr/lib/limine/limine-common-functions}\"\nparam=\"systemd.tty.term.console=dumb\"\n\n# Whether a command line carries the parameter as systemd reads it: split on\n# spaces, tabs and newlines outside single or double quotes, which it drops, the\n# last assignment of the key winning, even one an unclosed quote runs to the end.\ncarries_param() {\n  local cmdline=$1 word=\"\" last=\"\" quote=\"\" char i\n  for ((i = 0; i < ${#cmdline}; i++)); do\n    char=${cmdline:i:1}\n    if [[ -z $quote && ($char == '\"' || $char == \"'\") ]]; then\n      quote=$char\n    elif [[ $char == \"$quote\" ]]; then\n      quote=\"\"\n    elif [[ -z $quote && $' \\t\\n\\r' == *\"$char\"* ]]; then\n      [[ $word != \"${param%%=*}=\"* ]] || last=$word\n      word=\"\"\n    else\n      word+=$char\n    fi\n  done\n  [[ $word != \"${param%%=*}=\"* ]] || last=$word\n  [[ $last == \"$param\" ]]\n}\n\nbackends=$(omarchy-boot-backend --managed 2>/dev/null) || backends=\"\"",
       "bodyTruncated": true,
       "date": "2026-10-09T21:23:24Z",
       "description": "Stop the boot from waiting on a black screen for the console to answer",
       "file": "1791581004.sh",
-      "lineCount": 108,
+      "lineCount": 112,
       "packagesAdded": [],
       "packagesRemoved": [],
       "path": "migrations/1791581004.sh",
@@ -3056,12 +3058,12 @@
       ]
     },
     {
-      "body": "echo \"Rebuild the boot image so a non-Latin keyboard layout stays out of the LUKS prompt\"\n\n# Since 26.134.222-3, Arch's plymouth hook copies vconsole.conf into the\n# initramfs itself, although omarchy_hooks.conf leaves it out of FILES for a\n# first layout that types no Latin letters. Plymouth then asks for the LUKS\n# passphrase in that layout, and it cannot be typed (#14246).\n# omarchy_vconsole.conf now refuses the file unless FILES lists it, but nothing\n# rebuilds the boot image when a drop-in changes, so an image built since\n# plymouth updated still holds it.\n\nmkinitcpio_conf=\"${OMARCHY_MKINITCPIO_CONF:-/etc/mkinitcpio.conf}\"\nconf_dir=\"${OMARCHY_MKINITCPIO_CONF_DIR:-/etc/mkinitcpio.conf.d}\"\nvconsole_conf=\"${OMARCHY_VCONSOLE_CONF:-/etc/vconsole.conf}\"\nplymouth_hook=\"${OMARCHY_PLYMOUTH_INSTALL_HOOK:-/usr/lib/initcpio/install/plymouth}\"\nrebuild_marker=\"${OMARCHY_VCONSOLE_REBUILD_MARKER:-/var/lib/omarchy/migrations/1791621765}\"\n\nomarchy-cmd-present limine-mkinitcpio || exit 0\n[[ -f $plymouth_hook ]] || exit 0\n\n# The rebuild is machine-wide: another user's migration must not repeat it.\n[[ ! -e $rebuild_marker ]] || exit 0\n\n# Only a plymouth hook that copies the file itself can have put it in the image.\ngrep -q 'vconsole\\.conf' \"$plymouth_hook\" || exit 0\n\n# Evaluate the configuration the way mkinitcpio does, the main file and then\n# every drop-in sourced as one, and rebuild only where its final FILES now\n# leaves the file out. Skip conservatively if evaluation fails.\nadded=$(bash -c '\n  unset XKBLAYOUT\n  add_file() { echo added; }\n  source <(cat -- \"$1\" \"$2\"/*.conf 2>/dev/null) || exit 1\n  add_file \"$3\"\n' -- \"$mkinitcpio_conf\" \"$conf_dir\" \"$vconsole_conf\") || exit 0\n[[ -z $added ]] || exit 0\n\necho \"Rebuilding the boot image without the non-Latin keyboard layout\"\nrebuild_log=$(mktemp)\ntrap 'rm -f \"$rebuild_log\"' EXIT\nsudo limine-mkinitcpio 2>&1 | tee \"$rebuild_log\"",
+      "body": "echo \"Rebuild the boot image so a non-Latin keyboard layout stays out of the LUKS prompt\"\n\n# Since 26.134.222-3, Arch's plymouth hook copies vconsole.conf into the\n# initramfs itself, although omarchy_hooks.conf leaves it out of FILES for a\n# first layout that types no Latin letters. Plymouth then asks for the LUKS\n# passphrase in that layout, and it cannot be typed (#14246).\n# omarchy_vconsole.conf now refuses the file unless FILES lists it, but nothing\n# rebuilds the boot image when a drop-in changes, so an image built since\n# plymouth updated still holds it.\n\nmkinitcpio_conf=\"${OMARCHY_MKINITCPIO_CONF:-/etc/mkinitcpio.conf}\"\nconf_dir=\"${OMARCHY_MKINITCPIO_CONF_DIR:-/etc/mkinitcpio.conf.d}\"\nvconsole_conf=\"${OMARCHY_VCONSOLE_CONF:-/etc/vconsole.conf}\"\nplymouth_hook=\"${OMARCHY_PLYMOUTH_INSTALL_HOOK:-/usr/lib/initcpio/install/plymouth}\"\nrebuild_marker=\"${OMARCHY_VCONSOLE_REBUILD_MARKER:-/var/lib/omarchy/migrations/1791621765}\"\nmkinitcpio_cmd=\"${OMARCHY_BOOT_MKINITCPIO:-/usr/bin/mkinitcpio}\"\n\nbackends=$(omarchy-boot-backend --managed 2>/dev/null || true)\nhas_managed_backend=0\n[[ -n $backends && $backends != \"none\" ]] && has_managed_backend=1\nis_grub_mac=0\nif (( ! has_managed_backend )) && omarchy-hw-aarch64-apple && [[ -x $mkinitcpio_cmd ]]; then\n  is_grub_mac=1\nfi\n(( has_managed_backend || is_grub_mac )) || exit 0\n[[ -f $plymouth_hook ]] || exit 0\n\n# The rebuild is machine-wide: another user's migration must not repeat it.\n[[ ! -e $rebuild_marker ]] || exit 0\n\n# Only a plymouth hook that copies the file itself can have put it in the image.\ngrep -q 'vconsole\\.conf' \"$plymouth_hook\" || exit 0\n\n# Evaluate the configuration the way mkinitcpio does, the main file and then\n# every drop-in sourced as one, and rebuild only where its final FILES now\n# leaves the file out. Skip conservatively if evaluation fails.\nadded=$(bash -c '\n  unset XKBLAYOUT\n  add_file() { echo added; }\n  source <(cat -- \"$1\" \"$2\"/*.conf 2>/dev/null) || exit 1",
       "bodyTruncated": true,
       "date": "2026-10-10T08:42:45Z",
       "description": "Rebuild the boot image so a non-Latin keyboard layout stays out of the LUKS prompt",
       "file": "1791621765.sh",
-      "lineCount": 49,
+      "lineCount": 58,
       "packagesAdded": [],
       "packagesRemoved": [],
       "path": "migrations/1791621765.sh",
@@ -3071,6 +3073,7 @@
         "/etc/mkinitcpio.conf",
         "/etc/mkinitcpio.conf.d",
         "/etc/vconsole.conf",
+        "/usr/bin/mkinitcpio",
         "/usr/lib/initcpio/install/plymouth",
         "/var/lib/omarchy/migrations/1791621765"
       ]
@@ -3950,12 +3953,12 @@
       ]
     },
     {
-      "body": "echo \"Switch NVIDIA machines on linux-omarchy from DKMS to prebuilt NVIDIA modules\"\n\n# linux-omarchy-nvidia-open ships the modules built with each kernel, so\n# kernel updates no longer compile them. It only covers linux-omarchy, so a\n# machine with another kernel installed (1789325478 kept the previous one for\n# recovery) stays on DKMS. One transaction with --ask 4 so pacman accepts\n# replacing the conflicting nvidia-open-dkms in place.\nif omarchy-pkg-present nvidia-open-dkms linux-omarchy &&\n  [[ $(cat /usr/lib/modules/*/pkgbase 2>/dev/null | sort -u) == \"linux-omarchy\" ]]; then\n  sudo pacman -S --noconfirm --ask 4 linux-omarchy-nvidia-open\nfi",
+      "body": "echo \"Switch NVIDIA machines on linux-omarchy from DKMS to prebuilt NVIDIA modules\"\n\n# linux-omarchy-nvidia-open ships the modules built with each kernel, so\n# kernel updates no longer compile them. It only covers linux-omarchy, so a\n# machine with another kernel installed (1789325478 kept the previous one for\n# recovery) stays on DKMS. One transaction with --ask 4 so pacman accepts\n# replacing the conflicting nvidia-open-dkms in place.\nif omarchy-pkg-present nvidia-open-dkms linux-omarchy &&\n  [[ $(cat /usr/lib/modules/*/pkgbase 2>/dev/null | sort -u) == \"linux-omarchy\" ]]; then\n  if ! grep -qE '\\[(integrity|confidentiality)\\]' /sys/kernel/security/lockdown 2>/dev/null &&\n    ! pacman -Qkk nvidia-open-dkms >/dev/null 2>&1; then\n    echo \"Keeping locally modified nvidia-open-dkms (Secure Boot lockdown is off)\"\n  else\n    sudo pacman -S --noconfirm --ask 4 linux-omarchy-nvidia-open\n  fi\nfi",
       "bodyTruncated": false,
       "date": "2026-11-03T05:51:23Z",
       "description": "Switch NVIDIA machines on linux-omarchy from DKMS to prebuilt NVIDIA modules",
       "file": "1793685083.sh",
-      "lineCount": 11,
+      "lineCount": 16,
       "packagesAdded": [
         "linux-omarchy-nvidia-open"
       ],
@@ -6913,6 +6916,23 @@
       ]
     },
     {
+      "body": "echo \"Switch multi-kernel linux-omarchy NVIDIA systems from DKMS to prebuilt modules\"\n\n# 1793685083 skipped machines that kept another kernel alongside linux-omarchy\n# (such as 1789325478 keeping Arch's linux for recovery). Under EFI Secure Boot\n# lockdown, linux-omarchy rejects locally signed DKMS modules. Replace\n# nvidia-open-dkms with the matching prebuilt package for every installed kernel\n# when all of them have prebuilt packages, and leave systems with other kernels\n# on DKMS. Install explicitly so omarchy-update-orphan-pkgs -y cannot drop\n# secondary kernel module packages. Run omarchy-boot-rebuild explicitly because\n# NVIDIA early-KMS modules live in the initramfs and limine-mkinitcpio-hook can\n# exit 0 after a failed build; a transient marker keeps retries safe.\npending=\"/var/lib/omarchy/migrations/1796247972.rebuild\"\n\nif [[ ! -e $pending ]]; then\n  omarchy-pkg-present nvidia-open-dkms linux-omarchy || exit 0\n  if ! grep -qE '\\[(integrity|confidentiality)\\]' /sys/kernel/security/lockdown 2>/dev/null &&\n    ! pacman -Qkk nvidia-open-dkms >/dev/null 2>&1; then\n    echo \"Keeping locally modified nvidia-open-dkms (Secure Boot lockdown is off)\"\n    exit 0\n  fi\nfi\n\ndeclare -A target_pkg=() kernel_dir=()\nfor file in /usr/lib/modules/*/pkgbase; do\n  [[ -f $file ]] || continue\n  # kernel-modules-hook can leave an unowned tree for the running kernel.\n  dir=${file%/pkgbase}\n  pkgbase=$(pacman -Qoq -- \"$dir/modules.builtin\" 2>/dev/null) || continue\n  case $pkgbase in\n    linux-omarchy) pkg=linux-omarchy-nvidia-open ;;\n    linux) pkg=nvidia-open ;;\n    linux-lts) pkg=nvidia-open-lts ;;\n    *)\n      [[ -e $pending ]] || exit 0\n      echo \"Cannot finish the NVIDIA swap with an unsupported kernel: $pkgbase\" >&2\n      exit 1\n      ;;\n  esac\n  if [[ -v kernel_dir[$pkgbase] ]]; then\n    echo \"Waiting for a single installed module tree for $pkgbase\"",
+      "bodyTruncated": true,
+      "date": "2026-12-02T21:46:12Z",
+      "description": "Switch multi-kernel linux-omarchy NVIDIA systems from DKMS to prebuilt modules",
+      "file": "1796247972.sh",
+      "lineCount": 149,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796247972.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796247972.sh",
+      "timestamp": 1796247972,
+      "touches": [
+        "/usr/lib/modules/",
+        "/var/lib/omarchy/migrations/1796247972.rebuild"
+      ]
+    },
+    {
       "body": "echo \"Enable s2idle deep sleep and USB power management on the HP OmniBook Ultra 14\"\n\n# See install/hardware/hp/fix-hp-omnibook-ultra-14-sleep.sh. Migrations run once\n# per user, so a later user finds the package installed and leaves the machine\n# as it is.\nif ! omarchy-hw-aarch64-qualcomm || ! omarchy-hw-match-device-tree hp,omnibook-ultra-kg0xxx || omarchy-pkg-present hp-omnibook-ultra-14-support; then\n  exit 0\nfi\n\n# Reliable open-lid s2idle requires linux-omarchy-dtbs >= 7.3-97 (drops\n# wakeup-event-action from switch-lid and disables unused uart21 so sync_state\n# completes) installed and booted on the running kernel.\ndt_root=\"${OMARCHY_DT_ROOT:-/sys/firmware/devicetree/base}\"\ndtbs_ver=$(pacman -Q linux-omarchy-dtbs 2>/dev/null | awk '{print $2}') || dtbs_ver=\"\"\nif [[ -z $dtbs_ver ]] || (( $(vercmp \"$dtbs_ver\" 7.3-97) < 0 )); then\n  echo \"Waiting for linux-omarchy-dtbs >= 7.3-97 before enabling s2idle sleep\"\n  exit 75\nfi\n\nif [[ ! -d $dt_root/gpio-keys/switch-lid || -e $dt_root/gpio-keys/switch-lid/wakeup-event-action ]]; then\n  omarchy-state set reboot-required\n  echo \"Reboot required to load the updated HP OmniBook Ultra 14 device tree before enabling s2idle sleep\"\n  exit 75\nfi\n\nif ! pacman -Si hp-omnibook-ultra-14-support &>/dev/null; then\n  echo \"Waiting for hp-omnibook-ultra-14-support to land in the configured repositories\"\n  exit 75\nfi\n\nomarchy-pkg-add hp-omnibook-ultra-14-support\nsudo udevadm control --reload >/dev/null 2>&1 || true\nsudo udevadm trigger --action=change --subsystem-match=platform --subsystem-match=pci >/dev/null 2>&1 || true",
       "bodyTruncated": false,
       "date": "2026-12-03T00:27:30Z",
@@ -7076,6 +7096,102 @@
       "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796321125.sh",
       "timestamp": 1796321125,
       "touches": []
+    },
+    {
+      "body": "echo \"Disable Limine snapshot sync when Limine is not the active boot loader\"\n\n# Earlier installs enabled limine-snapper-sync.service on every non-systemd-boot\n# machine, including GRUB-booted Apple Silicon Macs that carry Limine's packages\n# from omarchy-mac-boot without having activated Limine. On those Macs, creating\n# or pruning a Snapper snapshot makes the watcher log and notify repeated\n# \"FAT32 boot partition with limine.conf not found\" errors. Limine activation\n# (omarchy-mac-boot/setup/limine-boot.sh) re-enables the service if the owner\n# later switches from GRUB to Limine.\n\nomarchy-hw-aarch64-apple || exit 0\nbackends=$(omarchy-boot-backend --managed 2>/dev/null) || exit 0\n[[ -n $backends ]] || exit 0\n! grep -qx 'limine' <<<\"$backends\" || exit 0\n\nas_root() {\n  if (( EUID == 0 )); then\n    \"$@\"\n  else\n    sudo \"$@\"\n  fi\n}\n\nunit_enabled() {\n  local state\n  state=$(systemctl is-enabled \"$1\" 2>/dev/null || true)\n  [[ $state == enabled || $state == enabled-runtime ]]\n}\n\nunit_active() {\n  systemctl is-active --quiet \"$1\" >/dev/null 2>&1\n}\n\nfor unit in limine-snapper-sync.service limine-snapper-sync.path; do\n  if unit_enabled \"$unit\" || unit_active \"$unit\"; then\n    as_root systemctl disable --now \"$unit\"\n  fi\ndone",
+      "bodyTruncated": false,
+      "date": "2026-12-04T01:00:00Z",
+      "description": "Disable Limine snapshot sync when Limine is not the active boot loader",
+      "file": "1796346000.sh",
+      "lineCount": 38,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796346000.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796346000.sh",
+      "timestamp": 1796346000,
+      "touches": []
+    },
+    {
+      "body": "echo \"Update the sleep-lock service lifetime on upgraded installs\"\n\nunit=\"${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user/omarchy-sleep-lock.service\"\ndrop_in=\"$unit.d/90-omarchy-session-environment.conf\"\n\nif [[ ! -f $unit && ! -f $drop_in ]]; then\n  exit 0\nfi\n\n# A retained unit and the earlier migration's drop-in can each contribute\n# PartOf=. Systemd adds dependency entries together, so replace the old\n# target at its source while leaving the rest of the unit and drop-in intact.\nfor file in \"$unit\" \"$drop_in\"; do\n  if [[ -f $file ]] && grep -qxF 'PartOf=graphical-session.target' \"$file\"; then\n    sed -i --follow-symlinks 's/^PartOf=graphical-session\\.target$/PartOf=graphical-session-pre.target/' \"$file\"\n  fi\ndone\n\nif [[ -S ${XDG_RUNTIME_DIR:-/run/user/$UID}/systemd/private ]]; then\n  systemctl --user daemon-reload\nfi",
+      "bodyTruncated": false,
+      "date": "2026-12-04T08:10:30Z",
+      "description": "Update the sleep-lock service lifetime on upgraded installs",
+      "file": "1796371830.sh",
+      "lineCount": 21,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796371830.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796371830.sh",
+      "timestamp": 1796371830,
+      "touches": [
+        "~/.config"
+      ]
+    },
+    {
+      "body": "echo \"Grant local seat access to DRM accelerator devices (Intel NPU)\"\n\naccel_rule=/etc/udev/rules.d/71-omarchy-accel-uaccess.rules\n\nif [[ ! -r $accel_rule ]]; then\n  echo \"Waiting for omarchy-settings to ship $accel_rule\"\n  exit 75\nfi\n\nif [[ -d /run/udev ]] && ! systemd-detect-virt --chroot -q 2>/dev/null; then\n  has_accel=0\n  for dev in /sys/class/accel/accel*; do\n    [[ -e $dev ]] && { has_accel=1; break; }\n  done\n  if (( has_accel )); then\n    sudo udevadm control --reload\n    sudo udevadm trigger --subsystem-match=accel --action=add\n  fi\nfi",
+      "bodyTruncated": false,
+      "date": "2026-12-04T08:19:12Z",
+      "description": "Grant local seat access to DRM accelerator devices (Intel NPU)",
+      "file": "1796372352.sh",
+      "lineCount": 19,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796372352.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796372352.sh",
+      "timestamp": 1796372352,
+      "touches": [
+        "/etc/udev/rules.d/71-omarchy-accel-uaccess.rules"
+      ]
+    },
+    {
+      "body": "echo \"Install intel-lpmd wake-boost sleep hook on laptops with LP-E core confinement\"\n\nif ! omarchy-hw-intel || ! omarchy-battery-present; then\n  exit 0\nfi\n\ncpu_model=$(grep -m1 \"^model\\s*:\" /proc/cpuinfo 2>/dev/null | cut -d: -f2 | tr -d ' ')\nif [[ ! $cpu_model =~ ^(189|197|204|213)$ ]]; then\n  exit 0\nfi\n\nomarchy-pkg-present intel-lpmd || exit 0\n\nsrc=\"$OMARCHY_PATH/default/systemd/system-sleep/omarchy-intel-lpmd-wake-boost\"\ndst=/usr/lib/systemd/system-sleep/omarchy-intel-lpmd-wake-boost\n\nif [[ -f $dst && -x $dst ]] && cmp -s \"$src\" \"$dst\"; then\n  exit 0\nfi\n\nsudo install -Dm755 -o root -g root \"$src\" \"$dst\"",
+      "bodyTruncated": false,
+      "date": "2026-12-04T08:19:13Z",
+      "description": "Install intel-lpmd wake-boost sleep hook on laptops with LP-E core confinement",
+      "file": "1796372353.sh",
+      "lineCount": 21,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796372353.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796372353.sh",
+      "timestamp": 1796372353,
+      "touches": [
+        "/usr/lib/systemd/system-sleep/omarchy-intel-lpmd-wake-boost"
+      ]
+    },
+    {
+      "body": "echo \"Install ROCm's GPU tools for AMD GPUs, so btop shows the GPU\"\n\nif ! omarchy-hw-x86 || ! omarchy-hw-pci --class 03 '1002:*'; then\n  exit 0\nfi\n\n# The AUR's opencl-amd conflicts with these for good, and a failed install would hold back every later migration.\nif omarchy-pkg-present opencl-amd; then\n  echo \"Skipped: opencl-amd is installed and conflicts with Arch's ROCm tools\"\n  exit 0\nfi\n\nomarchy-pkg-add rocminfo amdsmi rocm-smi-lib",
+      "bodyTruncated": false,
+      "date": "2026-12-04T10:15:25Z",
+      "description": "Install ROCm's GPU tools for AMD GPUs, so btop shows the GPU",
+      "file": "1796379325.sh",
+      "lineCount": 13,
+      "packagesAdded": [
+        "amdsmi",
+        "rocm-smi-lib",
+        "rocminfo"
+      ],
+      "packagesRemoved": [],
+      "path": "migrations/1796379325.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796379325.sh",
+      "timestamp": 1796379325,
+      "touches": []
+    },
+    {
+      "body": "echo \"Move Files (Folio) pinned folders to Folio's own bookmarks file\"\n\nconfig_dir=\"${XDG_CONFIG_HOME:-$HOME/.config}\"\ngtk_bookmarks=\"$config_dir/gtk-3.0/bookmarks\"\nfolio_bookmarks=\"$config_dir/folio/bookmarks.json\"\n\n# Already migrated or Folio already created its own bookmarks.\nif [[ -e $folio_bookmarks || -L $folio_bookmarks ]]; then\n  exit 0\nfi\n\n# Nothing to migrate when there are no GTK bookmarks.\nif [[ ! -f $gtk_bookmarks || ! -r $gtk_bookmarks ]]; then\n  exit 0\nfi\n\n# Wait until the installed Folio package actually reads bookmarks.json, so an\n# older Folio still writing to GTK bookmarks doesn't get snapshotted too early.\n# During a Quattro upgrade, leave it to Folio's built-in first-launch import\n# rather than deferring and blocking the upgrade.\nfolio_bin=$(command -v folio 2>/dev/null || true)\n[[ -n $folio_bin && -r $folio_bin ]] || exit 0\nif ! grep -Faq '/folio/bookmarks.json' \"$folio_bin\"; then\n  if [[ ${OMARCHY_UPGRADE_TO_QUATTRO_LIVE:-0} == \"1\" ]]; then\n    exit 0\n  fi\n  echo \"Waiting for a Folio release that stores pins in bookmarks.json\" >&2\n  exit 75\nfi\n\n# If an older Folio window is still running from before the package upgrade,\n# let the upgraded Folio import GTK bookmarks on its next launch so pins edited\n# in the open window aren't lost to an early snapshot.\nwhile read -r pid; do\n  if [[ -r /proc/$pid/exe ]] && ! grep -Faq '/folio/bookmarks.json' \"/proc/$pid/exe\" 2>/dev/null; then\n    exit 0\n  fi\ndone < <(pgrep -u \"$UID\" -x folio 2>/dev/null || true)\n\nmkdir -p \"$(dirname \"$folio_bookmarks\")\"",
+      "bodyTruncated": true,
+      "date": "2026-12-05T07:56:39Z",
+      "description": "Move Files (Folio) pinned folders to Folio's own bookmarks file",
+      "file": "1796457399.sh",
+      "lineCount": 116,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796457399.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796457399.sh",
+      "timestamp": 1796457399,
+      "touches": [
+        "~/.config"
+      ]
     }
   ],
   "prerelease": true,

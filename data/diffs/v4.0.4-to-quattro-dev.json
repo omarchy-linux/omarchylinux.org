@@ -162,11 +162,19 @@
         "label": null
       },
       {
+        "chord": "switch:off:gpio-keys",
+        "label": null
+      },
+      {
         "chord": "switch:on:Apple SMC power/lid events",
         "label": null
       },
       {
         "chord": "switch:on:cros_ec_buttons",
+        "label": null
+      },
+      {
+        "chord": "switch:on:gpio-keys",
         "label": null
       },
       {
@@ -905,13 +913,13 @@
       }
     ],
     "counts": {
-      "added": 43,
+      "added": 45,
       "changedAction": 91,
       "from": 228,
       "fromRecords": 228,
       "removed": 32,
-      "to": 239,
-      "toRecords": 239
+      "to": 241,
+      "toRecords": 241
     },
     "note": null,
     "removed": [
@@ -1496,7 +1504,7 @@
               "omarchy default agent",
               "omarchy default agent codex",
               "omarchy default agent local",
-              "omarchy default agent local qwen3.8-27b-gufo"
+              "omarchy default agent local qwen4-35b-a3b-gufo"
             ]
           ]
         },
@@ -1981,7 +1989,7 @@
         "fields": {
           "summary": [
             "Remove 1Password and its Chromium extension.",
-            "Remove 1Password and its browser extension."
+            "Remove 1Password and its browser extension along with its local data."
           ]
         },
         "name": "omarchy-remove-service-1password"
@@ -3534,9 +3542,9 @@
   "migrations": {
     "counts": {
       "from": 106,
-      "new": 323,
+      "new": 324,
       "removed": 0,
-      "to": 429
+      "to": 430
     },
     "new": [
       {
@@ -5148,6 +5156,11 @@
         "date": "2026-12-04T10:15:25Z",
         "description": "Install ROCm's GPU tools for AMD GPUs, so btop shows the GPU",
         "file": "1796379325.sh"
+      },
+      {
+        "date": "2026-12-05T03:46:54Z",
+        "description": "Install omarchy-boot-secure for opt-in UEFI Secure Boot on aarch64",
+        "file": "1796442414.sh"
       },
       {
         "date": "2026-12-05T07:56:39Z",

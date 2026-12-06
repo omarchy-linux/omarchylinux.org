@@ -1,5 +1,5 @@
 {
-  "count": 429,
+  "count": 430,
   "generatedFrom": "data/source/quattro-dev/migrations",
   "migrations": [
     {
@@ -7175,6 +7175,22 @@
       "path": "migrations/1796379325.sh",
       "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796379325.sh",
       "timestamp": 1796379325,
+      "touches": []
+    },
+    {
+      "body": "echo \"Install omarchy-boot-secure for opt-in UEFI Secure Boot on aarch64\"\n\n# Non-Apple aarch64 platforms boot linux-omarchy and use UEFI Secure Boot with\n# linux-omarchy-efi-signed; Apple Silicon boots linux-aurora via omarchy-mac-boot.\nif omarchy-hw-aarch64 && ! omarchy-hw-aarch64-apple; then\n  omarchy-pkg-add omarchy-boot-secure\nfi",
+      "bodyTruncated": false,
+      "date": "2026-12-05T03:46:54Z",
+      "description": "Install omarchy-boot-secure for opt-in UEFI Secure Boot on aarch64",
+      "file": "1796442414.sh",
+      "lineCount": 7,
+      "packagesAdded": [
+        "omarchy-boot-secure"
+      ],
+      "packagesRemoved": [],
+      "path": "migrations/1796442414.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796442414.sh",
+      "timestamp": 1796442414,
       "touches": []
     },
     {

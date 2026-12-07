@@ -3826,7 +3826,7 @@
       "provider": null,
       "target": null,
       "title": null,
-      "when": "omarchy-hw-x86"
+      "when": "omarchy-hw-x86 || omarchy-hw-aarch64"
     },
     {
       "action": null,
@@ -5649,7 +5649,7 @@
       "when": null
     },
     {
-      "action": "omarchy-launch-floating-terminal-with-presentation omarchy-remove-security-fido2",
+      "action": "omarchy-launch-floating-terminal-with-presentation 'omarchy-security-fido2 --disable'",
       "aliases": [],
       "checked": null,
       "command": null,
@@ -5667,7 +5667,7 @@
       "when": "omarchy-pkg-present pam-u2f"
     },
     {
-      "action": "omarchy-launch-floating-terminal-with-presentation omarchy-remove-security-fingerprint",
+      "action": "omarchy-launch-floating-terminal-with-presentation 'omarchy-security-fingerprint --disable'",
       "aliases": [],
       "checked": null,
       "command": null,
@@ -5685,7 +5685,7 @@
       "when": "omarchy-pkg-present fprintd"
     },
     {
-      "action": "omarchy-launch-floating-terminal-with-presentation omarchy-remove-security-sshd",
+      "action": "omarchy-launch-floating-terminal-with-presentation 'omarchy-security-sshd --disable'",
       "aliases": [],
       "checked": null,
       "command": null,
@@ -5703,7 +5703,7 @@
       "when": "systemctl is-enabled --quiet sshd"
     },
     {
-      "action": "omarchy-launch-floating-terminal-with-presentation omarchy-remove-security-sudoless-docker",
+      "action": "omarchy-launch-floating-terminal-with-presentation 'omarchy-security-sudoless-docker --disable'",
       "aliases": [],
       "checked": null,
       "command": null,
@@ -5793,7 +5793,7 @@
       "when": "[[ -f \"$HOME/.local/share/applications/Microsoft Outlook.desktop\" || -f \"$HOME/.local/share/applications/Microsoft Word.desktop\" || -f \"$HOME/.local/share/applications/Microsoft Excel.desktop\" || -f \"$HOME/.local/share/applications/Microsoft PowerPoint.desktop\" || -f \"$HOME/.local/share/applications/Microsoft Teams.desktop\" || -f \"$HOME/.local/share/applications/Microsoft OneDrive.desktop\" ]]"
     },
     {
-      "action": "omarchy-launch-floating-terminal-with-presentation omarchy-remove-service-ssh-agent",
+      "action": "omarchy-launch-floating-terminal-with-presentation 'omarchy-security-ssh-agent --disable'",
       "aliases": [],
       "checked": null,
       "command": null,
@@ -7049,7 +7049,7 @@
       "when": null
     },
     {
-      "action": "omarchy-launch-floating-terminal-with-presentation omarchy-setup-security-fido2",
+      "action": "omarchy-launch-floating-terminal-with-presentation omarchy-security-fido2",
       "aliases": [],
       "checked": null,
       "command": null,
@@ -7067,7 +7067,7 @@
       "when": null
     },
     {
-      "action": "omarchy-setup-security-fingerprint",
+      "action": "omarchy-security-fingerprint",
       "aliases": [],
       "checked": null,
       "command": null,
@@ -7085,7 +7085,7 @@
       "when": "omarchy-hw-fingerprint"
     },
     {
-      "action": "omarchy-launch-floating-terminal-with-presentation omarchy-setup-security-passwordless-login",
+      "action": "omarchy-launch-floating-terminal-with-presentation omarchy-security-passwordless-login",
       "aliases": [],
       "checked": null,
       "command": null,
@@ -7103,7 +7103,7 @@
       "when": null
     },
     {
-      "action": "omarchy-launch-floating-terminal-with-presentation omarchy-sudo-passwordless",
+      "action": "omarchy-launch-floating-terminal-with-presentation omarchy-security-passwordless-sudo",
       "aliases": [],
       "checked": null,
       "command": null,
@@ -7121,7 +7121,7 @@
       "when": null
     },
     {
-      "action": "omarchy-launch-floating-terminal-with-presentation omarchy-setup-security-secure-boot",
+      "action": "omarchy-launch-floating-terminal-with-presentation omarchy-security-secure-boot",
       "aliases": [],
       "checked": null,
       "command": null,
@@ -7139,7 +7139,7 @@
       "when": "omarchy-pkg-present omarchy-boot-secure && { [[ $(omarchy-boot-backend) == \"systemd-boot\" ]] || omarchy-boot-switch --available; }"
     },
     {
-      "action": "omarchy-launch-floating-terminal-with-presentation omarchy-setup-security-ssh-agent",
+      "action": "omarchy-launch-floating-terminal-with-presentation omarchy-security-ssh-agent",
       "aliases": [],
       "checked": null,
       "command": null,
@@ -7157,7 +7157,7 @@
       "when": "! systemctl --user -q is-enabled gcr-ssh-agent.socket"
     },
     {
-      "action": "omarchy-launch-floating-terminal-with-presentation omarchy-setup-security-sshd",
+      "action": "omarchy-launch-floating-terminal-with-presentation omarchy-security-sshd",
       "aliases": [],
       "checked": null,
       "command": null,
@@ -7175,7 +7175,7 @@
       "when": null
     },
     {
-      "action": "omarchy-launch-floating-terminal-with-presentation omarchy-setup-security-sudoless-docker",
+      "action": "omarchy-launch-floating-terminal-with-presentation omarchy-security-sudoless-docker",
       "aliases": [],
       "checked": null,
       "command": null,
@@ -8806,7 +8806,7 @@
       "when": null
     },
     {
-      "action": "omarchy-launch-floating-terminal-with-presentation 'omarchy-drive-password --login'",
+      "action": "omarchy-launch-floating-terminal-with-presentation omarchy-security-password",
       "aliases": [],
       "checked": null,
       "command": null,
@@ -12195,7 +12195,7 @@
           "checked": null,
           "children": [
             {
-              "action": "omarchy-setup-security-fingerprint",
+              "action": "omarchy-security-fingerprint",
               "aliases": [],
               "checked": null,
               "children": [],
@@ -12214,7 +12214,7 @@
               "when": "omarchy-hw-fingerprint"
             },
             {
-              "action": "omarchy-launch-floating-terminal-with-presentation omarchy-setup-security-fido2",
+              "action": "omarchy-launch-floating-terminal-with-presentation omarchy-security-fido2",
               "aliases": [],
               "checked": null,
               "children": [],
@@ -12233,7 +12233,7 @@
               "when": null
             },
             {
-              "action": "omarchy-launch-floating-terminal-with-presentation omarchy-setup-security-sshd",
+              "action": "omarchy-launch-floating-terminal-with-presentation omarchy-security-sshd",
               "aliases": [],
               "checked": null,
               "children": [],
@@ -12252,7 +12252,7 @@
               "when": null
             },
             {
-              "action": "omarchy-launch-floating-terminal-with-presentation omarchy-setup-security-ssh-agent",
+              "action": "omarchy-launch-floating-terminal-with-presentation omarchy-security-ssh-agent",
               "aliases": [],
               "checked": null,
               "children": [],
@@ -12271,7 +12271,7 @@
               "when": "! systemctl --user -q is-enabled gcr-ssh-agent.socket"
             },
             {
-              "action": "omarchy-launch-floating-terminal-with-presentation omarchy-setup-security-sudoless-docker",
+              "action": "omarchy-launch-floating-terminal-with-presentation omarchy-security-sudoless-docker",
               "aliases": [],
               "checked": null,
               "children": [],
@@ -12290,7 +12290,7 @@
               "when": "omarchy-sudo-docker --configured"
             },
             {
-              "action": "omarchy-launch-floating-terminal-with-presentation omarchy-sudo-passwordless",
+              "action": "omarchy-launch-floating-terminal-with-presentation omarchy-security-passwordless-sudo",
               "aliases": [],
               "checked": null,
               "children": [],
@@ -12309,7 +12309,7 @@
               "when": null
             },
             {
-              "action": "omarchy-launch-floating-terminal-with-presentation omarchy-setup-security-passwordless-login",
+              "action": "omarchy-launch-floating-terminal-with-presentation omarchy-security-passwordless-login",
               "aliases": [],
               "checked": null,
               "children": [],
@@ -12328,7 +12328,7 @@
               "when": null
             },
             {
-              "action": "omarchy-launch-floating-terminal-with-presentation omarchy-setup-security-secure-boot",
+              "action": "omarchy-launch-floating-terminal-with-presentation omarchy-security-secure-boot",
               "aliases": [],
               "checked": null,
               "children": [],
@@ -15370,7 +15370,7 @@
           "provider": null,
           "target": null,
           "title": null,
-          "when": "omarchy-hw-x86"
+          "when": "omarchy-hw-x86 || omarchy-hw-aarch64"
         },
         {
           "action": "xdg-terminal-exec --app-id=org.omarchy.terminal omarchy-pkg-aur-install",
@@ -16374,7 +16374,7 @@
               "when": "[[ -f \"$HOME/.local/share/applications/Microsoft Outlook.desktop\" || -f \"$HOME/.local/share/applications/Microsoft Word.desktop\" || -f \"$HOME/.local/share/applications/Microsoft Excel.desktop\" || -f \"$HOME/.local/share/applications/Microsoft PowerPoint.desktop\" || -f \"$HOME/.local/share/applications/Microsoft Teams.desktop\" || -f \"$HOME/.local/share/applications/Microsoft OneDrive.desktop\" ]]"
             },
             {
-              "action": "omarchy-launch-floating-terminal-with-presentation omarchy-remove-service-ssh-agent",
+              "action": "omarchy-launch-floating-terminal-with-presentation 'omarchy-security-ssh-agent --disable'",
               "aliases": [],
               "checked": null,
               "children": [],
@@ -17388,7 +17388,7 @@
           "checked": null,
           "children": [
             {
-              "action": "omarchy-launch-floating-terminal-with-presentation omarchy-remove-security-fingerprint",
+              "action": "omarchy-launch-floating-terminal-with-presentation 'omarchy-security-fingerprint --disable'",
               "aliases": [],
               "checked": null,
               "children": [],
@@ -17407,7 +17407,7 @@
               "when": "omarchy-pkg-present fprintd"
             },
             {
-              "action": "omarchy-launch-floating-terminal-with-presentation omarchy-remove-security-fido2",
+              "action": "omarchy-launch-floating-terminal-with-presentation 'omarchy-security-fido2 --disable'",
               "aliases": [],
               "checked": null,
               "children": [],
@@ -17426,7 +17426,7 @@
               "when": "omarchy-pkg-present pam-u2f"
             },
             {
-              "action": "omarchy-launch-floating-terminal-with-presentation omarchy-remove-security-sshd",
+              "action": "omarchy-launch-floating-terminal-with-presentation 'omarchy-security-sshd --disable'",
               "aliases": [],
               "checked": null,
               "children": [],
@@ -17445,7 +17445,7 @@
               "when": "systemctl is-enabled --quiet sshd"
             },
             {
-              "action": "omarchy-launch-floating-terminal-with-presentation omarchy-remove-security-sudoless-docker",
+              "action": "omarchy-launch-floating-terminal-with-presentation 'omarchy-security-sudoless-docker --disable'",
               "aliases": [],
               "checked": null,
               "children": [],
@@ -18019,7 +18019,7 @@
           "when": null
         },
         {
-          "action": "omarchy-launch-floating-terminal-with-presentation 'omarchy-drive-password --login'",
+          "action": "omarchy-launch-floating-terminal-with-presentation omarchy-security-password",
           "aliases": [],
           "checked": null,
           "children": [],

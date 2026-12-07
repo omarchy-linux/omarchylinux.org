@@ -1,5 +1,5 @@
 {
-  "count": 430,
+  "count": 442,
   "generatedFrom": "data/source/quattro-dev/migrations",
   "migrations": [
     {
@@ -468,7 +468,7 @@
       ]
     },
     {
-      "body": "echo \"Gate sudo and polkit fingerprint auth behind the lid state (password when the lid is shut)\"\n\n# Existing fingerprint setups have pam_fprintd first in /etc/pam.d/sudo and\n# /etc/pam.d/polkit-1 but no lid gate, so a closed-lid sudo or pkexec would\n# block on the unreachable reader for the full pam_fprintd timeout before\n# offering the password. Insert a pam_exec gate before pam_fprintd that skips\n# fingerprint while the lid is closed. New setups already get this from\n# omarchy-setup-security-fingerprint.\n#\n# The gate points at the fixed /usr/bin path the omarchy package always\n# provides, so it keeps working across package installs and dev-link (which\n# overlays $OMARCHY_PATH but leaves /usr/bin untouched). pam_exec needs a\n# literal absolute path — it does not expand env vars.\n\ngate=\"auth      [success=1 default=ignore] pam_exec.so quiet /usr/bin/omarchy-hw-laptop-closed\"\n\nfor pam in /etc/pam.d/sudo /etc/pam.d/polkit-1; do\n  if [[ -f $pam ]] &&\n    grep -q 'pam_fprintd\\.so' \"$pam\" &&\n    ! grep -q 'omarchy-hw-laptop-closed' \"$pam\"; then\n    sudo sed -i \"/pam_fprintd\\.so/i $gate\" \"$pam\"\n  fi\ndone",
+      "body": "echo \"Gate sudo and polkit fingerprint auth behind the lid state (password when the lid is shut)\"\n\n# Existing fingerprint setups have pam_fprintd first in /etc/pam.d/sudo and\n# /etc/pam.d/polkit-1 but no lid gate, so a closed-lid sudo or pkexec would\n# block on the unreachable reader for the full pam_fprintd timeout before\n# offering the password. Insert a pam_exec gate before pam_fprintd that skips\n# fingerprint while the lid is closed. New setups already get this from\n# omarchy-security-fingerprint.\n#\n# The gate points at the fixed /usr/bin path the omarchy package always\n# provides, so it keeps working across package installs and dev-link (which\n# overlays $OMARCHY_PATH but leaves /usr/bin untouched). pam_exec needs a\n# literal absolute path — it does not expand env vars.\n\ngate=\"auth      [success=1 default=ignore] pam_exec.so quiet /usr/bin/omarchy-hw-laptop-closed\"\n\nfor pam in /etc/pam.d/sudo /etc/pam.d/polkit-1; do\n  if [[ -f $pam ]] &&\n    grep -q 'pam_fprintd\\.so' \"$pam\" &&\n    ! grep -q 'omarchy-hw-laptop-closed' \"$pam\"; then\n    sudo sed -i \"/pam_fprintd\\.so/i $gate\" \"$pam\"\n  fi\ndone",
       "bodyTruncated": false,
       "date": "2026-07-23T14:53:57Z",
       "description": "Gate sudo and polkit fingerprint auth behind the lid state (password when the lid is shut)",
@@ -1574,7 +1574,7 @@
       ]
     },
     {
-      "body": "echo \"Move this install to the opt-in docker group default (the group is root-equivalent)\"\n\n# The docker group grants passwordless root (a container can bind-mount / and\n# rewrite the host), so Omarchy no longer puts users in it by default. Bring\n# existing installs in line: remove this user from the group if present. The\n# change applies after a reboot, so it stays reachable until then. Anyone who\n# wants passwordless docker back can opt in, behind a warning, with\n# Setup > Security > Sudoless Docker. Reuses the removal command so there is one\n# source of truth for the privileged change and its notice; DEFER_REBOOT keeps\n# it from prompting mid-update — omarchy-update-restart handles the reboot once\n# the whole update has finished.\nif id -nG \"$USER\" | grep -qw docker; then\n  OMARCHY_DEFER_REBOOT=1 omarchy-remove-security-sudoless-docker\nfi\n\n# The Docker app entry copied into ~/.local/share/applications used to run\n# lazydocker directly; it now needs the wrapper that prompts for daemon access\n# (or runs directly under sudoless Docker). Refresh just that file.\ndest=\"$HOME/.local/share/applications/Docker.desktop\"\nif [[ -f $dest ]]; then\n  cp \"$OMARCHY_PATH/default/applications/Docker.desktop\" \"$dest\"\nfi",
+      "body": "echo \"Move this install to the opt-in docker group default (the group is root-equivalent)\"\n\n# The docker group grants passwordless root (a container can bind-mount / and\n# rewrite the host), so Omarchy no longer puts users in it by default. Bring\n# existing installs in line: remove this user from the group if present. The\n# change applies after a reboot, so it stays reachable until then. Anyone who\n# wants passwordless docker back can opt in, behind a warning, with\n# Setup > Security > Sudoless Docker. Reuses the removal command so there is one\n# source of truth for the privileged change and its notice; DEFER_REBOOT keeps\n# it from prompting mid-update — omarchy-update-restart handles the reboot once\n# the whole update has finished.\nif id -nG \"$USER\" | grep -qw docker; then\n  OMARCHY_DEFER_REBOOT=1 omarchy-security-sudoless-docker --disable\nfi\n\n# The Docker app entry copied into ~/.local/share/applications used to run\n# lazydocker directly; it now needs the wrapper that prompts for daemon access\n# (or runs directly under sudoless Docker). Refresh just that file.\ndest=\"$HOME/.local/share/applications/Docker.desktop\"\nif [[ -f $dest ]]; then\n  cp \"$OMARCHY_PATH/default/applications/Docker.desktop\" \"$dest\"\nfi",
       "bodyTruncated": false,
       "date": "2026-08-24T14:03:07Z",
       "description": "Move this install to the opt-in docker group default (the group is root-equivalent)",
@@ -1828,7 +1828,7 @@
       ]
     },
     {
-      "body": "echo \"Disable SSH password authentication, or sshd itself when no key is authorized\"\n\nconfig=/etc/ssh/sshd_config.d/10-omarchy-hardening.conf\nauthorized_keys=\"$HOME/.ssh/authorized_keys\"\n\nas_root() {\n  if (( EUID == 0 )); then\n    \"$@\"\n  else\n    sudo \"$@\"\n  fi\n}\n\n# Passwords staying enabled is the state the machine has been living with, so a\n# condition this migration cannot repair completes with a notice instead of\n# failing and holding up every migration queued behind it. Only missing\n# privileges stay pending below, because rerunning from a terminal fixes that.\nskip() {\n  echo \"$1 SSH password authentication remains enabled; run omarchy-setup-security-sshd to harden manually.\"\n  exit 0\n}\n\n# The fixed setup command writes this file itself. Its presence is also the\n# machine-wide completion state, so migrations run by another account no-op.\nif [[ -e $config || -L $config ]]; then\n  exit 0\nfi\n\n# Earlier versions enabled sshd before importing the key, but did not leave a\n# marker saying that Omarchy configured it. Limit the repair to a daemon that is\n# enabled or currently exposed and a user who already has a usable authorized\n# key. A machine that never set SSH up exits without prompting for privileges.\nif ! systemctl is-enabled --quiet sshd.service 2>/dev/null &&\n  ! systemctl is-active --quiet sshd.service 2>/dev/null; then\n  exit 0\nfi\n\n# sshd reads authorized_keys one entry per line, while ssh-keygen -lf\n# fingerprints whole files in formats sshd does not accept there — a private\n# key copied in by mistake passes the file-level check even though sshd finds",
+      "body": "echo \"Disable SSH password authentication, or sshd itself when no key is authorized\"\n\nconfig=/etc/ssh/sshd_config.d/10-omarchy-hardening.conf\nauthorized_keys=\"$HOME/.ssh/authorized_keys\"\n\nas_root() {\n  if (( EUID == 0 )); then\n    \"$@\"\n  else\n    sudo \"$@\"\n  fi\n}\n\n# Passwords staying enabled is the state the machine has been living with, so a\n# condition this migration cannot repair completes with a notice instead of\n# failing and holding up every migration queued behind it. Only missing\n# privileges stay pending below, because rerunning from a terminal fixes that.\nskip() {\n  echo \"$1 SSH password authentication remains enabled; run omarchy-security-sshd to harden manually.\"\n  exit 0\n}\n\n# The fixed setup command writes this file itself. Its presence is also the\n# machine-wide completion state, so migrations run by another account no-op.\nif [[ -e $config || -L $config ]]; then\n  exit 0\nfi\n\n# Earlier versions enabled sshd before importing the key, but did not leave a\n# marker saying that Omarchy configured it. Limit the repair to a daemon that is\n# enabled or currently exposed and a user who already has a usable authorized\n# key. A machine that never set SSH up exits without prompting for privileges.\nif ! systemctl is-enabled --quiet sshd.service 2>/dev/null &&\n  ! systemctl is-active --quiet sshd.service 2>/dev/null; then\n  exit 0\nfi\n\n# sshd reads authorized_keys one entry per line, while ssh-keygen -lf\n# fingerprints whole files in formats sshd does not accept there — a private\n# key copied in by mistake passes the file-level check even though sshd finds",
       "bodyTruncated": true,
       "date": "2026-08-30T21:10:36Z",
       "description": "Disable SSH password authentication, or sshd itself when no key is authorized",
@@ -3643,6 +3643,25 @@
       ]
     },
     {
+      "body": "echo \"Give the ASUS ProArt P16 (NVIDIA N1x) speakers ASUS's amplifier tuning\"\n\n# See install/hardware/asus/fix-asus-proart-p16-speakers.sh. The amplifiers load\n# the new tuning at the next boot. A speaker tuning that waits for it, as the\n# P14's does, can now be switched on.\nif omarchy-hw-aarch64-n1x && omarchy-hw-match \"H7607BA\"; then\n  # The ASUS package can be retired once linux-firmware-cirrus ships this tuning.\n  if ! omarchy-pkg-present asus-proart-p16-audio &&\n    ! pacman -Qql linux-firmware-cirrus 2>/dev/null |\n      grep -F '/usr/lib/firmware/cirrus/cs35l56-b0-dsp1-misc-10431484-' >/dev/null; then\n    if ! pacman -Si asus-proart-p16-audio >/dev/null 2>&1; then\n      echo \"Waiting for asus-proart-p16-audio to ship before enabling speaker tuning\"\n      exit 75\n    fi\n    omarchy-pkg-add asus-proart-p16-audio\n    omarchy-state set reboot-required\n  fi\n\n  if omarchy-audio-tuning match >/dev/null 2>&1; then\n    omarchy-pkg-add lsp-plugins-lv2\n    # A tuning that cannot apply yet must not stop the remaining migrations.\n    omarchy-audio-tuning on ||\n      echo \"Speaker tuning not applied yet. After rebooting, run: omarchy audio tuning on\"\n  fi\nfi",
+      "bodyTruncated": false,
+      "date": "2026-10-26T01:15:40Z",
+      "description": "Give the ASUS ProArt P16 (NVIDIA N1x) speakers ASUS's amplifier tuning",
+      "file": "1792977340.sh",
+      "lineCount": 25,
+      "packagesAdded": [
+        "asus-proart-p16-audio",
+        "lsp-plugins-lv2"
+      ],
+      "packagesRemoved": [],
+      "path": "migrations/1792977340.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1792977340.sh",
+      "timestamp": 1792977340,
+      "touches": [
+        "/usr/lib/firmware/cirrus/cs35l56-b0-dsp1-misc-10431484-"
+      ]
+    },
+    {
       "body": "echo \"Recheck FIDO2 authfile paths previously marked repaired\"\n\n# The original repair returned success for symlinked or non-regular authfiles.\n# Recheck even when that migration already has a completion marker. Unresolved\n# paths now fail and remain pending until the user reviews and repairs them.\nsource \"$OMARCHY_PATH/migrations/1787494718.sh\"",
       "bodyTruncated": false,
       "date": "2026-10-27T02:55:44Z",
@@ -3671,6 +3690,24 @@
       "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1793108054.sh",
       "timestamp": 1793108054,
       "touches": []
+    },
+    {
+      "body": "echo \"Leave the ASUS ProArt P16 the ProArt P14's room for docks behind its USB4 ports\"\n\n# See install/hardware/n1x.sh: the P16 has the P14's three USB4 host routers and\n# tunnel root ports and now takes the P14's bus numbers and windows. Until now it\n# got the other N1x laptops' bus numbers, from n1x.sh or 1790984600.\nif ! omarchy-hw-aarch64-n1x || ! omarchy-hw-match \"H7607BA\"; then\n  exit 0\nfi\n\nrebuild_marker=\"${OMARCHY_MIGRATION_MARKER:-/var/lib/omarchy/migrations/1793143637}\"\nif [[ -e $rebuild_marker ]]; then\n  exit 0\nfi\n\nproart_params=\"pci=hpbussize=0x80,hpmmiosize=32M,hpmmioprefsize=32G\"\nlimine_dropin=\"${OMARCHY_BOOT_LIMINE_DROPINS:-/etc/limine-entry-tool.d}/00-omarchy-n1x-usb4.conf\"\ncmdline_dropin=\"${OMARCHY_BOOT_CMDLINE_DIR:-/etc/cmdline.d}/00-omarchy-n1x-usb4.conf\"\n\nmapfile -t managed_backends < <(omarchy-boot-backend --managed)\nif [[ ${managed_backends[*]} == \"none\" ]] || (( ${#managed_backends[@]} == 0 )); then\n  managed_backends=(limine)\nfi\n\nread_backend_dropin() {\n  local backend=$1 file active_lines\n  case $backend in\n    systemd-boot)\n      file=$cmdline_dropin\n      if [[ ! -e $file && ! -L $file ]]; then\n        printf '%s\\n' \"__MISSING__\"\n        return\n      fi\n      [[ ! -L $file && -f $file && -r $file ]] || { printf '%s\\n' \"__CUSTOM__\"; return; }\n      { grep -v '^[[:space:]]*#' \"$file\" || true; } | tr -s '[:space:]' ' ' | sed 's/^ //; s/ $//'\n      ;;\n    limine)\n      file=$limine_dropin\n      if [[ ! -e $file && ! -L $file ]]; then\n        printf '%s\\n' \"__MISSING__\"\n        return",
+      "bodyTruncated": true,
+      "date": "2026-10-27T23:27:17Z",
+      "description": "Leave the ASUS ProArt P16 the ProArt P14's room for docks behind its USB4 ports",
+      "file": "1793143637.sh",
+      "lineCount": 120,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1793143637.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1793143637.sh",
+      "timestamp": 1793143637,
+      "touches": [
+        "/etc/cmdline.d",
+        "/etc/limine-entry-tool.d",
+        "/var/lib/omarchy/migrations/1793143637"
+      ]
     },
     {
       "body": "echo \"Keep your own touchpad gestures instead of Omarchy's new defaults\"\n\n# Hyprland rejects a second gesture on the same fingers and direction, so\n# gestures already set up in ~/.config/hypr would now fail against the defaults.\n# Leave those setups as they were by turning the defaults off for them.\nhypr_dir=\"$HOME/.config/hypr\"\nhyprland=\"$hypr_dir/hyprland.lua\"\n\n[[ -f $hyprland ]] || exit 0\ngrep -qE '^[[:space:]]*omarchy_default_gestures[[:space:]]*=' \"$hyprland\" && exit 0\ngrep -RqE --include='*.lua' '^[[:space:]]*hl\\.gesture[[:space:]]*\\(' \"$hypr_dir\" || exit 0\n\n# The flag has to be set before the defaults load, so it goes above the line\n# that requires them, however that is spelled, or at the top of the file.\nline=$(grep -nE -m1 \"^[[:space:]]*require[[:space:]]*\\(?[[:space:]]*[\\\"']default\\.hypr\\.omarchy[\\\"']\" \"$hyprland\" | cut -d: -f1 || true)\n\n# Follow a symlink into a dotfiles repo rather than replacing it with a copy.\nsed -i --follow-symlinks \"${line:-1}i -- Your own gestures replace Omarchy's defaults.\\nomarchy_default_gestures = false\\n\" \"$hyprland\"",
@@ -6655,6 +6692,22 @@
       ]
     },
     {
+      "body": "echo \"Enable the ASUS Zenbook A14 (UX3407NA) front camera relay and tuning\"\n\nif ! omarchy-hw-aarch64-qualcomm || ! omarchy-hw-match-device-tree asus,zenbook-a14-ux3407na; then\n  exit 0\nfi\n\nif omarchy-pkg-missing asus-zenbook-a14-ux3407na-support; then\n  if ! pacman -Si asus-zenbook-a14-ux3407na-support >/dev/null 2>&1; then\n    echo \"Waiting for asus-zenbook-a14-ux3407na-support to land in the repository\"\n    exit 75\n  fi\n\n  omarchy-pkg-add asus-zenbook-a14-ux3407na-support\n  sudo modprobe v4l2loopback || true\n  sudo udevadm control --reload-rules || true\n  sudo udevadm trigger --subsystem-match=dma_heap || true\n  omarchy-state set reboot-required\nfi\n\ncamera_dt_node=\"/sys/firmware/devicetree/base/soc@0/cci@ac16000/i2c-bus@1/camera@36\"\nif [[ ! -e $camera_dt_node ]]; then\n  echo \"Waiting for the ASUS Zenbook A14 front camera device-tree node after reboot\"\n  omarchy-state set reboot-required\n  exit 75\nfi\n\nif ! omarchy-camera-tuning on; then\n  echo \"Camera tuning not applied yet. After logging in, run: omarchy camera tuning on\" >&2\n  exit 1\nfi",
+      "bodyTruncated": false,
+      "date": "2026-12-01T02:39:26Z",
+      "description": "Enable the ASUS Zenbook A14 (UX3407NA) front camera relay and tuning",
+      "file": "1796092766.sh",
+      "lineCount": 30,
+      "packagesAdded": [
+        "asus-zenbook-a14-ux3407na-support"
+      ],
+      "packagesRemoved": [],
+      "path": "migrations/1796092766.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796092766.sh",
+      "timestamp": 1796092766,
+      "touches": []
+    },
+    {
       "body": "echo \"Show the terminal prompt and cursor in Foot's titlebar\"\n\n# Foot's launcher icon is its footprint inside a terminal window, which on the\n# titlebar of a terminal is a window inside a window. The shipped launcher now\n# names the unframed terminal prompt and cursor for titlebars; an existing\n# install's copy gets the same line unless it already sets one.\nshipped=$OMARCHY_PATH/applications/foot.desktop\ninstalled=$HOME/.local/share/applications/foot.desktop\n\nif [[ -f $installed ]] && key=$(grep -m1 '^X-Omarchy-Titlebar-Icon=' \"$shipped\") && ! grep -q '^X-Omarchy-Titlebar-Icon=' \"$installed\"; then\n  KEY=$key awk '!done && /^Icon=/ { print; print ENVIRON[\"KEY\"]; done = 1; next } { print }' \"$installed\" >\"$installed.omarchy-migrate\" &&\n    cat \"$installed.omarchy-migrate\" >\"$installed\"\n  rm -f \"$installed.omarchy-migrate\"\nfi\n\n# Drawing the icon set puts the unframed terminal icon where titlebars look for\n# it right away, where it would otherwise wait for the next theme switch.\nomarchy-theme-set-icons || true",
       "bodyTruncated": false,
       "date": "2026-12-01T10:34:41Z",
@@ -6949,6 +7002,22 @@
       "touches": []
     },
     {
+      "body": "echo \"Include Adreno X2 AQE microcode in the Snapdragon X2 initramfs\"\n\n# See install/hardware/qualcomm/glymur-display.sh. The boot image picks the\n# firmware up the next time it is rebuilt, which every kernel update does; the\n# early-boot -ENOENT error is harmless until then because gen80100_aqe.fw loads\n# once rootfs mounts, so this does not rebuild the boot image now.\nif ! omarchy-hw-aarch64-qualcomm || ! omarchy-hw-match-device-tree qcom,glymur qcom,mahua qcom,kalambo; then\n  exit 0\nfi\n\n# Another user's run already updated it.\nif grep -Fq \"qcom/gen80100_aqe.fw\" /etc/mkinitcpio.conf.d/qualcomm-glymur-display.conf 2>/dev/null; then\n  exit 0\nfi\n\nsudo env PATH=\"$PATH\" OMARCHY_PATH=\"$OMARCHY_PATH\" bash -euo pipefail -c '\n  source \"$OMARCHY_PATH/install/hardware/qualcomm/glymur-display.sh\"\n'",
+      "bodyTruncated": false,
+      "date": "2026-12-03T05:06:00Z",
+      "description": "Include Adreno X2 AQE microcode in the Snapdragon X2 initramfs",
+      "file": "1796274360.sh",
+      "lineCount": 18,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796274360.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796274360.sh",
+      "timestamp": 1796274360,
+      "touches": [
+        "/etc/mkinitcpio.conf.d/qualcomm-glymur-display.conf"
+      ]
+    },
+    {
       "body": "echo \"Switch Xbox controller support on linux-omarchy from xpadneo-dkms to the prebuilt, signed module\"\n\n# Under Secure Boot the kernel refuses the module xpadneo-dkms signs locally; linux-omarchy-xpadneo carries the\n# kernel build's own signature. Machines with any other kernel installed stay on DKMS.\nomarchy-pkg-present xpadneo-dkms linux-omarchy || exit 0\n\n# Kernels are the packages owning a modules.builtin; the tree kernel-modules-hook keeps for the running one has no owner.\nkernels=$(pacman -Qqo /usr/lib/modules/*/modules.builtin 2>/dev/null | sort -u || true)\nif [[ -z $kernels ]]; then\n  echo \"Waiting for the kernel package to finish installing\"\n  exit 75\nfi\n[[ $kernels == \"linux-omarchy\" ]] || exit 0\n\n# A kernel pinned with IgnorePkg never moves in step with the module package, which would then block updates; it stays on DKMS.\nwhile read -r pattern; do\n  case linux-omarchy in $pattern) exit 0 ;; esac\ndone < <(LC_ALL=C pacman-conf IgnorePkg 2>/dev/null || true)\n\ninstalled=$(pacman -Q linux-omarchy | cut -d' ' -f2)\noffered=$(pacman -Si linux-omarchy-xpadneo 2>/dev/null | grep -o -m1 'linux-omarchy=[^ ]*' || true)\n\nif [[ $offered != \"linux-omarchy=$installed\" ]] || ! pacman -Si xpadneo &>/dev/null; then\n  echo \"Waiting for linux-omarchy-xpadneo $installed to reach this machine's packages\"\n  exit 75\nfi\n\n# Both packages conflict with xpadneo-dkms, so --ask 4 swaps it out in the same transaction and a driver stays installed.\nsudo pacman -S --noconfirm --needed --ask 4 linux-omarchy-xpadneo xpadneo\n\n# Loads the signed module now where Secure Boot refused the DKMS one; after a kernel update it waits for the reboot.\nsudo modprobe hid_xpadneo 2>/dev/null || true",
       "bodyTruncated": false,
       "date": "2026-12-03T08:47:04Z",
@@ -7010,6 +7079,22 @@
       "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796292212.sh",
       "timestamp": 1796292212,
       "touches": []
+    },
+    {
+      "body": "echo \"Grant active desktop user access to Qualcomm Hexagon NPU\"\n\nif omarchy-hw-aarch64-qualcomm; then\n  rule_source=\"$OMARCHY_PATH/default/udev/qualcomm-hexagon-npu.rules\"\n  rule_target=/etc/udev/rules.d/70-qualcomm-hexagon-npu.rules\n\n  if [[ ! -r $rule_source ]]; then\n    echo \"Waiting for omarchy to ship the Qualcomm Hexagon NPU udev rule\"\n    exit 75\n  fi\n\n  if [[ ! -f $rule_target ]] || ! cmp -s \"$rule_source\" \"$rule_target\"; then\n    sudo install -Dm644 \"$rule_source\" \"$rule_target\"\n    sudo udevadm control --reload-rules\n    sudo udevadm trigger --action=add --sysname-match=fastrpc-cdsp\n    sudo udevadm trigger --action=add --subsystem-match=dma_heap --sysname-match=system\n    sudo udevadm settle\n  fi\nfi",
+      "bodyTruncated": false,
+      "date": "2026-12-03T10:50:03Z",
+      "description": "Grant active desktop user access to Qualcomm Hexagon NPU",
+      "file": "1796295003.sh",
+      "lineCount": 19,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796295003.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796295003.sh",
+      "timestamp": 1796295003,
+      "touches": [
+        "/etc/udev/rules.d/70-qualcomm-hexagon-npu.rules"
+      ]
     },
     {
       "body": "echo \"Install omarchy-boot-secure for opt-in UEFI Secure Boot\"\n\n# omarchy-boot-secure has no aarch64 build (install/omarchy-x86_64-only.packages).\nif omarchy-hw-x86; then\n  omarchy-pkg-add omarchy-boot-secure\nfi",
@@ -7112,6 +7197,20 @@
       "touches": []
     },
     {
+      "body": "echo \"Enable sleep and USB/PCIe wakeup tuning on the HP OmniBook 5 Laptop 14-he0xxx\"\n\ndmi_dir=\"${OMARCHY_HP_OMNIBOOK_5_DMI_DIR:-/sys/class/dmi/id}\"\n\nif ! omarchy-hw-aarch64-qualcomm ||\n  ! omarchy-hw-match \"OmniBook 5 Laptop 14-he0\" ||\n  [[ ! -r $dmi_dir/sys_vendor || $(<\"$dmi_dir/sys_vendor\") != \"HP\" ]] ||\n  [[ ! -r $dmi_dir/board_name || $(<\"$dmi_dir/board_name\") != \"8E33\" ]]; then\n  exit 0\nfi\n\n# Apply the USB/PCIe wakeup rules immediately on HP 8E33 without modifying\n# sleep mode (kernel defaults to \"s2idle [deep]\") or hibernation policy. This\n# stops the ~8.5 s USB-A and ~13 s Wi-Fi closed-lid wake loops; open-lid deep\n# sleep additionally requires linux-omarchy-dtbs >= 7.3-125 (omacom/omarchy-pkgs#4689)\n# to be installed and booted.\nsudo env PATH=\"$PATH\" OMARCHY_PATH=\"$OMARCHY_PATH\" bash -euo pipefail -c '\n  source \"$OMARCHY_PATH/install/hardware/hp/fix-hp-omnibook-5-sleep.sh\"\n'",
+      "bodyTruncated": false,
+      "date": "2026-12-04T01:20:50Z",
+      "description": "Enable sleep and USB/PCIe wakeup tuning on the HP OmniBook 5 Laptop 14-he0xxx",
+      "file": "1796347250.sh",
+      "lineCount": 19,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796347250.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796347250.sh",
+      "timestamp": 1796347250,
+      "touches": []
+    },
+    {
       "body": "echo \"Update the sleep-lock service lifetime on upgraded installs\"\n\nunit=\"${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user/omarchy-sleep-lock.service\"\ndrop_in=\"$unit.d/90-omarchy-session-environment.conf\"\n\nif [[ ! -f $unit && ! -f $drop_in ]]; then\n  exit 0\nfi\n\n# A retained unit and the earlier migration's drop-in can each contribute\n# PartOf=. Systemd adds dependency entries together, so replace the old\n# target at its source while leaving the rest of the unit and drop-in intact.\nfor file in \"$unit\" \"$drop_in\"; do\n  if [[ -f $file ]] && grep -qxF 'PartOf=graphical-session.target' \"$file\"; then\n    sed -i --follow-symlinks 's/^PartOf=graphical-session\\.target$/PartOf=graphical-session-pre.target/' \"$file\"\n  fi\ndone\n\nif [[ -S ${XDG_RUNTIME_DIR:-/run/user/$UID}/systemd/private ]]; then\n  systemctl --user daemon-reload\nfi",
       "bodyTruncated": false,
       "date": "2026-12-04T08:10:30Z",
@@ -7207,6 +7306,107 @@
       "timestamp": 1796457399,
       "touches": [
         "~/.config"
+      ]
+    },
+    {
+      "body": "echo \"Take the GPU memory raise back from machines with a discrete AMD GPU\"\n\n# See omarchy-apply-gpu-memory, which raised the cap for any AMD GPU and now\n# raises it only when every AMD GPU is an APU. The cap is a kernel option, so\n# taking it back rebuilds the boot image and applies from the next boot.\n\n# Written before the group goes and removed only after the rebuild: once the\n# group is gone, it no longer shows that a rebuild is owed, so a retry after a\n# failed rebuild goes by this instead.\nowed_marker=/var/lib/omarchy/migrations/1796559010-owed\n\nif [[ ! -e $owed_marker ]]; then\n  if [[ -z $(omarchy-boot-cmdline get amd-gpu-memory) ]]; then\n    exit 0\n  fi\n\n  # What the helper would set now, worked out without root in empty scratch\n  # directories, as 1795354093 does. A raise it would still set stays.\n  scratch=$(mktemp -d)\n  trap 'rm -rf \"$scratch\"' EXIT\n  OMARCHY_AMD_GPU_MEMORY_CONF=$scratch/limine/amd-gpu-memory.conf OMARCHY_BOOT_CMDLINE_DIR=$scratch/cmdline \\\n    omarchy-apply-gpu-memory >/dev/null\n  wanted=$(OMARCHY_BOOT_LIMINE_DROPINS=$scratch/limine OMARCHY_BOOT_CMDLINE_DIR=$scratch/cmdline omarchy-boot-cmdline get amd-gpu-memory)\n\n  if [[ -n $wanted ]]; then\n    exit 0\n  fi\n\n  sudo install -Dm644 /dev/null \"$owed_marker\"\nfi\n\nsudo omarchy-boot-cmdline unset amd-gpu-memory\n\nif ! sudo omarchy-boot-rebuild; then\n  echo \"A boot image was not rebuilt. Fix the error above, then run omarchy-migrate again before rebooting.\" >&2\n  exit 1\nfi\n\nomarchy-state set reboot-required\nsudo rm -f \"$owed_marker\"",
+      "bodyTruncated": false,
+      "date": "2026-12-06T12:10:10Z",
+      "description": "Take the GPU memory raise back from machines with a discrete AMD GPU",
+      "file": "1796559010.sh",
+      "lineCount": 40,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796559010.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796559010.sh",
+      "timestamp": 1796559010,
+      "touches": [
+        "/var/lib/omarchy/migrations/1796559010-owed"
+      ]
+    },
+    {
+      "body": "echo \"Show the disk unlock prompt on the HP OmniBook 3 16-ct0 (Snapdragon C1)\"\n\n# See install/hardware/hp/fix-hp-omnibook-3-16-ct0-boot.sh. The modules only\n# take effect once the boot image is rebuilt, so the done marker goes down after\n# the rebuild: a failed rebuild leaves this pending and the next run repeats it.\n# The leaf rewrites its own file, so a repeat changes nothing. The marker is\n# machine-wide, so a second user's run does nothing.\ndone_marker=/var/lib/omarchy/migrations/1796567651-done\n\nif [[ -e $done_marker ]] || ! omarchy-hw-aarch64-qualcomm || ! omarchy-hw-match-device-tree hp,omnibook-3-16-ct0; then\n  exit 0\nfi\n\nsudo env PATH=\"$PATH\" OMARCHY_PATH=\"$OMARCHY_PATH\" \\\n  bash -euo pipefail \"$OMARCHY_PATH/install/hardware/hp/fix-hp-omnibook-3-16-ct0-boot.sh\"\n\nif ! sudo omarchy-boot-rebuild; then\n  echo \"A boot image was not rebuilt. Fix the error above, then run omarchy-migrate again before rebooting.\" >&2\n  exit 1\nfi\n\nomarchy-state set reboot-required\nsudo install -Dm644 /dev/null \"$done_marker\"",
+      "bodyTruncated": false,
+      "date": "2026-12-06T14:34:11Z",
+      "description": "Show the disk unlock prompt on the HP OmniBook 3 16-ct0 (Snapdragon C1)",
+      "file": "1796567651.sh",
+      "lineCount": 23,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796567651.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796567651.sh",
+      "timestamp": 1796567651,
+      "touches": [
+        "/var/lib/omarchy/migrations/1796567651-done"
+      ]
+    },
+    {
+      "body": "echo \"Give the HP OmniBook 3 16-ct0 (Snapdragon C1) working speakers, headset and microphones\"\n\n# See install/hardware/hp/fix-hp-omnibook-3-16-ct0-speakers.sh. 1794675791\n# matched this model by its product name and installed the X1 OmniBook 3's\n# package, whose topology its sound card never asks for.\nif ! omarchy-hw-aarch64-qualcomm || ! omarchy-hw-match-device-tree hp,omnibook-3-16-ct0; then\n  exit 0\nfi\n\nif omarchy-pkg-missing hp-omnibook-3-16-ct0-audio; then\n  # Record the reboot before an interrupted install can leave the package present.\n  omarchy-state set reboot-required\n  omarchy-pkg-add hp-omnibook-3-16-ct0-audio\nfi\n\nomarchy-pkg-drop hp-omnibook-3-audio",
+      "bodyTruncated": false,
+      "date": "2026-12-06T14:34:12Z",
+      "description": "Give the HP OmniBook 3 16-ct0 (Snapdragon C1) working speakers, headset and microphones",
+      "file": "1796567652.sh",
+      "lineCount": 16,
+      "packagesAdded": [
+        "hp-omnibook-3-16-ct0-audio"
+      ],
+      "packagesRemoved": [
+        "hp-omnibook-3-audio"
+      ],
+      "path": "migrations/1796567652.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796567652.sh",
+      "timestamp": 1796567652,
+      "touches": []
+    },
+    {
+      "body": "echo \"Boot the LCD ASUS Vivobook S 14 S3407QA on its own device tree\"\n\n# See install/hardware/asus/vivobook-s14.sh. Installs made before it told the\n# OLED and LCD models apart boot the LCD model on the OLED tree when UEFI does\n# not expose EDID to systemd-stub, leaving dp_aux_backlight at max_brightness=0.\nuki_config=/etc/kernel/uki.conf\n\nif ! omarchy-hw-aarch64-qualcomm || ! omarchy-hw-match-device-tree asus,vivobook-s14-s3407qa; then\n  exit 0\nfi\n\nvivobook_s14_lcd=0\nfor edid in /sys/class/drm/card*-eDP-*/edid; do\n  if [[ -r $edid ]]; then\n    case $(od -An -v -tx1 -j8 -N4 \"$edid\" | tr -d ' \\n') in\n      38706100) vivobook_s14_lcd=1 ;;\n    esac\n  fi\ndone\n\nif (( ! vivobook_s14_lcd )); then\n  exit 0\nfi\n\n# Skip machines that removed linux-omarchy-dtbs (custom kernel) or do not use a\n# managed boot backend: the LCD tree from linux-omarchy-dtbs will never arrive.\nomarchy-pkg-present linux-omarchy-dtbs || exit 0\n\nbackends=$(omarchy-boot-backend --managed 2>/dev/null || true)\n[[ -n $backends && $backends != \"none\" ]] || exit 0\n\ndtbs_ver=$(pacman -Q linux-omarchy-dtbs 2>/dev/null | awk '{print $2}')\nif [[ -n $dtbs_ver ]] && (( $(vercmp \"$dtbs_ver\" 7.3-127) < 0 )); then\n  echo \"Waiting for linux-omarchy-dtbs>=7.3-127 to ship x1p42100-asus-vivobook-s14-lcd.dtb\" >&2\n  exit 75\nfi\n\n# The marker records the setup and rebuild as owed before the setup changes the\n# pin, so a retry reruns both while it is there, not only when the pin is\n# missing.",
+      "bodyTruncated": true,
+      "date": "2026-12-06T18:55:25Z",
+      "description": "Boot the LCD ASUS Vivobook S 14 S3407QA on its own device tree",
+      "file": "1796583325.sh",
+      "lineCount": 84,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796583325.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796583325.sh",
+      "timestamp": 1796583325,
+      "touches": [
+        "/etc/kernel/uki.conf",
+        "/var/lib/omarchy/boot/state",
+        "/var/lib/omarchy/migrations/1796583325-rebuild-pending"
+      ]
+    },
+    {
+      "body": "echo \"Hold the ASUS Zenbook A16 (UX3607OA) NVMe link at PCIe Gen3 so the disk stops dropping off under load\"\n\n# See install/hardware/asus/fix-asus-zenbook-a16-nvme.sh. Rerunning the leaf\n# rewrites the same unit, so another user having applied it already is harmless.\nif ! omarchy-hw-aarch64-qualcomm || ! omarchy-hw-match \"UX3607OA\"; then\n  exit 0\nfi\n\nsudo env PATH=\"$PATH\" OMARCHY_PATH=\"$OMARCHY_PATH\" bash -euo pipefail -c '\n  source \"$OMARCHY_PATH/install/hardware/asus/fix-asus-zenbook-a16-nvme.sh\"\n'\nsudo systemctl start omarchy-zenbook-a16-nvme-gen3.service",
+      "bodyTruncated": false,
+      "date": "2026-12-06T21:09:03Z",
+      "description": "Hold the ASUS Zenbook A16 (UX3607OA) NVMe link at PCIe Gen3 so the disk stops dropping off under load",
+      "file": "1796591343.sh",
+      "lineCount": 12,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796591343.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796591343.sh",
+      "timestamp": 1796591343,
+      "touches": []
+    },
+    {
+      "body": "echo \"Repair console-only keymaps for the native boot splash\"\n\n# The runtime package installs omarchy-splashd before migrations run.\n# Respect the effective hooks, including local overrides that keep Plymouth.\nhooks=$(bash -c 'source <(cat -- /etc/mkinitcpio.conf /etc/mkinitcpio.conf.d/*.conf 2>/dev/null) && echo \" ${HOOKS[*]} \"')\n[[ $hooks == *\" omarchy-splash \"* && $hooks != *\" systemd \"* ]] || exit 0\n\nsource \"$OMARCHY_PATH/install/provisioning/setup-form.sh\"\nvconsole_keymap=$(unset KEYMAP XKBLAYOUT; . /etc/vconsole.conf 2>/dev/null || true; [[ -n ${XKBLAYOUT:-} ]] || printf %s \"${KEYMAP:-}\")\nrebuild=/var/lib/omarchy/migrations/1796615272.rebuild\nif vconsole_xkb=$(omarchy_keymap_xkb_settings \"$vconsole_keymap\"); then\n  sudo install -Dm644 /dev/null \"$rebuild\"\n  { [[ -z $(tail -c 1 /etc/vconsole.conf) ]] || echo; printf '%s\\n' \"$vconsole_xkb\"; } | sudo tee -a /etc/vconsole.conf >/dev/null\nfi\n\n# The package hook may already have rebuilt the images with the old keymap.\nif [[ -e $rebuild ]]; then\n  omarchy-state set reboot-required\n  if ! sudo omarchy-update-boot-splash; then\n    echo \"A boot image was not rebuilt. Fix the error above, then run omarchy-migrate again before rebooting.\" >&2\n    exit 1\n  fi\n  sudo rm -f \"$rebuild\"\nfi",
+      "bodyTruncated": false,
+      "date": "2026-12-07T03:47:52Z",
+      "description": "Repair console-only keymaps for the native boot splash",
+      "file": "1796615272.sh",
+      "lineCount": 24,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796615272.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796615272.sh",
+      "timestamp": 1796615272,
+      "touches": [
+        "/etc/mkinitcpio.conf",
+        "/etc/mkinitcpio.conf.d/",
+        "/etc/vconsole.conf",
+        "/var/lib/omarchy/migrations/1796615272.rebuild"
       ]
     }
   ],

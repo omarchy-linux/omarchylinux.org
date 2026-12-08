@@ -1,5 +1,5 @@
 {
-  "count": 442,
+  "count": 445,
   "generatedFrom": "data/source/quattro-dev/migrations",
   "migrations": [
     {
@@ -7408,6 +7408,54 @@
         "/etc/vconsole.conf",
         "/var/lib/omarchy/migrations/1796615272.rebuild"
       ]
+    },
+    {
+      "body": "echo \"Use a linear 55-80 °C T2 Mac fan curve to prevent thermal throttling\"\n\nif ! omarchy-hw-pci 106b:1801 106b:1802; then\n  exit 0\nfi\n\nfan_conf=/etc/t2fand.conf\n[[ ! -L $fan_conf && -f $fan_conf && -r $fan_conf ]] || exit 0\n\n# Only replace Omarchy's unmodified 60/85 exponential default so custom curves\n# and multi-fan configs such as Mac Pro stay untouched.\nold_default=$(cat <<'CONF'\n[Fan1]\nlow_temp=60\nhigh_temp=85\nspeed_curve=exponential\nalways_full_speed=false\n[Fan2]\nlow_temp=60\nhigh_temp=85\nspeed_curve=exponential\nalways_full_speed=false\nCONF\n)\n\ncurrent=$(awk 'NF' \"$fan_conf\")\nif [[ $current != \"$old_default\" ]]; then\n  exit 0\nfi\n\nsudo tee \"$fan_conf\" >/dev/null <<'CONF'\n[Fan1]\nlow_temp=55\nhigh_temp=80\nspeed_curve=linear\nalways_full_speed=false\n\n[Fan2]\nlow_temp=55\nhigh_temp=80",
+      "bodyTruncated": true,
+      "date": "2026-12-07T07:14:33Z",
+      "description": "Use a linear 55-80 °C T2 Mac fan curve to prevent thermal throttling",
+      "file": "1796627673.sh",
+      "lineCount": 47,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796627673.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796627673.sh",
+      "timestamp": 1796627673,
+      "touches": [
+        "/etc/t2fand.conf"
+      ]
+    },
+    {
+      "body": "echo \"Install ssh-tpm-agent and make it the SSH agent on computers with a TPM\"\n\ntpm_rule=/etc/udev/rules.d/71-omarchy-tpm-uaccess.rules\n\nif [[ ! -r $tpm_rule ]]; then\n  echo \"Waiting for omarchy-settings to ship $tpm_rule\"\n  exit 75\nfi\n\nomarchy-pkg-add ssh-tpm-agent\n\n# The rule only tags the device on an event, which otherwise waits for the next boot.\nif [[ -e /dev/tpmrm0 && -d /run/udev ]] && ! systemd-detect-virt --chroot -q 2>/dev/null; then\n  sudo udevadm control --reload\n  sudo udevadm trigger --settle --action=change /dev/tpmrm0\nfi\n\n# Someone who set up gcr's agent keeps it, and can switch from the SSH menu;\n# masked SSH agent units stay masked.\nomarchy-security-ssh-agent --auto",
+      "bodyTruncated": false,
+      "date": "2026-12-07T07:54:33Z",
+      "description": "Install ssh-tpm-agent and make it the SSH agent on computers with a TPM",
+      "file": "1796630073.sh",
+      "lineCount": 20,
+      "packagesAdded": [
+        "ssh-tpm-agent"
+      ],
+      "packagesRemoved": [],
+      "path": "migrations/1796630073.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796630073.sh",
+      "timestamp": 1796630073,
+      "touches": [
+        "/etc/udev/rules.d/71-omarchy-tpm-uaccess.rules"
+      ]
+    },
+    {
+      "body": "echo \"Replace the theme's hex gum colors in the session environment with palette colors\"\n\n# Gum used to be styled from per-theme hex values that Hyprland exported at login,\n# and uwsm carried them into the systemd user environment every app launches from.\n# Gum now takes ANSI palette numbers from default/hypr/gum.lua. Until the next\n# login, the running session would keep painting the login-time theme's hex\n# colors, backgrounds included, so swap them out now.\nsystemctl --user show-environment >/dev/null 2>&1 || exit 0\n\nstale=()\nwhile IFS='=' read -r key value; do\n  if [[ $key =~ ^(GUM_[A-Z_]+|FOREGROUND|BACKGROUND|BORDER_FOREGROUND|BORDER_BACKGROUND)$ && $value == \"#\"* ]]; then\n    stale+=(\"$key\")\n  fi\ndone < <(systemctl --user show-environment)\n\nif (( ${#stale[@]} > 0 )); then\n  systemctl --user unset-environment \"${stale[@]}\"\nfi\n\npalette=()\nwhile IFS=$'\\t' read -r key value; do\n  palette+=(\"$key=$value\")\ndone < <(awk -F'\"' '/^ *GUM_[A-Z_]+ = \"[0-9]+\",/ { gsub(/[ =]/, \"\", $1); print $1 \"\\t\" $2 }' \"$OMARCHY_PATH/default/hypr/gum.lua\")\n\nif (( ${#palette[@]} > 0 )); then\n  systemctl --user set-environment \"${palette[@]}\"\nfi",
+      "bodyTruncated": false,
+      "date": "2026-12-08T14:14:55Z",
+      "description": "Replace the theme's hex gum colors in the session environment with palette colors",
+      "file": "1796739295.sh",
+      "lineCount": 28,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796739295.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796739295.sh",
+      "timestamp": 1796739295,
+      "touches": []
     }
   ],
   "prerelease": true,

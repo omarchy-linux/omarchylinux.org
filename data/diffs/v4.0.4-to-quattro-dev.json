@@ -1107,6 +1107,7 @@
       "omarchy-apply-pacman",
       "omarchy-ascii",
       "omarchy-audio-mv7plus",
+      "omarchy-authenticated-github",
       "omarchy-battery-limit",
       "omarchy-battery-usage",
       "omarchy-bluetooth",
@@ -1293,6 +1294,11 @@
       "omarchy-security-passwordless-sudo",
       "omarchy-security-secure-boot",
       "omarchy-security-ssh-agent",
+      "omarchy-security-ssh-agent-auto",
+      "omarchy-security-ssh-key",
+      "omarchy-security-ssh-publish",
+      "omarchy-security-ssh-revoke",
+      "omarchy-security-ssh-sync",
       "omarchy-security-sshd",
       "omarchy-security-sudoless-docker",
       "omarchy-setup-git",
@@ -2247,11 +2253,11 @@
       }
     ],
     "counts": {
-      "added": 289,
+      "added": 295,
       "changed": 73,
       "from": 444,
-      "removed": 30,
-      "to": 703
+      "removed": 31,
+      "to": 708
     },
     "removed": [
       "omarchy-install-chromium-google-account",
@@ -2272,6 +2278,7 @@
       "omarchy-remove-security-fingerprint",
       "omarchy-remove-security-sshd",
       "omarchy-remove-security-sudoless-docker",
+      "omarchy-restart-gum",
       "omarchy-screensaver",
       "omarchy-setup-direct-boot",
       "omarchy-setup-security-fido2",
@@ -2472,7 +2479,6 @@
       "remove.icons",
       "remove.service.1password",
       "remove.service.microsoft",
-      "remove.service.ssh-agent",
       "setup.default.browser.ladybird",
       "setup.default.dictation",
       "setup.default.dictation.hex",
@@ -2495,7 +2501,14 @@
       "setup.region.timezone",
       "setup.security.passwordless-login",
       "setup.security.secure-boot",
-      "setup.security.ssh-agent",
+      "setup.security.ssh",
+      "setup.security.ssh.gcr-off",
+      "setup.security.ssh.publish",
+      "setup.security.ssh.revoke",
+      "setup.security.ssh.sshd",
+      "setup.security.ssh.stop-logins",
+      "setup.security.ssh.switch",
+      "setup.security.ssh.sync",
       "system.about",
       "system.firmware",
       "system.snapshots",
@@ -3108,6 +3121,10 @@
           "action": [
             "omarchy-launch-floating-terminal-with-presentation omarchy-remove-security-fido2",
             "omarchy-launch-floating-terminal-with-presentation 'omarchy-security-fido2 --disable'"
+          ],
+          "label": [
+            "Fido2",
+            "Security Key"
           ]
         },
         "id": "remove.security.fido2"
@@ -3120,15 +3137,6 @@
           ]
         },
         "id": "remove.security.fingerprint"
-      },
-      {
-        "fields": {
-          "action": [
-            "omarchy-launch-floating-terminal-with-presentation omarchy-remove-security-sshd",
-            "omarchy-launch-floating-terminal-with-presentation 'omarchy-security-sshd --disable'"
-          ]
-        },
-        "id": "remove.security.sshd"
       },
       {
         "fields": {
@@ -3386,6 +3394,10 @@
           "action": [
             "omarchy-launch-floating-terminal-with-presentation omarchy-setup-security-fido2",
             "omarchy-launch-floating-terminal-with-presentation omarchy-security-fido2"
+          ],
+          "label": [
+            "Fido2",
+            "Security Key"
           ]
         },
         "id": "setup.security.fido2"
@@ -3407,15 +3419,6 @@
           ]
         },
         "id": "setup.security.passwordless-sudo"
-      },
-      {
-        "fields": {
-          "action": [
-            "omarchy-launch-floating-terminal-with-presentation omarchy-setup-security-sshd",
-            "omarchy-launch-floating-terminal-with-presentation omarchy-security-sshd"
-          ]
-        },
-        "id": "setup.security.sshd"
       },
       {
         "fields": {
@@ -3508,11 +3511,11 @@
       }
     ],
     "counts": {
-      "added": 238,
-      "changed": 105,
+      "added": 244,
+      "changed": 103,
       "from": 333,
-      "removed": 78,
-      "to": 493
+      "removed": 80,
+      "to": 497
     },
     "removed": [
       "about",
@@ -3535,6 +3538,7 @@
       "remove.ai.openclaw",
       "remove.ai.perplexity",
       "remove.ai.t3-code",
+      "remove.security.sshd",
       "setup.default.agent",
       "setup.default.agent.claude",
       "setup.default.agent.codex",
@@ -3553,6 +3557,7 @@
       "setup.keybindings",
       "setup.monitors",
       "setup.reset",
+      "setup.security.sshd",
       "style",
       "style.about",
       "style.about.default",
@@ -3598,9 +3603,9 @@
   "migrations": {
     "counts": {
       "from": 106,
-      "new": 336,
+      "new": 339,
       "removed": 0,
-      "to": 442
+      "to": 445
     },
     "new": [
       {
@@ -5282,6 +5287,21 @@
         "date": "2026-12-07T03:47:52Z",
         "description": "Repair console-only keymaps for the native boot splash",
         "file": "1796615272.sh"
+      },
+      {
+        "date": "2026-12-07T07:14:33Z",
+        "description": "Use a linear 55-80 °C T2 Mac fan curve to prevent thermal throttling",
+        "file": "1796627673.sh"
+      },
+      {
+        "date": "2026-12-07T07:54:33Z",
+        "description": "Install ssh-tpm-agent and make it the SSH agent on computers with a TPM",
+        "file": "1796630073.sh"
+      },
+      {
+        "date": "2026-12-08T14:14:55Z",
+        "description": "Replace the theme's hex gum colors in the session environment with palette colors",
+        "file": "1796739295.sh"
       }
     ],
     "removed": []

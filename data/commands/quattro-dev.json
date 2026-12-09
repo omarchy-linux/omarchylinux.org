@@ -10,7 +10,7 @@
       "groupDescription": "Omarchy command center",
       "hasMetadata": false,
       "hidden": false,
-      "lineCount": 1509,
+      "lineCount": 1510,
       "name": "omarchy",
       "path": "bin/omarchy",
       "requiresSudo": false,
@@ -7200,6 +7200,7 @@
       "cli": "omarchy models",
       "examples": [
         "omarchy models use best text",
+        "omarchy models use best voice",
         "omarchy models use best image",
         "omarchy models use qwen4-35b-a3b-gufo",
         "omarchy models stop",
@@ -12378,6 +12379,28 @@
     {
       "aliases": [],
       "args": "",
+      "cli": "omarchy voice",
+      "examples": [
+        "omarchy voice setup",
+        "omarchy voice toggle",
+        "omarchy voice voice man",
+        "omarchy voice status"
+      ],
+      "executable": true,
+      "group": "voice",
+      "groupDescription": "Talk to Omarchy and hear it talk back",
+      "hasMetadata": true,
+      "hidden": false,
+      "lineCount": 257,
+      "name": "omarchy-voice",
+      "path": "bin/omarchy-voice",
+      "requiresSudo": false,
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/bin/omarchy-voice",
+      "summary": "Talk to Omarchy and hear it talk back"
+    },
+    {
+      "aliases": [],
+      "args": "",
       "cli": "omarchy voxtype config",
       "examples": [],
       "executable": true,
@@ -12597,7 +12620,7 @@
       "summary": "Install, launch, stop, inspect, or remove the Windows VM"
     }
   ],
-  "count": 708,
+  "count": 709,
   "generatedFrom": "data/source/quattro-dev/bin",
   "groups": {
     "agent": "AI coding agents, their usage, and subscription accounts",
@@ -12668,6 +12691,7 @@
     "tui": "Terminal UI launchers",
     "update": "Omarchy and system updates",
     "version": "Version and channel information",
+    "voice": "Talk to Omarchy and hear it talk back",
     "voxtype": "Voxtype dictation",
     "weather": "Weather status",
     "webapp": "Web app launchers",

@@ -1,7 +1,7 @@
 {
  "source": "github.com/omacom/omarchy",
- "fetchedAt": "2026-12-08T15:41:02.380223+00:00",
- "derivedAt": "2026-12-08T15:51:21.323567+00:00",
+ "fetchedAt": "2026-12-09T18:01:20.469517+00:00",
+ "derivedAt": "2026-12-09T18:12:04.235141+00:00",
  "quirkScriptRef": "v4.0.4",
  "counts": {
   "models": 176,
@@ -44,10 +44,10 @@
     "2024"
    ],
    "counts": {
-    "issues": 193,
+    "issues": 194,
     "open": 115,
-    "closed": 78,
-    "discussions": 32
+    "closed": 79,
+    "discussions": 33
    },
    "components": [
     {
@@ -132,6 +132,14 @@
     }
    ],
    "issues": [
+    {
+     "number": 22611,
+     "title": "Falkon crashes at startup (stack-overflow SIGSEGV) under the default qtengine Qt theme — ProxyStyle symbol collision between falkon and qtengine",
+     "url": "https://github.com/omacom/omarchy/issues/22611",
+     "state": "OPEN",
+     "components": [],
+     "createdAt": "2026-12-09T15:35:08Z"
+    },
     {
      "number": 22466,
      "title": "Shell colors all undefined on Qt 6.12 (bar invisible): QtQuick's new Color singleton shadows qs.Commons Color",
@@ -792,7 +800,7 @@
      "number": 18229,
      "title": "Apple Silicon: omarchy-mac's mpv default never installs because omarchy-settings owns /etc/mpv/mpv.conf",
      "url": "https://github.com/omacom/omarchy/issues/18229",
-     "state": "OPEN",
+     "state": "CLOSED",
      "components": [
       "apple-silicon-asahi"
      ],
@@ -1897,19 +1905,6 @@
       "apple-silicon-asahi"
      ],
      "createdAt": "2026-08-19T03:57:59Z"
-    },
-    {
-     "number": 7049,
-     "title": "Fresh Quattro install ignores installer keyboard layout choice — vconsole.conf gets only KEYMAP, Hyprland falls back to us",
-     "url": "https://github.com/omacom/omarchy/issues/7049",
-     "state": "CLOSED",
-     "components": [
-      "amd-gpu",
-      "boot-limine",
-      "touchpad-input",
-      "t2-mac"
-     ],
-     "createdAt": "2026-08-16T01:12:33Z"
     }
    ],
    "issuesTruncated": true,
@@ -2094,7 +2089,7 @@
     "issues": 101,
     "open": 63,
     "closed": 38,
-    "discussions": 20
+    "discussions": 21
    },
    "components": [
     {
@@ -4672,39 +4667,39 @@
    ],
    "variants": [],
    "counts": {
-    "issues": 88,
-    "open": 55,
+    "issues": 90,
+    "open": 57,
     "closed": 33,
     "discussions": 21
    },
    "components": [
     {
      "key": "boot-limine",
-     "issues": 46
+     "issues": 47
     },
     {
      "key": "multi-monitor",
-     "issues": 31
+     "issues": 32
     },
     {
      "key": "touchpad-input",
-     "issues": 25
+     "issues": 26
     },
     {
      "key": "t2-mac",
-     "issues": 24
+     "issues": 25
     },
     {
      "key": "suspend-sleep",
      "issues": 23
     },
     {
-     "key": "apple-silicon-asahi",
+     "key": "battery-power",
      "issues": 23
     },
     {
-     "key": "battery-power",
-     "issues": 22
+     "key": "apple-silicon-asahi",
+     "issues": 23
     },
     {
      "key": "audio",
@@ -4728,7 +4723,7 @@
     },
     {
      "key": "storage-nvme",
-     "issues": 7
+     "issues": 8
     },
     {
      "key": "bluetooth",
@@ -4752,6 +4747,30 @@
     }
    ],
    "issues": [
+    {
+     "number": 22537,
+     "title": "Touchpad 3/4-finger workspace gestures (r-1 / r+1) stack invisible empty desktops and escape per-monitor 1–10 workspace blocks",
+     "url": "https://github.com/omacom/omarchy/issues/22537",
+     "state": "OPEN",
+     "components": [
+      "multi-monitor",
+      "touchpad-input",
+      "storage-nvme"
+     ],
+     "createdAt": "2026-12-09T01:17:07Z"
+    },
+    {
+     "number": 22517,
+     "title": "T2 MacBook: 80% charge limit is lost after reboot while the power panel still shows it enabled (battery charges to 100%)",
+     "url": "https://github.com/omacom/omarchy/issues/22517",
+     "state": "OPEN",
+     "components": [
+      "boot-limine",
+      "battery-power",
+      "t2-mac"
+     ],
+     "createdAt": "2026-12-08T21:11:13Z"
+    },
     {
      "number": 22480,
      "title": "Power panel 'Used (24h)' records bogus spikes when UPower reports out-of-range battery percentage",
@@ -9425,6 +9444,7 @@
     "ASUS ZenBook 14",
     "ASUS ZenBook Duo",
     "ASUS ZenBook UX325JA",
+    "ASUS ZenBook UX363EA",
     "ASUS Zenbook",
     "ASUS Zenbook 14",
     "ASUS Zenbook A14",
@@ -9435,8 +9455,7 @@
     "ASUS Zenbook UM3406KA",
     "ASUS Zenbook UX3405CA",
     "ASUS Zenbook UX8402ZE",
-    "ASUS Zenbook with",
-    "Asus Zenbook A14"
+    "ASUS Zenbook with"
    ],
    "variants": [
     "10X",
@@ -9452,18 +9471,18 @@
     "UM3406KA",
     "UX325JA",
     "UX3405CA",
+    "UX363EA",
     "UX431DA",
     "UX5406AA",
     "UX8402ZE",
     "a14",
     "a14-ux340",
-    "a16-audio",
-    "a16-sound"
+    "a16-audio"
    ],
    "counts": {
-    "issues": 51,
+    "issues": 52,
     "open": 26,
-    "closed": 25,
+    "closed": 26,
     "discussions": 7
    },
    "components": [
@@ -9473,7 +9492,7 @@
     },
     {
      "key": "multi-monitor",
-     "issues": 19
+     "issues": 20
     },
     {
      "key": "suspend-sleep",
@@ -9542,6 +9561,16 @@
    ],
    "issues": [
     {
+     "number": 22622,
+     "title": "App launcher shows English names for Omarchy's own apps under a non-English locale",
+     "url": "https://github.com/omacom/omarchy/issues/22622",
+     "state": "OPEN",
+     "components": [
+      "multi-monitor"
+     ],
+     "createdAt": "2026-12-09T16:38:26Z"
+    },
+    {
      "number": 22430,
      "title": "MacBookPro11,5: S3 (deep) resume hangs on linux-omarchy 7.3.6-11, works on 7.2.15-4",
      "url": "https://github.com/omacom/omarchy/issues/22430",
@@ -9585,7 +9614,7 @@
      "number": 22336,
      "title": "ASUS Zenbook 14 UX3480QA: fan stays at 0 RPM under Linux load, causing hard thermal power-off in 62–85 s",
      "url": "https://github.com/omacom/omarchy/issues/22336",
-     "state": "OPEN",
+     "state": "CLOSED",
      "components": [
       "boot-limine",
       "battery-power"
@@ -10251,23 +10280,23 @@
     "dx13260"
    ],
    "counts": {
-    "issues": 49,
-    "open": 31,
+    "issues": 50,
+    "open": 32,
     "closed": 18,
     "discussions": 9
    },
    "components": [
     {
      "key": "boot-limine",
-     "issues": 21
+     "issues": 22
     },
     {
      "key": "multi-monitor",
-     "issues": 15
+     "issues": 16
     },
     {
      "key": "intel-gpu",
-     "issues": 14
+     "issues": 15
     },
     {
      "key": "audio",
@@ -10299,7 +10328,7 @@
     },
     {
      "key": "thunderbolt-dock",
-     "issues": 3
+     "issues": 4
     },
     {
      "key": "storage-nvme",
@@ -10319,6 +10348,19 @@
     }
    ],
    "issues": [
+    {
+     "number": 22604,
+     "title": "LG Ultrafine loses 5120x2160 at 120 Hz with linux-omarchy 7.3.6-11",
+     "url": "https://github.com/omacom/omarchy/issues/22604",
+     "state": "OPEN",
+     "components": [
+      "intel-gpu",
+      "multi-monitor",
+      "boot-limine",
+      "thunderbolt-dock"
+     ],
+     "createdAt": "2026-12-09T14:36:51Z"
+    },
     {
      "number": 22152,
      "title": "Power panel shows Battery Saver toggle when UPower reports ChargeThresholdSupported=false (fails with \"Could not update charge limit\")",
@@ -10988,26 +11030,30 @@
     "extra-butto"
    ],
    "counts": {
-    "issues": 46,
-    "open": 27,
-    "closed": 19,
+    "issues": 48,
+    "open": 28,
+    "closed": 20,
     "discussions": 4
    },
    "components": [
     {
      "key": "boot-limine",
-     "issues": 17
+     "issues": 18
     },
     {
      "key": "multi-monitor",
-     "issues": 16
+     "issues": 17
     },
     {
      "key": "touchpad-input",
-     "issues": 14
+     "issues": 15
     },
     {
      "key": "nvidia",
+     "issues": 11
+    },
+    {
+     "key": "amd-gpu",
      "issues": 11
     },
     {
@@ -11019,10 +11065,6 @@
      "issues": 10
     },
     {
-     "key": "amd-gpu",
-     "issues": 10
-    },
-    {
      "key": "intel-gpu",
      "issues": 7
     },
@@ -11031,19 +11073,19 @@
      "issues": 6
     },
     {
+     "key": "bluetooth",
+     "issues": 5
+    },
+    {
      "key": "wifi",
      "issues": 5
     },
     {
-     "key": "bluetooth",
+     "key": "hybrid-gpu",
      "issues": 4
     },
     {
      "key": "thunderbolt-dock",
-     "issues": 3
-    },
-    {
-     "key": "hybrid-gpu",
      "issues": 3
     },
     {
@@ -11061,6 +11103,30 @@
    ],
    "issues": [
     {
+     "number": 22543,
+     "title": "IdeaPad Slim 3x 15Q8X10 (83TW): Bluetooth Classic discovery finds nothing — missing qca/hmtbtfw21.tlv",
+     "url": "https://github.com/omacom/omarchy/issues/22543",
+     "state": "OPEN",
+     "components": [
+      "bluetooth",
+      "boot-limine",
+      "touchpad-input"
+     ],
+     "createdAt": "2026-12-09T02:20:03Z"
+    },
+    {
+     "number": 22494,
+     "title": "omarchy-browser-prewarm.service retains ~1.5 GiB (RAM + zram swap + GPU) after closing all Brave windows on 8 GB systems",
+     "url": "https://github.com/omacom/omarchy/issues/22494",
+     "state": "OPEN",
+     "components": [
+      "amd-gpu",
+      "hybrid-gpu",
+      "multi-monitor"
+     ],
+     "createdAt": "2026-12-08T17:04:44Z"
+    },
+    {
      "number": 22424,
      "title": "linux-omarchy 7.3.6-15: 2.4G USB receiver fails to enumerate on Intel 8086:9d2f xHCI port (\"Cannot enable\", error -71), recovers only after replug",
      "url": "https://github.com/omacom/omarchy/issues/22424",
@@ -11076,7 +11142,7 @@
      "number": 22306,
      "title": "omarchy-boot-secure / omarchy-boot-sync: Type 1 Secure Boot ignores /etc/kernel/uki.conf DeviceTree pin, breaking IdeaPad Slim 5x 14Q8X9 (LCD)",
      "url": "https://github.com/omacom/omarchy/issues/22306",
-     "state": "OPEN",
+     "state": "CLOSED",
      "components": [
       "multi-monitor",
       "boot-limine"
@@ -11621,6 +11687,7 @@
    "model": "ASUS Vivobook",
    "aliases": [
     "ASUS VivoBook Pro",
+    "ASUS VivoBook X409DA",
     "ASUS Vivobook 14",
     "ASUS Vivobook 15",
     "ASUS Vivobook 16",
@@ -11633,8 +11700,7 @@
     "ASUS Vivobook S15",
     "ASUS Vivobook S16",
     "ASUS Vivobook TP3402VA",
-    "ASUS Vivobook X1605VA",
-    "Asus VivoBook"
+    "ASUS Vivobook X1502ZA"
    ],
    "variants": [
     "14",
@@ -11652,13 +11718,15 @@
     "S16",
     "S5x08",
     "TP3402VA",
+    "X1502ZA",
     "X1605VA",
-    "models",
-    "s5x08"
+    "X409DA",
+    "asuslapt",
+    "models"
    ],
    "counts": {
-    "issues": 41,
-    "open": 28,
+    "issues": 43,
+    "open": 30,
     "closed": 13,
     "discussions": 2
    },
@@ -11673,18 +11741,18 @@
     },
     {
      "key": "boot-limine",
-     "issues": 11
+     "issues": 12
     },
     {
      "key": "amd-gpu",
-     "issues": 10
-    },
-    {
-     "key": "suspend-sleep",
-     "issues": 8
+     "issues": 11
     },
     {
      "key": "touchpad-input",
+     "issues": 9
+    },
+    {
+     "key": "suspend-sleep",
      "issues": 8
     },
     {
@@ -11700,6 +11768,10 @@
      "issues": 7
     },
     {
+     "key": "audio",
+     "issues": 6
+    },
+    {
      "key": "fingerprint",
      "issues": 5
     },
@@ -11708,12 +11780,8 @@
      "issues": 5
     },
     {
-     "key": "audio",
-     "issues": 5
-    },
-    {
      "key": "bluetooth",
-     "issues": 2
+     "issues": 3
     },
     {
      "key": "thunderbolt-dock",
@@ -11729,6 +11797,29 @@
     }
    ],
    "issues": [
+    {
+     "number": 22596,
+     "title": "Bluetooth keyboard and mouse do not work at greetd login screen (work after login)",
+     "url": "https://github.com/omacom/omarchy/issues/22596",
+     "state": "OPEN",
+     "components": [
+      "bluetooth",
+      "boot-limine",
+      "touchpad-input"
+     ],
+     "createdAt": "2026-12-09T13:46:32Z"
+    },
+    {
+     "number": 22573,
+     "title": "ASUS VivoBook X409DA: internal mic records silence due to phantom ALC256 pin 0x13 (1043:1b21)",
+     "url": "https://github.com/omacom/omarchy/issues/22573",
+     "state": "OPEN",
+     "components": [
+      "amd-gpu",
+      "audio"
+     ],
+     "createdAt": "2026-12-09T09:16:29Z"
+    },
     {
      "number": 22487,
      "title": "MT7902 (mt7921e) Wi-Fi: 100 to 670 ms lag spikes on linux-omarchy 7.3.6, fixed by disable_aspm=1",
@@ -12792,27 +12883,31 @@
    ],
    "variants": [],
    "counts": {
-    "issues": 38,
-    "open": 24,
+    "issues": 39,
+    "open": 25,
     "closed": 14,
     "discussions": 5
    },
    "components": [
     {
      "key": "t2-mac",
-     "issues": 32
+     "issues": 33
     },
     {
      "key": "boot-limine",
-     "issues": 22
+     "issues": 23
     },
     {
      "key": "multi-monitor",
-     "issues": 21
+     "issues": 22
     },
     {
      "key": "amd-gpu",
-     "issues": 18
+     "issues": 19
+    },
+    {
+     "key": "intel-gpu",
+     "issues": 13
     },
     {
      "key": "battery-power",
@@ -12821,10 +12916,6 @@
     {
      "key": "suspend-sleep",
      "issues": 13
-    },
-    {
-     "key": "intel-gpu",
-     "issues": 12
     },
     {
      "key": "hybrid-gpu",
@@ -12861,9 +12952,28 @@
     {
      "key": "bluetooth",
      "issues": 1
+    },
+    {
+     "key": "storage-nvme",
+     "issues": 1
     }
    ],
    "issues": [
+    {
+     "number": 22551,
+     "title": "MacBookPro16,1: 4.6 GPU-order migration leaves the text LUKS prompt on a dummy framebuffer when the splash is disabled",
+     "url": "https://github.com/omacom/omarchy/issues/22551",
+     "state": "OPEN",
+     "components": [
+      "amd-gpu",
+      "intel-gpu",
+      "multi-monitor",
+      "boot-limine",
+      "t2-mac",
+      "storage-nvme"
+     ],
+     "createdAt": "2026-12-09T03:49:21Z"
+    },
     {
      "number": 22311,
      "title": "4.6.0: splash hold exits when one splash card can't be opened (dGPU switched off via vga_switcheroo), so it holds no display at all",
@@ -14495,23 +14605,23 @@
     "ser8"
    ],
    "counts": {
-    "issues": 32,
-    "open": 8,
+    "issues": 33,
+    "open": 9,
     "closed": 24,
     "discussions": 8
    },
    "components": [
     {
      "key": "multi-monitor",
-     "issues": 13
+     "issues": 14
     },
     {
      "key": "amd-gpu",
-     "issues": 9
+     "issues": 10
     },
     {
      "key": "boot-limine",
-     "issues": 8
+     "issues": 9
     },
     {
      "key": "battery-power",
@@ -14523,7 +14633,7 @@
     },
     {
      "key": "thunderbolt-dock",
-     "issues": 4
+     "issues": 5
     },
     {
      "key": "wifi",
@@ -14563,6 +14673,19 @@
     }
    ],
    "issues": [
+    {
+     "number": 22513,
+     "title": "linux-omarchy 7.3.6: amdgpu MST/DPIA regression — second 4K@100Hz monitor on Thunderbolt dock goes black (works on 7.2.15)",
+     "url": "https://github.com/omacom/omarchy/issues/22513",
+     "state": "OPEN",
+     "components": [
+      "amd-gpu",
+      "multi-monitor",
+      "boot-limine",
+      "thunderbolt-dock"
+     ],
+     "createdAt": "2026-12-08T20:32:13Z"
+    },
     {
      "number": 19023,
      "title": "Beelink EQR5: hibernation snapshot fails with ENOMEM, smaller image_size succeeds",
@@ -15995,6 +16118,518 @@
    "legacyPrototypeSource": "legacy-prototype-unverified"
   },
   {
+   "key": "asus-tuf",
+   "vendor": "ASUS",
+   "model": "ASUS TUF",
+   "aliases": [
+    "ASUS TUF",
+    "ASUS TUF A15",
+    "ASUS TUF DASH",
+    "ASUS TUF Dash",
+    "ASUS TUF F17",
+    "ASUS TUF FX505DT",
+    "ASUS TUF FX505DU",
+    "ASUS TUF GAMING",
+    "ASUS TUF Gaming",
+    "ASUS TUF laptop",
+    "ASUS TUF laptops",
+    "ASUS TUF series",
+    "Asus TUF A15",
+    "TUF Gaming"
+   ],
+   "variants": [
+    "A15",
+    "DASH",
+    "Dash",
+    "F17",
+    "FX505DT",
+    "FX505DU",
+    "GAMING",
+    "Gaming",
+    "laptops",
+    "series"
+   ],
+   "counts": {
+    "issues": 31,
+    "open": 17,
+    "closed": 14,
+    "discussions": 8
+   },
+   "components": [
+    {
+     "key": "nvidia",
+     "issues": 21
+    },
+    {
+     "key": "boot-limine",
+     "issues": 14
+    },
+    {
+     "key": "multi-monitor",
+     "issues": 14
+    },
+    {
+     "key": "amd-gpu",
+     "issues": 12
+    },
+    {
+     "key": "battery-power",
+     "issues": 9
+    },
+    {
+     "key": "hybrid-gpu",
+     "issues": 7
+    },
+    {
+     "key": "suspend-sleep",
+     "issues": 7
+    },
+    {
+     "key": "wifi",
+     "issues": 7
+    },
+    {
+     "key": "touchpad-input",
+     "issues": 5
+    },
+    {
+     "key": "audio",
+     "issues": 3
+    },
+    {
+     "key": "intel-gpu",
+     "issues": 2
+    },
+    {
+     "key": "bluetooth",
+     "issues": 2
+    },
+    {
+     "key": "storage-nvme",
+     "issues": 1
+    },
+    {
+     "key": "thunderbolt-dock",
+     "issues": 1
+    },
+    {
+     "key": "vm",
+     "issues": 1
+    },
+    {
+     "key": "printer",
+     "issues": 1
+    }
+   ],
+   "issues": [
+    {
+     "number": 22593,
+     "title": "4.6 update aborts when the recovery linux kernel's NVIDIA modules fail to build",
+     "url": "https://github.com/omacom/omarchy/issues/22593",
+     "state": "OPEN",
+     "components": [
+      "nvidia",
+      "boot-limine",
+      "vm",
+      "printer"
+     ],
+     "createdAt": "2026-12-09T13:02:34Z"
+    },
+    {
+     "number": 22488,
+     "title": "4.6.0 greetd+uwsm: PATH= in ~/.config/environment.d (\"sh\" is not in PATH!) aborts the session and loops the login screen with no error",
+     "url": "https://github.com/omacom/omarchy/issues/22488",
+     "state": "OPEN",
+     "components": [
+      "nvidia",
+      "amd-gpu",
+      "hybrid-gpu",
+      "multi-monitor",
+      "boot-limine"
+     ],
+     "createdAt": "2026-12-08T15:54:49Z"
+    },
+    {
+     "number": 21803,
+     "title": "rtkit migration 1789747667 hard-fails omarchy update when omarchy-realtime-repair defers",
+     "url": "https://github.com/omacom/omarchy/issues/21803",
+     "state": "CLOSED",
+     "components": [
+      "audio",
+      "boot-limine"
+     ],
+     "createdAt": "2026-12-05T11:36:49Z"
+    },
+    {
+     "number": 21597,
+     "title": "GNOME Keyring keeps resetting after updates",
+     "url": "https://github.com/omacom/omarchy/issues/21597",
+     "state": "CLOSED",
+     "components": [
+      "nvidia",
+      "amd-gpu"
+     ],
+     "createdAt": "2026-12-04T06:50:08Z"
+    },
+    {
+     "number": 21293,
+     "title": "Media Viewer Glitches When Closed in Floating Mode",
+     "url": "https://github.com/omacom/omarchy/issues/21293",
+     "state": "OPEN",
+     "components": [
+      "nvidia",
+      "amd-gpu",
+      "multi-monitor"
+     ],
+     "createdAt": "2026-12-02T11:16:33Z"
+    },
+    {
+     "number": 20151,
+     "title": "S3 resume hard-freezes on linux-omarchy; stock Arch kernel does not",
+     "url": "https://github.com/omacom/omarchy/issues/20151",
+     "state": "OPEN",
+     "components": [
+      "nvidia",
+      "amd-gpu",
+      "suspend-sleep",
+      "multi-monitor",
+      "boot-limine",
+      "battery-power"
+     ],
+     "createdAt": "2026-11-25T14:56:36Z"
+    },
+    {
+     "number": 19348,
+     "title": "Weather bar icon missing on 4.5.0-3",
+     "url": "https://github.com/omacom/omarchy/issues/19348",
+     "state": "OPEN",
+     "components": [
+      "nvidia",
+      "multi-monitor"
+     ],
+     "createdAt": "2026-11-18T17:01:21Z"
+    },
+    {
+     "number": 18657,
+     "title": "Battery panel shows \"Charging\" while discharging on a USB-C/Thunderbolt dock that doesn't charge the laptop",
+     "url": "https://github.com/omacom/omarchy/issues/18657",
+     "state": "CLOSED",
+     "components": [
+      "nvidia",
+      "multi-monitor",
+      "battery-power",
+      "thunderbolt-dock"
+     ],
+     "createdAt": "2026-11-12T14:49:31Z"
+    },
+    {
+     "number": 17750,
+     "title": "supergfxctl Hybrid->Integrated leaves SDDM stopped (blank screen) when SDDM stop times out",
+     "url": "https://github.com/omacom/omarchy/issues/17750",
+     "state": "OPEN",
+     "components": [
+      "nvidia",
+      "amd-gpu",
+      "hybrid-gpu",
+      "suspend-sleep",
+      "multi-monitor",
+      "boot-limine"
+     ],
+     "createdAt": "2026-11-05T14:56:07Z"
+    },
+    {
+     "number": 16194,
+     "title": "Installation fails after wiping out the disk",
+     "url": "https://github.com/omacom/omarchy/issues/16194",
+     "state": "OPEN",
+     "components": [
+      "boot-limine"
+     ],
+     "createdAt": "2026-10-21T17:51:14Z"
+    },
+    {
+     "number": 15783,
+     "title": "Omarchy CPU frequency stuck near 337 MHz on Ryzen 5 5600G despite performance profile",
+     "url": "https://github.com/omacom/omarchy/issues/15783",
+     "state": "OPEN",
+     "components": [
+      "amd-gpu",
+      "suspend-sleep",
+      "multi-monitor",
+      "wifi",
+      "battery-power"
+     ],
+     "createdAt": "2026-10-18T00:59:29Z"
+    },
+    {
+     "number": 14615,
+     "title": "Edge Arch mirror serves Qt 6.12 while the shell package is still pre-#14553, so Super+Space goes black",
+     "url": "https://github.com/omacom/omarchy/issues/14615",
+     "state": "CLOSED",
+     "components": [
+      "intel-gpu",
+      "wifi"
+     ],
+     "createdAt": "2026-10-08T18:02:18Z"
+    },
+    {
+     "number": 14237,
+     "title": "Left DisplayPort monitor intermittently blacks out after wake on RTX 5080; 60 → 120 Hz reset workaround",
+     "url": "https://github.com/omacom/omarchy/issues/14237",
+     "state": "OPEN",
+     "components": [
+      "nvidia",
+      "suspend-sleep",
+      "multi-monitor",
+      "wifi",
+      "boot-limine",
+      "battery-power"
+     ],
+     "createdAt": "2026-10-04T13:01:58Z"
+    },
+    {
+     "number": 14106,
+     "title": "Audio panel crashes the shell (SIGSEGV in QQuickRepeater::setModel) when PipeWire nodes are removed",
+     "url": "https://github.com/omacom/omarchy/issues/14106",
+     "state": "CLOSED",
+     "components": [
+      "multi-monitor",
+      "audio",
+      "wifi",
+      "bluetooth"
+     ],
+     "createdAt": "2026-10-03T03:34:28Z"
+    },
+    {
+     "number": 13030,
+     "title": "linux-omarchy 7.2.5-3: Intel AX210 Wi-Fi dead for the whole boot on cold boots, because the kernel enables Intel IOMMU by default",
+     "url": "https://github.com/omacom/omarchy/issues/13030",
+     "state": "OPEN",
+     "components": [
+      "nvidia",
+      "amd-gpu",
+      "wifi",
+      "boot-limine",
+      "battery-power",
+      "storage-nvme"
+     ],
+     "createdAt": "2026-09-23T14:13:53Z"
+    },
+    {
+     "number": 12493,
+     "title": "linux-omarchy 7.2.5-3: NVIDIA GSP hangs during CS2 on AMD+RTX 4060 hybrid laptop",
+     "url": "https://github.com/omacom/omarchy/issues/12493",
+     "state": "OPEN",
+     "components": [
+      "nvidia",
+      "amd-gpu",
+      "hybrid-gpu",
+      "multi-monitor",
+      "boot-limine"
+     ],
+     "createdAt": "2026-09-19T07:12:13Z"
+    },
+    {
+     "number": 12129,
+     "title": "Black screen / Failure to wake from sleep on NVIDIA hardware",
+     "url": "https://github.com/omacom/omarchy/issues/12129",
+     "state": "OPEN",
+     "components": [
+      "nvidia",
+      "suspend-sleep",
+      "multi-monitor",
+      "touchpad-input",
+      "battery-power"
+     ],
+     "createdAt": "2026-09-16T14:54:36Z"
+    },
+    {
+     "number": 12128,
+     "title": "App list/launcher disappeared after kernel update",
+     "url": "https://github.com/omacom/omarchy/issues/12128",
+     "state": "OPEN",
+     "components": [
+      "nvidia"
+     ],
+     "createdAt": "2026-09-16T14:52:57Z"
+    },
+    {
+     "number": 10945,
+     "title": "Limine-only update leaves limine_x64.efi unsigned — zz-sbctl.hook glob never matches BOOTX64.EFI (case-sensitive), causes Secure Boot Violation lockout",
+     "url": "https://github.com/omacom/omarchy/issues/10945",
+     "state": "OPEN",
+     "components": [
+      "wifi",
+      "boot-limine"
+     ],
+     "createdAt": "2026-09-09T08:36:06Z"
+    },
+    {
+     "number": 10359,
+     "title": "Problems with bluetooth connection. More of a BlueZ issue, rather than Omarchy issue",
+     "url": "https://github.com/omacom/omarchy/issues/10359",
+     "state": "OPEN",
+     "components": [
+      "nvidia",
+      "intel-gpu",
+      "suspend-sleep",
+      "audio",
+      "bluetooth",
+      "battery-power"
+     ],
+     "createdAt": "2026-09-05T19:54:51Z"
+    },
+    {
+     "number": 7330,
+     "title": "Brave Origin never receives the yt-dlp/Copy URL native messaging hosts: browser_dirs omits its profile, so both extensions load but silently do nothing",
+     "url": "https://github.com/omacom/omarchy/issues/7330",
+     "state": "CLOSED",
+     "components": [
+      "amd-gpu",
+      "wifi"
+     ],
+     "createdAt": "2026-08-17T23:28:35Z"
+    },
+    {
+     "number": 7280,
+     "title": "omarchy-sleep-lock.service fails on resume: Restart=always re-runs systemd-inhibit while logind's sleep operation is still in flight",
+     "url": "https://github.com/omacom/omarchy/issues/7280",
+     "state": "OPEN",
+     "components": [
+      "nvidia",
+      "suspend-sleep",
+      "multi-monitor",
+      "battery-power"
+     ],
+     "createdAt": "2026-08-17T14:05:04Z"
+    },
+    {
+     "number": 6399,
+     "title": "omarchy-toggle-hybrid-gpu hangs indefinitely at `supergfxctl -g` on first run (right after installing supergfxctl)",
+     "url": "https://github.com/omacom/omarchy/issues/6399",
+     "state": "CLOSED",
+     "components": [
+      "nvidia",
+      "hybrid-gpu",
+      "boot-limine"
+     ],
+     "createdAt": "2026-07-27T17:00:52Z"
+    },
+    {
+     "number": 5443,
+     "title": "Laptop display toggle fails on ASUS TUF Dash F15 (Internal monitor named eDP-2)",
+     "url": "https://github.com/omacom/omarchy/issues/5443",
+     "state": "CLOSED",
+     "components": [
+      "nvidia",
+      "hybrid-gpu",
+      "multi-monitor"
+     ],
+     "createdAt": "2026-04-25T10:33:21Z"
+    },
+    {
+     "number": 5078,
+     "title": "Super key stops working after turning on backlight",
+     "url": "https://github.com/omacom/omarchy/issues/5078",
+     "state": "CLOSED",
+     "components": [
+      "boot-limine",
+      "touchpad-input"
+     ],
+     "createdAt": "2026-03-20T07:39:02Z"
+    },
+    {
+     "number": 5067,
+     "title": "Display brightness control not working on ASUS TUF (Hyprland / Omarchy) – no backlight device exposed",
+     "url": "https://github.com/omacom/omarchy/issues/5067",
+     "state": "CLOSED",
+     "components": [
+      "nvidia",
+      "amd-gpu",
+      "hybrid-gpu",
+      "multi-monitor",
+      "boot-limine",
+      "touchpad-input",
+      "battery-power"
+     ],
+     "createdAt": "2026-03-19T08:16:38Z"
+    },
+    {
+     "number": 5019,
+     "title": "ASUS TUF laptops: asusctl not installed and keyboard RGB color not applied on theme change",
+     "url": "https://github.com/omacom/omarchy/issues/5019",
+     "state": "OPEN",
+     "components": [
+      "touchpad-input"
+     ],
+     "createdAt": "2026-03-15T06:49:30Z"
+    },
+    {
+     "number": 4951,
+     "title": "[BUG] Input Device Flood / Infinite Loop caused by Makima ",
+     "url": "https://github.com/omacom/omarchy/issues/4951",
+     "state": "CLOSED",
+     "components": [
+      "nvidia",
+      "boot-limine",
+      "touchpad-input"
+     ],
+     "createdAt": "2026-03-09T17:16:58Z"
+    },
+    {
+     "number": 4764,
+     "title": "System blackout after failed update 3.3.3 → 3.4.0",
+     "url": "https://github.com/omacom/omarchy/issues/4764",
+     "state": "CLOSED",
+     "components": [],
+     "createdAt": "2026-02-27T03:38:10Z"
+    },
+    {
+     "number": 3490,
+     "title": "Random freezes on hybrid AMD/NVIDIA laptop",
+     "url": "https://github.com/omacom/omarchy/issues/3490",
+     "state": "CLOSED",
+     "components": [
+      "nvidia",
+      "amd-gpu",
+      "hybrid-gpu"
+     ],
+     "createdAt": "2025-11-21T04:52:02Z"
+    },
+    {
+     "number": 1978,
+     "title": "My laptop is stuck on a really low brightness",
+     "url": "https://github.com/omacom/omarchy/issues/1978",
+     "state": "CLOSED",
+     "components": [
+      "nvidia",
+      "amd-gpu"
+     ],
+     "createdAt": "2025-09-26T15:38:16Z"
+    }
+   ],
+   "issuesTruncated": false,
+   "quirkScripts": [],
+   "dmiHints": [],
+   "legacyPrototype": {
+    "id": "asus-tuf-f15",
+    "name": "ASUS TUF F15",
+    "brand": "ASUS",
+    "rating": "silver",
+    "summary": "Hub student hostel setup with a Legion monitor. NVIDIA laptop caveats.",
+    "type": "laptop",
+    "tags": "tuf f15 student",
+    "wifi": "works",
+    "audio": "works",
+    "webcam": "works",
+    "fingerprint": "unknown",
+    "gpu": "workaround",
+    "suspend": "works",
+    "href": "nvidia-laptops.html#asus-tuf-f15"
+   },
+   "legacyPrototypeSource": "legacy-prototype-unverified"
+  },
+  {
    "key": "framework-desktop",
    "vendor": "Framework",
    "model": "Framework Desktop",
@@ -16440,483 +17075,6 @@
    "legacyPrototypeSource": "legacy-prototype-unverified"
   },
   {
-   "key": "asus-tuf",
-   "vendor": "ASUS",
-   "model": "ASUS TUF",
-   "aliases": [
-    "ASUS TUF",
-    "ASUS TUF A15",
-    "ASUS TUF DASH",
-    "ASUS TUF Dash",
-    "ASUS TUF F17",
-    "ASUS TUF FX505DT",
-    "ASUS TUF FX505DU",
-    "ASUS TUF GAMING",
-    "ASUS TUF Gaming",
-    "ASUS TUF laptop",
-    "ASUS TUF laptops",
-    "ASUS TUF series",
-    "Asus TUF A15",
-    "TUF Gaming"
-   ],
-   "variants": [
-    "A15",
-    "DASH",
-    "Dash",
-    "F17",
-    "FX505DT",
-    "FX505DU",
-    "GAMING",
-    "Gaming",
-    "laptops",
-    "series"
-   ],
-   "counts": {
-    "issues": 29,
-    "open": 15,
-    "closed": 14,
-    "discussions": 8
-   },
-   "components": [
-    {
-     "key": "nvidia",
-     "issues": 19
-    },
-    {
-     "key": "multi-monitor",
-     "issues": 13
-    },
-    {
-     "key": "boot-limine",
-     "issues": 12
-    },
-    {
-     "key": "amd-gpu",
-     "issues": 11
-    },
-    {
-     "key": "battery-power",
-     "issues": 9
-    },
-    {
-     "key": "suspend-sleep",
-     "issues": 7
-    },
-    {
-     "key": "wifi",
-     "issues": 7
-    },
-    {
-     "key": "hybrid-gpu",
-     "issues": 6
-    },
-    {
-     "key": "touchpad-input",
-     "issues": 5
-    },
-    {
-     "key": "audio",
-     "issues": 3
-    },
-    {
-     "key": "intel-gpu",
-     "issues": 2
-    },
-    {
-     "key": "bluetooth",
-     "issues": 2
-    },
-    {
-     "key": "storage-nvme",
-     "issues": 1
-    },
-    {
-     "key": "thunderbolt-dock",
-     "issues": 1
-    }
-   ],
-   "issues": [
-    {
-     "number": 21803,
-     "title": "rtkit migration 1789747667 hard-fails omarchy update when omarchy-realtime-repair defers",
-     "url": "https://github.com/omacom/omarchy/issues/21803",
-     "state": "CLOSED",
-     "components": [
-      "audio",
-      "boot-limine"
-     ],
-     "createdAt": "2026-12-05T11:36:49Z"
-    },
-    {
-     "number": 21597,
-     "title": "GNOME Keyring keeps resetting after updates",
-     "url": "https://github.com/omacom/omarchy/issues/21597",
-     "state": "CLOSED",
-     "components": [
-      "nvidia",
-      "amd-gpu"
-     ],
-     "createdAt": "2026-12-04T06:50:08Z"
-    },
-    {
-     "number": 21293,
-     "title": "Media Viewer Glitches When Closed in Floating Mode",
-     "url": "https://github.com/omacom/omarchy/issues/21293",
-     "state": "OPEN",
-     "components": [
-      "nvidia",
-      "amd-gpu",
-      "multi-monitor"
-     ],
-     "createdAt": "2026-12-02T11:16:33Z"
-    },
-    {
-     "number": 20151,
-     "title": "S3 resume hard-freezes on linux-omarchy; stock Arch kernel does not",
-     "url": "https://github.com/omacom/omarchy/issues/20151",
-     "state": "OPEN",
-     "components": [
-      "nvidia",
-      "amd-gpu",
-      "suspend-sleep",
-      "multi-monitor",
-      "boot-limine",
-      "battery-power"
-     ],
-     "createdAt": "2026-11-25T14:56:36Z"
-    },
-    {
-     "number": 19348,
-     "title": "Weather bar icon missing on 4.5.0-3",
-     "url": "https://github.com/omacom/omarchy/issues/19348",
-     "state": "OPEN",
-     "components": [
-      "nvidia",
-      "multi-monitor"
-     ],
-     "createdAt": "2026-11-18T17:01:21Z"
-    },
-    {
-     "number": 18657,
-     "title": "Battery panel shows \"Charging\" while discharging on a USB-C/Thunderbolt dock that doesn't charge the laptop",
-     "url": "https://github.com/omacom/omarchy/issues/18657",
-     "state": "CLOSED",
-     "components": [
-      "nvidia",
-      "multi-monitor",
-      "battery-power",
-      "thunderbolt-dock"
-     ],
-     "createdAt": "2026-11-12T14:49:31Z"
-    },
-    {
-     "number": 17750,
-     "title": "supergfxctl Hybrid->Integrated leaves SDDM stopped (blank screen) when SDDM stop times out",
-     "url": "https://github.com/omacom/omarchy/issues/17750",
-     "state": "OPEN",
-     "components": [
-      "nvidia",
-      "amd-gpu",
-      "hybrid-gpu",
-      "suspend-sleep",
-      "multi-monitor",
-      "boot-limine"
-     ],
-     "createdAt": "2026-11-05T14:56:07Z"
-    },
-    {
-     "number": 16194,
-     "title": "Installation fails after wiping out the disk",
-     "url": "https://github.com/omacom/omarchy/issues/16194",
-     "state": "OPEN",
-     "components": [
-      "boot-limine"
-     ],
-     "createdAt": "2026-10-21T17:51:14Z"
-    },
-    {
-     "number": 15783,
-     "title": "Omarchy CPU frequency stuck near 337 MHz on Ryzen 5 5600G despite performance profile",
-     "url": "https://github.com/omacom/omarchy/issues/15783",
-     "state": "OPEN",
-     "components": [
-      "amd-gpu",
-      "suspend-sleep",
-      "multi-monitor",
-      "wifi",
-      "battery-power"
-     ],
-     "createdAt": "2026-10-18T00:59:29Z"
-    },
-    {
-     "number": 14615,
-     "title": "Edge Arch mirror serves Qt 6.12 while the shell package is still pre-#14553, so Super+Space goes black",
-     "url": "https://github.com/omacom/omarchy/issues/14615",
-     "state": "CLOSED",
-     "components": [
-      "intel-gpu",
-      "wifi"
-     ],
-     "createdAt": "2026-10-08T18:02:18Z"
-    },
-    {
-     "number": 14237,
-     "title": "Left DisplayPort monitor intermittently blacks out after wake on RTX 5080; 60 → 120 Hz reset workaround",
-     "url": "https://github.com/omacom/omarchy/issues/14237",
-     "state": "OPEN",
-     "components": [
-      "nvidia",
-      "suspend-sleep",
-      "multi-monitor",
-      "wifi",
-      "boot-limine",
-      "battery-power"
-     ],
-     "createdAt": "2026-10-04T13:01:58Z"
-    },
-    {
-     "number": 14106,
-     "title": "Audio panel crashes the shell (SIGSEGV in QQuickRepeater::setModel) when PipeWire nodes are removed",
-     "url": "https://github.com/omacom/omarchy/issues/14106",
-     "state": "CLOSED",
-     "components": [
-      "multi-monitor",
-      "audio",
-      "wifi",
-      "bluetooth"
-     ],
-     "createdAt": "2026-10-03T03:34:28Z"
-    },
-    {
-     "number": 13030,
-     "title": "linux-omarchy 7.2.5-3: Intel AX210 Wi-Fi dead for the whole boot on cold boots, because the kernel enables Intel IOMMU by default",
-     "url": "https://github.com/omacom/omarchy/issues/13030",
-     "state": "OPEN",
-     "components": [
-      "nvidia",
-      "amd-gpu",
-      "wifi",
-      "boot-limine",
-      "battery-power",
-      "storage-nvme"
-     ],
-     "createdAt": "2026-09-23T14:13:53Z"
-    },
-    {
-     "number": 12493,
-     "title": "linux-omarchy 7.2.5-3: NVIDIA GSP hangs during CS2 on AMD+RTX 4060 hybrid laptop",
-     "url": "https://github.com/omacom/omarchy/issues/12493",
-     "state": "OPEN",
-     "components": [
-      "nvidia",
-      "amd-gpu",
-      "hybrid-gpu",
-      "multi-monitor",
-      "boot-limine"
-     ],
-     "createdAt": "2026-09-19T07:12:13Z"
-    },
-    {
-     "number": 12129,
-     "title": "Black screen / Failure to wake from sleep on NVIDIA hardware",
-     "url": "https://github.com/omacom/omarchy/issues/12129",
-     "state": "OPEN",
-     "components": [
-      "nvidia",
-      "suspend-sleep",
-      "multi-monitor",
-      "touchpad-input",
-      "battery-power"
-     ],
-     "createdAt": "2026-09-16T14:54:36Z"
-    },
-    {
-     "number": 12128,
-     "title": "App list/launcher disappeared after kernel update",
-     "url": "https://github.com/omacom/omarchy/issues/12128",
-     "state": "OPEN",
-     "components": [
-      "nvidia"
-     ],
-     "createdAt": "2026-09-16T14:52:57Z"
-    },
-    {
-     "number": 10945,
-     "title": "Limine-only update leaves limine_x64.efi unsigned — zz-sbctl.hook glob never matches BOOTX64.EFI (case-sensitive), causes Secure Boot Violation lockout",
-     "url": "https://github.com/omacom/omarchy/issues/10945",
-     "state": "OPEN",
-     "components": [
-      "wifi",
-      "boot-limine"
-     ],
-     "createdAt": "2026-09-09T08:36:06Z"
-    },
-    {
-     "number": 10359,
-     "title": "Problems with bluetooth connection. More of a BlueZ issue, rather than Omarchy issue",
-     "url": "https://github.com/omacom/omarchy/issues/10359",
-     "state": "OPEN",
-     "components": [
-      "nvidia",
-      "intel-gpu",
-      "suspend-sleep",
-      "audio",
-      "bluetooth",
-      "battery-power"
-     ],
-     "createdAt": "2026-09-05T19:54:51Z"
-    },
-    {
-     "number": 7330,
-     "title": "Brave Origin never receives the yt-dlp/Copy URL native messaging hosts: browser_dirs omits its profile, so both extensions load but silently do nothing",
-     "url": "https://github.com/omacom/omarchy/issues/7330",
-     "state": "CLOSED",
-     "components": [
-      "amd-gpu",
-      "wifi"
-     ],
-     "createdAt": "2026-08-17T23:28:35Z"
-    },
-    {
-     "number": 7280,
-     "title": "omarchy-sleep-lock.service fails on resume: Restart=always re-runs systemd-inhibit while logind's sleep operation is still in flight",
-     "url": "https://github.com/omacom/omarchy/issues/7280",
-     "state": "OPEN",
-     "components": [
-      "nvidia",
-      "suspend-sleep",
-      "multi-monitor",
-      "battery-power"
-     ],
-     "createdAt": "2026-08-17T14:05:04Z"
-    },
-    {
-     "number": 6399,
-     "title": "omarchy-toggle-hybrid-gpu hangs indefinitely at `supergfxctl -g` on first run (right after installing supergfxctl)",
-     "url": "https://github.com/omacom/omarchy/issues/6399",
-     "state": "CLOSED",
-     "components": [
-      "nvidia",
-      "hybrid-gpu",
-      "boot-limine"
-     ],
-     "createdAt": "2026-07-27T17:00:52Z"
-    },
-    {
-     "number": 5443,
-     "title": "Laptop display toggle fails on ASUS TUF Dash F15 (Internal monitor named eDP-2)",
-     "url": "https://github.com/omacom/omarchy/issues/5443",
-     "state": "CLOSED",
-     "components": [
-      "nvidia",
-      "hybrid-gpu",
-      "multi-monitor"
-     ],
-     "createdAt": "2026-04-25T10:33:21Z"
-    },
-    {
-     "number": 5078,
-     "title": "Super key stops working after turning on backlight",
-     "url": "https://github.com/omacom/omarchy/issues/5078",
-     "state": "CLOSED",
-     "components": [
-      "boot-limine",
-      "touchpad-input"
-     ],
-     "createdAt": "2026-03-20T07:39:02Z"
-    },
-    {
-     "number": 5067,
-     "title": "Display brightness control not working on ASUS TUF (Hyprland / Omarchy) – no backlight device exposed",
-     "url": "https://github.com/omacom/omarchy/issues/5067",
-     "state": "CLOSED",
-     "components": [
-      "nvidia",
-      "amd-gpu",
-      "hybrid-gpu",
-      "multi-monitor",
-      "boot-limine",
-      "touchpad-input",
-      "battery-power"
-     ],
-     "createdAt": "2026-03-19T08:16:38Z"
-    },
-    {
-     "number": 5019,
-     "title": "ASUS TUF laptops: asusctl not installed and keyboard RGB color not applied on theme change",
-     "url": "https://github.com/omacom/omarchy/issues/5019",
-     "state": "OPEN",
-     "components": [
-      "touchpad-input"
-     ],
-     "createdAt": "2026-03-15T06:49:30Z"
-    },
-    {
-     "number": 4951,
-     "title": "[BUG] Input Device Flood / Infinite Loop caused by Makima ",
-     "url": "https://github.com/omacom/omarchy/issues/4951",
-     "state": "CLOSED",
-     "components": [
-      "nvidia",
-      "boot-limine",
-      "touchpad-input"
-     ],
-     "createdAt": "2026-03-09T17:16:58Z"
-    },
-    {
-     "number": 4764,
-     "title": "System blackout after failed update 3.3.3 → 3.4.0",
-     "url": "https://github.com/omacom/omarchy/issues/4764",
-     "state": "CLOSED",
-     "components": [],
-     "createdAt": "2026-02-27T03:38:10Z"
-    },
-    {
-     "number": 3490,
-     "title": "Random freezes on hybrid AMD/NVIDIA laptop",
-     "url": "https://github.com/omacom/omarchy/issues/3490",
-     "state": "CLOSED",
-     "components": [
-      "nvidia",
-      "amd-gpu",
-      "hybrid-gpu"
-     ],
-     "createdAt": "2025-11-21T04:52:02Z"
-    },
-    {
-     "number": 1978,
-     "title": "My laptop is stuck on a really low brightness",
-     "url": "https://github.com/omacom/omarchy/issues/1978",
-     "state": "CLOSED",
-     "components": [
-      "nvidia",
-      "amd-gpu"
-     ],
-     "createdAt": "2025-09-26T15:38:16Z"
-    }
-   ],
-   "issuesTruncated": false,
-   "quirkScripts": [],
-   "dmiHints": [],
-   "legacyPrototype": {
-    "id": "asus-tuf-f15",
-    "name": "ASUS TUF F15",
-    "brand": "ASUS",
-    "rating": "silver",
-    "summary": "Hub student hostel setup with a Legion monitor. NVIDIA laptop caveats.",
-    "type": "laptop",
-    "tags": "tuf f15 student",
-    "wifi": "works",
-    "audio": "works",
-    "webcam": "works",
-    "fingerprint": "unknown",
-    "gpu": "workaround",
-    "suspend": "works",
-    "href": "nvidia-laptops.html#asus-tuf-f15"
-   },
-   "legacyPrototypeSource": "legacy-prototype-unverified"
-  },
-  {
    "key": "hp-elitebook",
    "vendor": "HP",
    "model": "HP Elitebook",
@@ -16952,15 +17110,15 @@
     "x360"
    ],
    "counts": {
-    "issues": 26,
-    "open": 17,
+    "issues": 27,
+    "open": 18,
     "closed": 9,
     "discussions": 5
    },
    "components": [
     {
      "key": "multi-monitor",
-     "issues": 10
+     "issues": 11
     },
     {
      "key": "amd-gpu",
@@ -17017,9 +17175,24 @@
     {
      "key": "vm",
      "issues": 1
+    },
+    {
+     "key": "thunderbolt-dock",
+     "issues": 1
     }
    ],
    "issues": [
+    {
+     "number": 22615,
+     "title": "Windows Management bug on Floating mode of desktop",
+     "url": "https://github.com/omacom/omarchy/issues/22615",
+     "state": "OPEN",
+     "components": [
+      "multi-monitor",
+      "thunderbolt-dock"
+     ],
+     "createdAt": "2026-12-09T16:19:08Z"
+    },
     {
      "number": 20212,
      "title": "HP EliteBook 8 G1i (board 8D8A): internal speakers silent, dual CS35L56 amps fail to probe (SPI cs1 >= max 1)",
@@ -17757,6 +17930,424 @@
    "legacyPrototypeSource": "legacy-prototype-unverified"
   },
   {
+   "key": "microsoft-surface-laptop",
+   "vendor": "Microsoft",
+   "model": "Surface Laptop",
+   "aliases": [
+    "Surface Laptop",
+    "Surface Laptop 3",
+    "Surface Laptop 4",
+    "Surface Laptop 7",
+    "Surface Laptop 8"
+   ],
+   "variants": [
+    "3",
+    "4",
+    "7",
+    "8"
+   ],
+   "counts": {
+    "issues": 25,
+    "open": 18,
+    "closed": 7,
+    "discussions": 10
+   },
+   "components": [
+    {
+     "key": "boot-limine",
+     "issues": 14
+    },
+    {
+     "key": "touchpad-input",
+     "issues": 10
+    },
+    {
+     "key": "battery-power",
+     "issues": 10
+    },
+    {
+     "key": "suspend-sleep",
+     "issues": 9
+    },
+    {
+     "key": "multi-monitor",
+     "issues": 9
+    },
+    {
+     "key": "nvidia",
+     "issues": 6
+    },
+    {
+     "key": "intel-gpu",
+     "issues": 6
+    },
+    {
+     "key": "wifi",
+     "issues": 4
+    },
+    {
+     "key": "amd-gpu",
+     "issues": 2
+    },
+    {
+     "key": "audio",
+     "issues": 2
+    },
+    {
+     "key": "bluetooth",
+     "issues": 2
+    },
+    {
+     "key": "hybrid-gpu",
+     "issues": 1
+    },
+    {
+     "key": "thunderbolt-dock",
+     "issues": 1
+    },
+    {
+     "key": "webcam",
+     "issues": 1
+    }
+   ],
+   "issues": [
+    {
+     "number": 22547,
+     "title": "omarchy-system-lid-inhibit and omarchy-hw-external-monitors treat simple-framebuffer's Unknown-1 panel as an external display, blocking lid-close sleep and lock",
+     "url": "https://github.com/omacom/omarchy/issues/22547",
+     "state": "OPEN",
+     "components": [
+      "nvidia",
+      "suspend-sleep",
+      "multi-monitor",
+      "boot-limine",
+      "battery-power"
+     ],
+     "createdAt": "2026-12-09T02:42:22Z"
+    },
+    {
+     "number": 22503,
+     "title": "Surface Laptop 7 13.8\" (romulus13): never wakes from suspend, both deep and s2idle",
+     "url": "https://github.com/omacom/omarchy/issues/22503",
+     "state": "OPEN",
+     "components": [
+      "suspend-sleep",
+      "boot-limine",
+      "battery-power"
+     ],
+     "createdAt": "2026-12-08T19:22:28Z"
+    },
+    {
+     "number": 22402,
+     "title": "Snapdragon X Elite: cores intermittently run at 710 MHz while the kernel reports the top frequency (schedutil rate limit of 45 µs)",
+     "url": "https://github.com/omacom/omarchy/issues/22402",
+     "state": "OPEN",
+     "components": [
+      "suspend-sleep",
+      "multi-monitor",
+      "battery-power"
+     ],
+     "createdAt": "2026-12-08T03:48:01Z"
+    },
+    {
+     "number": 22374,
+     "title": "ASUS Zenbook 14 UX3480QA: battery charge limit resets to 0/off in sysfs after reboot",
+     "url": "https://github.com/omacom/omarchy/issues/22374",
+     "state": "OPEN",
+     "components": [
+      "boot-limine",
+      "battery-power"
+     ],
+     "createdAt": "2026-12-08T00:43:03Z"
+    },
+    {
+     "number": 21444,
+     "title": "ASUS Zenbook 14 UX3480QA: suspend loops and eventually hangs since 7.3.6-16 (dp_hs_phy_2 on a400000.usb wakes it; muting it hard-resets the SoC)",
+     "url": "https://github.com/omacom/omarchy/issues/21444",
+     "state": "OPEN",
+     "components": [
+      "suspend-sleep",
+      "wifi",
+      "boot-limine",
+      "touchpad-input",
+      "webcam",
+      "battery-power"
+     ],
+     "createdAt": "2026-12-03T08:34:14Z"
+    },
+    {
+     "number": 21395,
+     "title": "[ARM / Surface Laptop 8 15\"] Live ISO shows brief white screen then hangs on black screen (4.6.0-rc2 & edge nightly)",
+     "url": "https://github.com/omacom/omarchy/issues/21395",
+     "state": "CLOSED",
+     "components": [
+      "multi-monitor",
+      "boot-limine"
+     ],
+     "createdAt": "2026-12-02T22:12:46Z"
+    },
+    {
+     "number": 21245,
+     "title": "Snapdragon X Elite: the 4.0 GHz boost step is never used (about 13% single-core speed left unused)",
+     "url": "https://github.com/omacom/omarchy/issues/21245",
+     "state": "OPEN",
+     "components": [
+      "multi-monitor",
+      "boot-limine",
+      "battery-power"
+     ],
+     "createdAt": "2026-12-02T03:39:07Z"
+    },
+    {
+     "number": 19858,
+     "title": "Opening a link leaves the browser behind the current window on floating workspaces (omarchy-hyprland-focus-app focuses without raising)",
+     "url": "https://github.com/omacom/omarchy/issues/19858",
+     "state": "OPEN",
+     "components": [
+      "intel-gpu",
+      "multi-monitor",
+      "touchpad-input",
+      "thunderbolt-dock"
+     ],
+     "createdAt": "2026-11-23T05:47:28Z"
+    },
+    {
+     "number": 19298,
+     "title": "Lid bindings never fire on Snapdragon X Elite laptops: the lid switch is named \"gpio-keys\", not \"Lid Switch\"",
+     "url": "https://github.com/omacom/omarchy/issues/19298",
+     "state": "CLOSED",
+     "components": [
+      "suspend-sleep",
+      "multi-monitor"
+     ],
+     "createdAt": "2026-11-18T03:39:10Z"
+    },
+    {
+     "number": 18970,
+     "title": "Surface Laptop 7 15\": wakes from suspend by itself (lid switch line and USB-A wake line fire together)",
+     "url": "https://github.com/omacom/omarchy/issues/18970",
+     "state": "OPEN",
+     "components": [
+      "suspend-sleep",
+      "wifi",
+      "bluetooth",
+      "boot-limine",
+      "touchpad-input",
+      "battery-power"
+     ],
+     "createdAt": "2026-11-15T05:39:23Z"
+    },
+    {
+     "number": 16291,
+     "title": "Kernel crash on boot",
+     "url": "https://github.com/omacom/omarchy/issues/16291",
+     "state": "OPEN",
+     "components": [
+      "audio",
+      "boot-limine"
+     ],
+     "createdAt": "2026-10-22T14:12:39Z"
+    },
+    {
+     "number": 12442,
+     "title": "Hibernation doesn't hibernate. The battery goes dead when checked on next day",
+     "url": "https://github.com/omacom/omarchy/issues/12442",
+     "state": "OPEN",
+     "components": [
+      "suspend-sleep",
+      "audio",
+      "bluetooth",
+      "battery-power"
+     ],
+     "createdAt": "2026-09-18T18:17:31Z"
+    },
+    {
+     "number": 12225,
+     "title": "Screensaver self-exits within ~1s, canceling the pending idle lock too",
+     "url": "https://github.com/omacom/omarchy/issues/12225",
+     "state": "OPEN",
+     "components": [
+      "amd-gpu",
+      "multi-monitor",
+      "touchpad-input"
+     ],
+     "createdAt": "2026-09-17T05:36:24Z"
+    },
+    {
+     "number": 12136,
+     "title": "Surface Laptop Studio 2: offer an opt-in linux-surface touchpad profile",
+     "url": "https://github.com/omacom/omarchy/issues/12136",
+     "state": "OPEN",
+     "components": [
+      "boot-limine",
+      "touchpad-input"
+     ],
+     "createdAt": "2026-09-16T16:01:28Z"
+    },
+    {
+     "number": 11128,
+     "title": "Keyboard/touchpad dead at LUKS prompt on AMD Surface devices (fix-surface-keyboard.sh only handles pinctrl/Intel)",
+     "url": "https://github.com/omacom/omarchy/issues/11128",
+     "state": "OPEN",
+     "components": [
+      "boot-limine",
+      "touchpad-input"
+     ],
+     "createdAt": "2026-09-10T12:42:40Z"
+    },
+    {
+     "number": 10803,
+     "title": "Wi-Fi panel is unreachable from Setup/Apps once the bar widget is removed",
+     "url": "https://github.com/omacom/omarchy/issues/10803",
+     "state": "OPEN",
+     "components": [
+      "wifi"
+     ],
+     "createdAt": "2026-09-08T11:11:26Z"
+    },
+    {
+     "number": 10145,
+     "title": "Identical notifications are no longer grouped since the Quickshell notification daemon replaced mako",
+     "url": "https://github.com/omacom/omarchy/issues/10145",
+     "state": "OPEN",
+     "components": [
+      "nvidia",
+      "intel-gpu",
+      "suspend-sleep"
+     ],
+     "createdAt": "2026-09-04T09:03:21Z"
+    },
+    {
+     "number": 9955,
+     "title": "Agents panel keeps stale Claude usage for hours after the clock is set back at boot",
+     "url": "https://github.com/omacom/omarchy/issues/9955",
+     "state": "CLOSED",
+     "components": [
+      "nvidia",
+      "intel-gpu",
+      "boot-limine"
+     ],
+     "createdAt": "2026-09-03T09:49:38Z"
+    },
+    {
+     "number": 8803,
+     "title": "Focus gets stuck on one window at random - until i unstuck it with a workspace switch with touchpad",
+     "url": "https://github.com/omacom/omarchy/issues/8803",
+     "state": "CLOSED",
+     "components": [
+      "nvidia",
+      "intel-gpu",
+      "multi-monitor",
+      "touchpad-input"
+     ],
+     "createdAt": "2026-08-28T18:18:13Z"
+    },
+    {
+     "number": 8173,
+     "title": "Quattro upgrade leaves ~/.XCompose and the Omarchy 3 power udev rules pointing at ~/.local/share/omarchy; removing the compat symlink kills every compose sequence",
+     "url": "https://github.com/omacom/omarchy/issues/8173",
+     "state": "OPEN",
+     "components": [
+      "intel-gpu",
+      "wifi",
+      "battery-power"
+     ],
+     "createdAt": "2026-08-25T06:49:30Z"
+    },
+    {
+     "number": 7111,
+     "title": "fix-surface-keyboard.sh resets MODULES instead of appending, stripping NVIDIA early KMS on Surface devices",
+     "url": "https://github.com/omacom/omarchy/issues/7111",
+     "state": "OPEN",
+     "components": [
+      "nvidia",
+      "amd-gpu",
+      "intel-gpu",
+      "hybrid-gpu",
+      "boot-limine",
+      "touchpad-input"
+     ],
+     "createdAt": "2026-08-16T11:09:45Z"
+    },
+    {
+     "number": 5693,
+     "title": "hibernation-setup misses UKI rebuild after snapper rollback (limine-snapper-sync)",
+     "url": "https://github.com/omacom/omarchy/issues/5693",
+     "state": "OPEN",
+     "components": [
+      "suspend-sleep",
+      "multi-monitor",
+      "boot-limine",
+      "battery-power"
+     ],
+     "createdAt": "2026-05-09T15:18:49Z"
+    },
+    {
+     "number": 2092,
+     "title": "[Microsoft Surface Laptop 4] - Can't type/login",
+     "url": "https://github.com/omacom/omarchy/issues/2092",
+     "state": "CLOSED",
+     "components": [
+      "touchpad-input"
+     ],
+     "createdAt": "2025-09-30T00:22:02Z"
+    },
+    {
+     "number": 1652,
+     "title": "Linux kernel is always detected as updated",
+     "url": "https://github.com/omacom/omarchy/issues/1652",
+     "state": "CLOSED",
+     "components": [],
+     "createdAt": "2025-09-13T14:10:34Z"
+    },
+    {
+     "number": 729,
+     "title": "Surface Laptop Studio keyboard not working during Plymouth boot screen",
+     "url": "https://github.com/omacom/omarchy/issues/729",
+     "state": "CLOSED",
+     "components": [
+      "nvidia",
+      "boot-limine",
+      "touchpad-input"
+     ],
+     "createdAt": "2025-08-12T19:26:59Z"
+    }
+   ],
+   "issuesTruncated": false,
+   "quirkScripts": [
+    {
+     "name": "omarchy-hw-surface",
+     "path": "bin/omarchy-hw-surface",
+     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/bin/omarchy-hw-surface",
+     "summary": "Detect whether the computer is a Microsoft Surface device."
+    },
+    {
+     "name": "fix-surface-keyboard.sh",
+     "path": "install/hardware/fix-surface-keyboard.sh",
+     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/hardware/fix-surface-keyboard.sh",
+     "summary": "Module list derived from Chris McLeod's manual install instructions"
+    }
+   ],
+   "dmiHints": [],
+   "legacyPrototype": {
+    "id": "surface-laptop",
+    "name": "Microsoft Surface Laptop",
+    "brand": "Microsoft",
+    "rating": "silver",
+    "summary": "ISO includes linux-firmware-marvell and a Surface keyboard fix. Type Cover / camera still hit-or-miss by generation.",
+    "type": "laptop",
+    "tags": "surface marvell keyboard",
+    "wifi": "works",
+    "audio": "workaround",
+    "webcam": "works",
+    "fingerprint": "unknown",
+    "gpu": "works",
+    "suspend": "works",
+    "href": "hp-surface.html#surface-laptop"
+   },
+   "legacyPrototypeSource": "legacy-prototype-unverified"
+  },
+  {
    "key": "asus-rog-strix",
    "vendor": "ASUS",
    "model": "ASUS ROG Strix",
@@ -18214,398 +18805,6 @@
    "legacyPrototypeSource": "legacy-prototype-unverified"
   },
   {
-   "key": "microsoft-surface-laptop",
-   "vendor": "Microsoft",
-   "model": "Surface Laptop",
-   "aliases": [
-    "Surface Laptop",
-    "Surface Laptop 3",
-    "Surface Laptop 4",
-    "Surface Laptop 7",
-    "Surface Laptop 8"
-   ],
-   "variants": [
-    "3",
-    "4",
-    "7",
-    "8"
-   ],
-   "counts": {
-    "issues": 23,
-    "open": 16,
-    "closed": 7,
-    "discussions": 10
-   },
-   "components": [
-    {
-     "key": "boot-limine",
-     "issues": 12
-    },
-    {
-     "key": "touchpad-input",
-     "issues": 10
-    },
-    {
-     "key": "multi-monitor",
-     "issues": 8
-    },
-    {
-     "key": "battery-power",
-     "issues": 8
-    },
-    {
-     "key": "suspend-sleep",
-     "issues": 7
-    },
-    {
-     "key": "intel-gpu",
-     "issues": 6
-    },
-    {
-     "key": "nvidia",
-     "issues": 5
-    },
-    {
-     "key": "wifi",
-     "issues": 4
-    },
-    {
-     "key": "amd-gpu",
-     "issues": 2
-    },
-    {
-     "key": "audio",
-     "issues": 2
-    },
-    {
-     "key": "bluetooth",
-     "issues": 2
-    },
-    {
-     "key": "hybrid-gpu",
-     "issues": 1
-    },
-    {
-     "key": "thunderbolt-dock",
-     "issues": 1
-    },
-    {
-     "key": "webcam",
-     "issues": 1
-    }
-   ],
-   "issues": [
-    {
-     "number": 22402,
-     "title": "Snapdragon X Elite: cores intermittently run at 710 MHz while the kernel reports the top frequency (schedutil rate limit of 45 µs)",
-     "url": "https://github.com/omacom/omarchy/issues/22402",
-     "state": "OPEN",
-     "components": [
-      "suspend-sleep",
-      "multi-monitor",
-      "battery-power"
-     ],
-     "createdAt": "2026-12-08T03:48:01Z"
-    },
-    {
-     "number": 22374,
-     "title": "ASUS Zenbook 14 UX3480QA: battery charge limit resets to 0/off in sysfs after reboot",
-     "url": "https://github.com/omacom/omarchy/issues/22374",
-     "state": "OPEN",
-     "components": [
-      "boot-limine",
-      "battery-power"
-     ],
-     "createdAt": "2026-12-08T00:43:03Z"
-    },
-    {
-     "number": 21444,
-     "title": "ASUS Zenbook 14 UX3480QA: suspend loops and eventually hangs since 7.3.6-16 (dp_hs_phy_2 on a400000.usb wakes it; muting it hard-resets the SoC)",
-     "url": "https://github.com/omacom/omarchy/issues/21444",
-     "state": "OPEN",
-     "components": [
-      "suspend-sleep",
-      "wifi",
-      "boot-limine",
-      "touchpad-input",
-      "webcam",
-      "battery-power"
-     ],
-     "createdAt": "2026-12-03T08:34:14Z"
-    },
-    {
-     "number": 21395,
-     "title": "[ARM / Surface Laptop 8 15\"] Live ISO shows brief white screen then hangs on black screen (4.6.0-rc2 & edge nightly)",
-     "url": "https://github.com/omacom/omarchy/issues/21395",
-     "state": "CLOSED",
-     "components": [
-      "multi-monitor",
-      "boot-limine"
-     ],
-     "createdAt": "2026-12-02T22:12:46Z"
-    },
-    {
-     "number": 21245,
-     "title": "Snapdragon X Elite: the 4.0 GHz boost step is never used (about 13% single-core speed left unused)",
-     "url": "https://github.com/omacom/omarchy/issues/21245",
-     "state": "OPEN",
-     "components": [
-      "multi-monitor",
-      "boot-limine",
-      "battery-power"
-     ],
-     "createdAt": "2026-12-02T03:39:07Z"
-    },
-    {
-     "number": 19858,
-     "title": "Opening a link leaves the browser behind the current window on floating workspaces (omarchy-hyprland-focus-app focuses without raising)",
-     "url": "https://github.com/omacom/omarchy/issues/19858",
-     "state": "OPEN",
-     "components": [
-      "intel-gpu",
-      "multi-monitor",
-      "touchpad-input",
-      "thunderbolt-dock"
-     ],
-     "createdAt": "2026-11-23T05:47:28Z"
-    },
-    {
-     "number": 19298,
-     "title": "Lid bindings never fire on Snapdragon X Elite laptops: the lid switch is named \"gpio-keys\", not \"Lid Switch\"",
-     "url": "https://github.com/omacom/omarchy/issues/19298",
-     "state": "CLOSED",
-     "components": [
-      "suspend-sleep",
-      "multi-monitor"
-     ],
-     "createdAt": "2026-11-18T03:39:10Z"
-    },
-    {
-     "number": 18970,
-     "title": "Surface Laptop 7 15\": wakes from suspend by itself (lid switch line and USB-A wake line fire together)",
-     "url": "https://github.com/omacom/omarchy/issues/18970",
-     "state": "OPEN",
-     "components": [
-      "suspend-sleep",
-      "wifi",
-      "bluetooth",
-      "boot-limine",
-      "touchpad-input",
-      "battery-power"
-     ],
-     "createdAt": "2026-11-15T05:39:23Z"
-    },
-    {
-     "number": 16291,
-     "title": "Kernel crash on boot",
-     "url": "https://github.com/omacom/omarchy/issues/16291",
-     "state": "OPEN",
-     "components": [
-      "audio",
-      "boot-limine"
-     ],
-     "createdAt": "2026-10-22T14:12:39Z"
-    },
-    {
-     "number": 12442,
-     "title": "Hibernation doesn't hibernate. The battery goes dead when checked on next day",
-     "url": "https://github.com/omacom/omarchy/issues/12442",
-     "state": "OPEN",
-     "components": [
-      "suspend-sleep",
-      "audio",
-      "bluetooth",
-      "battery-power"
-     ],
-     "createdAt": "2026-09-18T18:17:31Z"
-    },
-    {
-     "number": 12225,
-     "title": "Screensaver self-exits within ~1s, canceling the pending idle lock too",
-     "url": "https://github.com/omacom/omarchy/issues/12225",
-     "state": "OPEN",
-     "components": [
-      "amd-gpu",
-      "multi-monitor",
-      "touchpad-input"
-     ],
-     "createdAt": "2026-09-17T05:36:24Z"
-    },
-    {
-     "number": 12136,
-     "title": "Surface Laptop Studio 2: offer an opt-in linux-surface touchpad profile",
-     "url": "https://github.com/omacom/omarchy/issues/12136",
-     "state": "OPEN",
-     "components": [
-      "boot-limine",
-      "touchpad-input"
-     ],
-     "createdAt": "2026-09-16T16:01:28Z"
-    },
-    {
-     "number": 11128,
-     "title": "Keyboard/touchpad dead at LUKS prompt on AMD Surface devices (fix-surface-keyboard.sh only handles pinctrl/Intel)",
-     "url": "https://github.com/omacom/omarchy/issues/11128",
-     "state": "OPEN",
-     "components": [
-      "boot-limine",
-      "touchpad-input"
-     ],
-     "createdAt": "2026-09-10T12:42:40Z"
-    },
-    {
-     "number": 10803,
-     "title": "Wi-Fi panel is unreachable from Setup/Apps once the bar widget is removed",
-     "url": "https://github.com/omacom/omarchy/issues/10803",
-     "state": "OPEN",
-     "components": [
-      "wifi"
-     ],
-     "createdAt": "2026-09-08T11:11:26Z"
-    },
-    {
-     "number": 10145,
-     "title": "Identical notifications are no longer grouped since the Quickshell notification daemon replaced mako",
-     "url": "https://github.com/omacom/omarchy/issues/10145",
-     "state": "OPEN",
-     "components": [
-      "nvidia",
-      "intel-gpu",
-      "suspend-sleep"
-     ],
-     "createdAt": "2026-09-04T09:03:21Z"
-    },
-    {
-     "number": 9955,
-     "title": "Agents panel keeps stale Claude usage for hours after the clock is set back at boot",
-     "url": "https://github.com/omacom/omarchy/issues/9955",
-     "state": "CLOSED",
-     "components": [
-      "nvidia",
-      "intel-gpu",
-      "boot-limine"
-     ],
-     "createdAt": "2026-09-03T09:49:38Z"
-    },
-    {
-     "number": 8803,
-     "title": "Focus gets stuck on one window at random - until i unstuck it with a workspace switch with touchpad",
-     "url": "https://github.com/omacom/omarchy/issues/8803",
-     "state": "CLOSED",
-     "components": [
-      "nvidia",
-      "intel-gpu",
-      "multi-monitor",
-      "touchpad-input"
-     ],
-     "createdAt": "2026-08-28T18:18:13Z"
-    },
-    {
-     "number": 8173,
-     "title": "Quattro upgrade leaves ~/.XCompose and the Omarchy 3 power udev rules pointing at ~/.local/share/omarchy; removing the compat symlink kills every compose sequence",
-     "url": "https://github.com/omacom/omarchy/issues/8173",
-     "state": "OPEN",
-     "components": [
-      "intel-gpu",
-      "wifi",
-      "battery-power"
-     ],
-     "createdAt": "2026-08-25T06:49:30Z"
-    },
-    {
-     "number": 7111,
-     "title": "fix-surface-keyboard.sh resets MODULES instead of appending, stripping NVIDIA early KMS on Surface devices",
-     "url": "https://github.com/omacom/omarchy/issues/7111",
-     "state": "OPEN",
-     "components": [
-      "nvidia",
-      "amd-gpu",
-      "intel-gpu",
-      "hybrid-gpu",
-      "boot-limine",
-      "touchpad-input"
-     ],
-     "createdAt": "2026-08-16T11:09:45Z"
-    },
-    {
-     "number": 5693,
-     "title": "hibernation-setup misses UKI rebuild after snapper rollback (limine-snapper-sync)",
-     "url": "https://github.com/omacom/omarchy/issues/5693",
-     "state": "OPEN",
-     "components": [
-      "suspend-sleep",
-      "multi-monitor",
-      "boot-limine",
-      "battery-power"
-     ],
-     "createdAt": "2026-05-09T15:18:49Z"
-    },
-    {
-     "number": 2092,
-     "title": "[Microsoft Surface Laptop 4] - Can't type/login",
-     "url": "https://github.com/omacom/omarchy/issues/2092",
-     "state": "CLOSED",
-     "components": [
-      "touchpad-input"
-     ],
-     "createdAt": "2025-09-30T00:22:02Z"
-    },
-    {
-     "number": 1652,
-     "title": "Linux kernel is always detected as updated",
-     "url": "https://github.com/omacom/omarchy/issues/1652",
-     "state": "CLOSED",
-     "components": [],
-     "createdAt": "2025-09-13T14:10:34Z"
-    },
-    {
-     "number": 729,
-     "title": "Surface Laptop Studio keyboard not working during Plymouth boot screen",
-     "url": "https://github.com/omacom/omarchy/issues/729",
-     "state": "CLOSED",
-     "components": [
-      "nvidia",
-      "boot-limine",
-      "touchpad-input"
-     ],
-     "createdAt": "2025-08-12T19:26:59Z"
-    }
-   ],
-   "issuesTruncated": false,
-   "quirkScripts": [
-    {
-     "name": "omarchy-hw-surface",
-     "path": "bin/omarchy-hw-surface",
-     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/bin/omarchy-hw-surface",
-     "summary": "Detect whether the computer is a Microsoft Surface device."
-    },
-    {
-     "name": "fix-surface-keyboard.sh",
-     "path": "install/hardware/fix-surface-keyboard.sh",
-     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/hardware/fix-surface-keyboard.sh",
-     "summary": "Module list derived from Chris McLeod's manual install instructions"
-    }
-   ],
-   "dmiHints": [],
-   "legacyPrototype": {
-    "id": "surface-laptop",
-    "name": "Microsoft Surface Laptop",
-    "brand": "Microsoft",
-    "rating": "silver",
-    "summary": "ISO includes linux-firmware-marvell and a Surface keyboard fix. Type Cover / camera still hit-or-miss by generation.",
-    "type": "laptop",
-    "tags": "surface marvell keyboard",
-    "wifi": "works",
-    "audio": "workaround",
-    "webcam": "works",
-    "fingerprint": "unknown",
-    "gpu": "works",
-    "suspend": "works",
-    "href": "hp-surface.html#surface-laptop"
-   },
-   "legacyPrototypeSource": "legacy-prototype-unverified"
-  },
-  {
    "key": "apple-imac",
    "vendor": "Apple",
    "model": "iMac",
@@ -18629,15 +18828,15 @@
     "2021"
    ],
    "counts": {
-    "issues": 20,
-    "open": 13,
+    "issues": 21,
+    "open": 14,
     "closed": 7,
     "discussions": 8
    },
    "components": [
     {
      "key": "multi-monitor",
-     "issues": 12
+     "issues": 13
     },
     {
      "key": "amd-gpu",
@@ -18645,14 +18844,22 @@
     },
     {
      "key": "boot-limine",
-     "issues": 8
+     "issues": 9
     },
     {
      "key": "t2-mac",
      "issues": 6
     },
     {
+     "key": "audio",
+     "issues": 4
+    },
+    {
      "key": "intel-gpu",
+     "issues": 4
+    },
+    {
+     "key": "apple-silicon-asahi",
      "issues": 4
     },
     {
@@ -18660,15 +18867,7 @@
      "issues": 3
     },
     {
-     "key": "audio",
-     "issues": 3
-    },
-    {
      "key": "hybrid-gpu",
-     "issues": 3
-    },
-    {
-     "key": "apple-silicon-asahi",
      "issues": 3
     },
     {
@@ -18690,9 +18889,27 @@
     {
      "key": "wifi",
      "issues": 1
+    },
+    {
+     "key": "bluetooth",
+     "issues": 1
     }
    ],
    "issues": [
+    {
+     "number": 22520,
+     "title": "Apple Silicon (iMac M1, J456): speakersafetyd panics on \"Globals/visense_pcm: Missing key\", leaving built-in speakers locked (Dummy Output only)",
+     "url": "https://github.com/omacom/omarchy/issues/22520",
+     "state": "OPEN",
+     "components": [
+      "multi-monitor",
+      "audio",
+      "bluetooth",
+      "boot-limine",
+      "apple-silicon-asahi"
+     ],
+     "createdAt": "2026-12-08T21:18:59Z"
+    },
     {
      "number": 20506,
      "title": "T2 iMac20,1 boots linux-omarchy after updating both kernels, producing a grey screen with artifacts",
@@ -20055,7 +20272,7 @@
     "issues": 18,
     "open": 12,
     "closed": 6,
-    "discussions": 3
+    "discussions": 4
    },
    "components": [
     {
@@ -22346,6 +22563,255 @@
    "dmiHints": []
   },
   {
+   "key": "lenovo-thinkpad-e14",
+   "vendor": "Lenovo",
+   "model": "ThinkPad E14",
+   "aliases": [
+    "ThinkPad E14",
+    "ThinkPad E14 Gen 2",
+    "ThinkPad E14 Gen 4",
+    "ThinkPad E14 Gen 5",
+    "ThinkPad E14 Gen 6",
+    "ThinkPad E14 Gen 7",
+    "Thinkpad E14 Gen 4",
+    "Thinkpad E14 Gen 7",
+    "Thinkpad E14 Gen2",
+    "Thinkpad E14 Gen3",
+    "Thinkpad E14 gen 3",
+    "thinkpad e14 gen3"
+   ],
+   "variants": [
+    "Gen 2",
+    "Gen 3",
+    "Gen 4",
+    "Gen 5",
+    "Gen 6",
+    "Gen 7"
+   ],
+   "counts": {
+    "issues": 14,
+    "open": 7,
+    "closed": 7,
+    "discussions": 2
+   },
+   "components": [
+    {
+     "key": "multi-monitor",
+     "issues": 4
+    },
+    {
+     "key": "boot-limine",
+     "issues": 4
+    },
+    {
+     "key": "amd-gpu",
+     "issues": 4
+    },
+    {
+     "key": "touchpad-input",
+     "issues": 2
+    },
+    {
+     "key": "bluetooth",
+     "issues": 2
+    },
+    {
+     "key": "battery-power",
+     "issues": 2
+    },
+    {
+     "key": "vm",
+     "issues": 1
+    },
+    {
+     "key": "thunderbolt-dock",
+     "issues": 1
+    },
+    {
+     "key": "fingerprint",
+     "issues": 1
+    },
+    {
+     "key": "intel-gpu",
+     "issues": 1
+    },
+    {
+     "key": "hybrid-gpu",
+     "issues": 1
+    }
+   ],
+   "issues": [
+    {
+     "number": 22609,
+     "title": "Boot splash: black screen instead of LUKS prompt when vconsole.conf has KEYMAP=azerty and no XKBLAYOUT",
+     "url": "https://github.com/omacom/omarchy/issues/22609",
+     "state": "OPEN",
+     "components": [
+      "amd-gpu",
+      "boot-limine",
+      "touchpad-input"
+     ],
+     "createdAt": "2026-12-09T15:18:36Z"
+    },
+    {
+     "number": 22245,
+     "title": "Windows glitch when they are resized",
+     "url": "https://github.com/omacom/omarchy/issues/22245",
+     "state": "CLOSED",
+     "components": [
+      "amd-gpu"
+     ],
+     "createdAt": "2026-12-07T11:55:57Z"
+    },
+    {
+     "number": 18396,
+     "title": "Menu extension override blanks stock fields it doesn't set (icon, label, aliases, provider)",
+     "url": "https://github.com/omacom/omarchy/issues/18396",
+     "state": "CLOSED",
+     "components": [
+      "intel-gpu",
+      "hybrid-gpu"
+     ],
+     "createdAt": "2026-11-10T20:09:26Z"
+    },
+    {
+     "number": 16501,
+     "title": "Bluetooth panel: turning Bluetooth off on a ThinkPad removes the adapter, and the panel can't turn it back on",
+     "url": "https://github.com/omacom/omarchy/issues/16501",
+     "state": "OPEN",
+     "components": [
+      "amd-gpu",
+      "multi-monitor",
+      "bluetooth",
+      "battery-power"
+     ],
+     "createdAt": "2026-10-24T16:23:43Z"
+    },
+    {
+     "number": 15674,
+     "title": "ThinkPad E14 Gen 2: Raydium touchscreen (RAYD0001) dead — raydium_ts drops every packet with \"invalid packet crc … vs 0x00\"",
+     "url": "https://github.com/omacom/omarchy/issues/15674",
+     "state": "OPEN",
+     "components": [
+      "boot-limine",
+      "battery-power"
+     ],
+     "createdAt": "2026-10-16T20:18:07Z"
+    },
+    {
+     "number": 14334,
+     "title": "Status bar is drawn over the screensaver since it moved to a special workspace (#3284)",
+     "url": "https://github.com/omacom/omarchy/issues/14334",
+     "state": "OPEN",
+     "components": [
+      "multi-monitor"
+     ],
+     "createdAt": "2026-10-05T19:36:05Z"
+    },
+    {
+     "number": 13342,
+     "title": "Bluetooth does not retain OFF setting between reboots",
+     "url": "https://github.com/omacom/omarchy/issues/13342",
+     "state": "OPEN",
+     "components": [
+      "bluetooth"
+     ],
+     "createdAt": "2026-09-26T17:16:25Z"
+    },
+    {
+     "number": 10862,
+     "title": "Idle screensaver/lock triggers during windowed Firefox video playback",
+     "url": "https://github.com/omacom/omarchy/issues/10862",
+     "state": "CLOSED",
+     "components": [
+      "amd-gpu",
+      "touchpad-input"
+     ],
+     "createdAt": "2026-09-08T19:57:41Z"
+    },
+    {
+     "number": 7483,
+     "title": "ELAN 04f3:0c4b fingerprint reader never matches under stock libfprint (ThinkPad E14/E15 Gen 3/4) — works with libfprint-tod instead",
+     "url": "https://github.com/omacom/omarchy/issues/7483",
+     "state": "OPEN",
+     "components": [
+      "fingerprint"
+     ],
+     "createdAt": "2026-08-19T11:18:12Z"
+    },
+    {
+     "number": 7209,
+     "title": "Laptop display stays dark after disconnecting from External Display",
+     "url": "https://github.com/omacom/omarchy/issues/7209",
+     "state": "CLOSED",
+     "components": [
+      "multi-monitor"
+     ],
+     "createdAt": "2026-08-17T01:27:25Z"
+    },
+    {
+     "number": 6169,
+     "title": "Kernel/limine update leaves boot broken until manual `limine-mkinitcpio` rerun — encrypt hook \"device not found\"; suspicious duplicate signing hash across different kernel versions",
+     "url": "https://github.com/omacom/omarchy/issues/6169",
+     "state": "OPEN",
+     "components": [
+      "boot-limine"
+     ],
+     "createdAt": "2026-07-05T14:55:09Z"
+    },
+    {
+     "number": 3841,
+     "title": "external DP-1 present in hyprctl monitors, no wallpaper/bar showing on it",
+     "url": "https://github.com/omacom/omarchy/issues/3841",
+     "state": "CLOSED",
+     "components": [
+      "multi-monitor",
+      "boot-limine",
+      "thunderbolt-dock"
+     ],
+     "createdAt": "2025-12-11T07:39:58Z"
+    },
+    {
+     "number": 3205,
+     "title": "Updating the system when there is not enouth space on the disc causes system to completely break beyond the point of detail",
+     "url": "https://github.com/omacom/omarchy/issues/3205",
+     "state": "CLOSED",
+     "components": [],
+     "createdAt": "2025-11-06T08:21:24Z"
+    },
+    {
+     "number": 2030,
+     "title": "Barve causes vm to go into \"pause loop\" when instaling brave browser thruth aur on omarchy 3.0.1",
+     "url": "https://github.com/omacom/omarchy/issues/2030",
+     "state": "CLOSED",
+     "components": [
+      "vm"
+     ],
+     "createdAt": "2025-09-28T10:16:30Z"
+    }
+   ],
+   "issuesTruncated": false,
+   "quirkScripts": [],
+   "dmiHints": [],
+   "legacyPrototype": {
+    "id": "thinkpad-e14-g7",
+    "name": "ThinkPad E14 Gen 7",
+    "brand": "Lenovo",
+    "rating": "bronze",
+    "summary": "3.7 update reports of broken sound/mic/camera. Snapshot rollback, then file an issue.",
+    "type": "laptop",
+    "tags": "thinkpad e14 gen7",
+    "wifi": "works",
+    "audio": "workaround",
+    "webcam": "workaround",
+    "fingerprint": "unknown",
+    "gpu": "works",
+    "suspend": "works",
+    "href": "thinkpad.html#thinkpad-e14-g7"
+   },
+   "legacyPrototypeSource": "legacy-prototype-unverified"
+  },
+  {
    "key": "razer-blade",
    "vendor": "Razer",
    "model": "Razer Blade",
@@ -23365,243 +23831,6 @@
    "dmiHints": []
   },
   {
-   "key": "lenovo-thinkpad-e14",
-   "vendor": "Lenovo",
-   "model": "ThinkPad E14",
-   "aliases": [
-    "ThinkPad E14",
-    "ThinkPad E14 Gen 2",
-    "ThinkPad E14 Gen 4",
-    "ThinkPad E14 Gen 5",
-    "ThinkPad E14 Gen 6",
-    "ThinkPad E14 Gen 7",
-    "Thinkpad E14 Gen 4",
-    "Thinkpad E14 Gen 7",
-    "Thinkpad E14 Gen2",
-    "Thinkpad E14 Gen3",
-    "Thinkpad E14 gen 3",
-    "thinkpad e14 gen3"
-   ],
-   "variants": [
-    "Gen 2",
-    "Gen 3",
-    "Gen 4",
-    "Gen 5",
-    "Gen 6",
-    "Gen 7"
-   ],
-   "counts": {
-    "issues": 13,
-    "open": 6,
-    "closed": 7,
-    "discussions": 2
-   },
-   "components": [
-    {
-     "key": "multi-monitor",
-     "issues": 4
-    },
-    {
-     "key": "boot-limine",
-     "issues": 3
-    },
-    {
-     "key": "amd-gpu",
-     "issues": 3
-    },
-    {
-     "key": "bluetooth",
-     "issues": 2
-    },
-    {
-     "key": "battery-power",
-     "issues": 2
-    },
-    {
-     "key": "vm",
-     "issues": 1
-    },
-    {
-     "key": "thunderbolt-dock",
-     "issues": 1
-    },
-    {
-     "key": "fingerprint",
-     "issues": 1
-    },
-    {
-     "key": "touchpad-input",
-     "issues": 1
-    },
-    {
-     "key": "intel-gpu",
-     "issues": 1
-    },
-    {
-     "key": "hybrid-gpu",
-     "issues": 1
-    }
-   ],
-   "issues": [
-    {
-     "number": 22245,
-     "title": "Windows glitch when they are resized",
-     "url": "https://github.com/omacom/omarchy/issues/22245",
-     "state": "CLOSED",
-     "components": [
-      "amd-gpu"
-     ],
-     "createdAt": "2026-12-07T11:55:57Z"
-    },
-    {
-     "number": 18396,
-     "title": "Menu extension override blanks stock fields it doesn't set (icon, label, aliases, provider)",
-     "url": "https://github.com/omacom/omarchy/issues/18396",
-     "state": "CLOSED",
-     "components": [
-      "intel-gpu",
-      "hybrid-gpu"
-     ],
-     "createdAt": "2026-11-10T20:09:26Z"
-    },
-    {
-     "number": 16501,
-     "title": "Bluetooth panel: turning Bluetooth off on a ThinkPad removes the adapter, and the panel can't turn it back on",
-     "url": "https://github.com/omacom/omarchy/issues/16501",
-     "state": "OPEN",
-     "components": [
-      "amd-gpu",
-      "multi-monitor",
-      "bluetooth",
-      "battery-power"
-     ],
-     "createdAt": "2026-10-24T16:23:43Z"
-    },
-    {
-     "number": 15674,
-     "title": "ThinkPad E14 Gen 2: Raydium touchscreen (RAYD0001) dead — raydium_ts drops every packet with \"invalid packet crc … vs 0x00\"",
-     "url": "https://github.com/omacom/omarchy/issues/15674",
-     "state": "OPEN",
-     "components": [
-      "boot-limine",
-      "battery-power"
-     ],
-     "createdAt": "2026-10-16T20:18:07Z"
-    },
-    {
-     "number": 14334,
-     "title": "Status bar is drawn over the screensaver since it moved to a special workspace (#3284)",
-     "url": "https://github.com/omacom/omarchy/issues/14334",
-     "state": "OPEN",
-     "components": [
-      "multi-monitor"
-     ],
-     "createdAt": "2026-10-05T19:36:05Z"
-    },
-    {
-     "number": 13342,
-     "title": "Bluetooth does not retain OFF setting between reboots",
-     "url": "https://github.com/omacom/omarchy/issues/13342",
-     "state": "OPEN",
-     "components": [
-      "bluetooth"
-     ],
-     "createdAt": "2026-09-26T17:16:25Z"
-    },
-    {
-     "number": 10862,
-     "title": "Idle screensaver/lock triggers during windowed Firefox video playback",
-     "url": "https://github.com/omacom/omarchy/issues/10862",
-     "state": "CLOSED",
-     "components": [
-      "amd-gpu",
-      "touchpad-input"
-     ],
-     "createdAt": "2026-09-08T19:57:41Z"
-    },
-    {
-     "number": 7483,
-     "title": "ELAN 04f3:0c4b fingerprint reader never matches under stock libfprint (ThinkPad E14/E15 Gen 3/4) — works with libfprint-tod instead",
-     "url": "https://github.com/omacom/omarchy/issues/7483",
-     "state": "OPEN",
-     "components": [
-      "fingerprint"
-     ],
-     "createdAt": "2026-08-19T11:18:12Z"
-    },
-    {
-     "number": 7209,
-     "title": "Laptop display stays dark after disconnecting from External Display",
-     "url": "https://github.com/omacom/omarchy/issues/7209",
-     "state": "CLOSED",
-     "components": [
-      "multi-monitor"
-     ],
-     "createdAt": "2026-08-17T01:27:25Z"
-    },
-    {
-     "number": 6169,
-     "title": "Kernel/limine update leaves boot broken until manual `limine-mkinitcpio` rerun — encrypt hook \"device not found\"; suspicious duplicate signing hash across different kernel versions",
-     "url": "https://github.com/omacom/omarchy/issues/6169",
-     "state": "OPEN",
-     "components": [
-      "boot-limine"
-     ],
-     "createdAt": "2026-07-05T14:55:09Z"
-    },
-    {
-     "number": 3841,
-     "title": "external DP-1 present in hyprctl monitors, no wallpaper/bar showing on it",
-     "url": "https://github.com/omacom/omarchy/issues/3841",
-     "state": "CLOSED",
-     "components": [
-      "multi-monitor",
-      "boot-limine",
-      "thunderbolt-dock"
-     ],
-     "createdAt": "2025-12-11T07:39:58Z"
-    },
-    {
-     "number": 3205,
-     "title": "Updating the system when there is not enouth space on the disc causes system to completely break beyond the point of detail",
-     "url": "https://github.com/omacom/omarchy/issues/3205",
-     "state": "CLOSED",
-     "components": [],
-     "createdAt": "2025-11-06T08:21:24Z"
-    },
-    {
-     "number": 2030,
-     "title": "Barve causes vm to go into \"pause loop\" when instaling brave browser thruth aur on omarchy 3.0.1",
-     "url": "https://github.com/omacom/omarchy/issues/2030",
-     "state": "CLOSED",
-     "components": [
-      "vm"
-     ],
-     "createdAt": "2025-09-28T10:16:30Z"
-    }
-   ],
-   "issuesTruncated": false,
-   "quirkScripts": [],
-   "dmiHints": [],
-   "legacyPrototype": {
-    "id": "thinkpad-e14-g7",
-    "name": "ThinkPad E14 Gen 7",
-    "brand": "Lenovo",
-    "rating": "bronze",
-    "summary": "3.7 update reports of broken sound/mic/camera. Snapshot rollback, then file an issue.",
-    "type": "laptop",
-    "tags": "thinkpad e14 gen7",
-    "wifi": "works",
-    "audio": "workaround",
-    "webcam": "workaround",
-    "fingerprint": "unknown",
-    "gpu": "works",
-    "suspend": "works",
-    "href": "thinkpad.html#thinkpad-e14-g7"
-   },
-   "legacyPrototypeSource": "legacy-prototype-unverified"
-  },
-  {
    "key": "lenovo-thinkpad-t480s",
    "vendor": "Lenovo",
    "model": "ThinkPad T480S",
@@ -23819,6 +24048,449 @@
    "dmiHints": []
   },
   {
+   "key": "samsung-galaxy-book",
+   "vendor": "Samsung",
+   "model": "Samsung Galaxy Book",
+   "aliases": [
+    "Galaxy Book4",
+    "Galaxy Book6",
+    "Samsung Galaxy Book",
+    "Samsung Galaxy Book 2",
+    "Samsung Galaxy Book3",
+    "Samsung Galaxy Book4",
+    "Samsung Galaxy Book6",
+    "galaxybook"
+   ],
+   "variants": [
+    "2",
+    "3",
+    "4",
+    "6"
+   ],
+   "counts": {
+    "issues": 12,
+    "open": 8,
+    "closed": 4,
+    "discussions": 4
+   },
+   "components": [
+    {
+     "key": "boot-limine",
+     "issues": 6
+    },
+    {
+     "key": "intel-gpu",
+     "issues": 6
+    },
+    {
+     "key": "multi-monitor",
+     "issues": 4
+    },
+    {
+     "key": "battery-power",
+     "issues": 4
+    },
+    {
+     "key": "fingerprint",
+     "issues": 3
+    },
+    {
+     "key": "touchpad-input",
+     "issues": 2
+    },
+    {
+     "key": "suspend-sleep",
+     "issues": 2
+    },
+    {
+     "key": "webcam",
+     "issues": 2
+    },
+    {
+     "key": "thunderbolt-dock",
+     "issues": 2
+    },
+    {
+     "key": "amd-gpu",
+     "issues": 1
+    },
+    {
+     "key": "hybrid-gpu",
+     "issues": 1
+    },
+    {
+     "key": "storage-nvme",
+     "issues": 1
+    }
+   ],
+   "issues": [
+    {
+     "number": 22619,
+     "title": "Galaxy Book6 Pro (NP944XJG, SAMB430): keyboard backlight dead after hibernate until samsung_galaxybook is reloaded — linux-omarchy 7.3.6 lacks the upstream resume fix",
+     "url": "https://github.com/omacom/omarchy/issues/22619",
+     "state": "OPEN",
+     "components": [
+      "suspend-sleep",
+      "boot-limine",
+      "touchpad-input",
+      "battery-power"
+     ],
+     "createdAt": "2026-12-09T16:29:26Z"
+    },
+    {
+     "number": 22545,
+     "title": "Stock Hackerman 3840x2720 video wallpaper loop keeps Intel Iris Xe at 850–1000 MHz and overheats CPU at idle",
+     "url": "https://github.com/omacom/omarchy/issues/22545",
+     "state": "OPEN",
+     "components": [
+      "intel-gpu",
+      "hybrid-gpu",
+      "multi-monitor",
+      "boot-limine",
+      "battery-power",
+      "thunderbolt-dock",
+      "storage-nvme"
+     ],
+     "createdAt": "2026-12-09T02:35:37Z"
+    },
+    {
+     "number": 21569,
+     "title": "Galaxy Book4 Pro 360: Egis 1c7a:05a1 fingerprint enrollment is lost on first verification",
+     "url": "https://github.com/omacom/omarchy/issues/21569",
+     "state": "OPEN",
+     "components": [
+      "intel-gpu",
+      "fingerprint",
+      "battery-power"
+     ],
+     "createdAt": "2026-12-03T23:22:05Z"
+    },
+    {
+     "number": 20996,
+     "title": "Fullscreen toggle briefly blanks the internal panel on Intel Iris Xe (fullscreen-only VRR from #20584)",
+     "url": "https://github.com/omacom/omarchy/issues/20996",
+     "state": "CLOSED",
+     "components": [
+      "intel-gpu",
+      "multi-monitor"
+     ],
+     "createdAt": "2026-11-30T23:02:56Z"
+    },
+    {
+     "number": 16997,
+     "title": "Shell: the full-screen bar window and per-switch re-renders make every change a full-screen repaint",
+     "url": "https://github.com/omacom/omarchy/issues/16997",
+     "state": "OPEN",
+     "components": [
+      "multi-monitor",
+      "thunderbolt-dock"
+     ],
+     "createdAt": "2026-10-29T14:42:52Z"
+    },
+    {
+     "number": 15620,
+     "title": "IPU7 camera: ov08x40 never gets a /dev/v4l-subdev node on Dell Pro Precision 7 16 (phantom OVTI08F4:01 blocks ISYS notifier)",
+     "url": "https://github.com/omacom/omarchy/issues/15620",
+     "state": "OPEN",
+     "components": [
+      "boot-limine",
+      "webcam"
+     ],
+     "createdAt": "2026-10-16T08:19:03Z"
+    },
+    {
+     "number": 12351,
+     "title": "Galaxy Book6 Pro (NP960XJG): fingerprint reader 1c7a:05d5 (ETU906Axx-E) missing from libfprint-git egismoc table",
+     "url": "https://github.com/omacom/omarchy/issues/12351",
+     "state": "OPEN",
+     "components": [
+      "fingerprint",
+      "battery-power"
+     ],
+     "createdAt": "2026-09-18T01:49:43Z"
+    },
+    {
+     "number": 12347,
+     "title": "Galaxy Book6 Pro (NP960XJG): IPU7 webcam is SSLC2000/SC200PC, intel-ipu7-camera assumes OV08X40",
+     "url": "https://github.com/omacom/omarchy/issues/12347",
+     "state": "OPEN",
+     "components": [
+      "intel-gpu",
+      "suspend-sleep",
+      "boot-limine",
+      "webcam"
+     ],
+     "createdAt": "2026-09-18T01:20:53Z"
+    },
+    {
+     "number": 11384,
+     "title": "omarchy-hw-fingerprint false negative: FocalTech readers (2808:*) report as \"no sensor\"",
+     "url": "https://github.com/omacom/omarchy/issues/11384",
+     "state": "CLOSED",
+     "components": [
+      "amd-gpu",
+      "fingerprint",
+      "touchpad-input"
+     ],
+     "createdAt": "2026-09-11T23:00:36Z"
+    },
+    {
+     "number": 7021,
+     "title": "GDK_SCALE=2 + force_zero_scaling overflows XWayland/Java windows on auto-scaled 1080p",
+     "url": "https://github.com/omacom/omarchy/issues/7021",
+     "state": "OPEN",
+     "components": [
+      "intel-gpu",
+      "multi-monitor"
+     ],
+     "createdAt": "2026-08-15T19:29:52Z"
+    },
+    {
+     "number": 5333,
+     "title": "Brightness Issue",
+     "url": "https://github.com/omacom/omarchy/issues/5333",
+     "state": "CLOSED",
+     "components": [
+      "intel-gpu",
+      "boot-limine"
+     ],
+     "createdAt": "2026-04-17T04:26:16Z"
+    },
+    {
+     "number": 4063,
+     "title": "ISOs are broken",
+     "url": "https://github.com/omacom/omarchy/issues/4063",
+     "state": "CLOSED",
+     "components": [
+      "boot-limine"
+     ],
+     "createdAt": "2026-01-03T00:13:05Z"
+    }
+   ],
+   "issuesTruncated": false,
+   "quirkScripts": [],
+   "dmiHints": []
+  },
+  {
+   "key": "apple-macbookair7-2",
+   "vendor": "Apple",
+   "model": "MacBookAir7,2",
+   "aliases": [
+    "MacBook Air 7,2",
+    "MacBookAir7,2",
+    "Macbook Air 7,2",
+    "Macbook air 7,2",
+    "macbook air 7,2"
+   ],
+   "variants": [],
+   "counts": {
+    "issues": 11,
+    "open": 7,
+    "closed": 4,
+    "discussions": 1
+   },
+   "components": [
+    {
+     "key": "boot-limine",
+     "issues": 4
+    },
+    {
+     "key": "wifi",
+     "issues": 3
+    },
+    {
+     "key": "intel-gpu",
+     "issues": 2
+    },
+    {
+     "key": "multi-monitor",
+     "issues": 2
+    },
+    {
+     "key": "suspend-sleep",
+     "issues": 1
+    },
+    {
+     "key": "audio",
+     "issues": 1
+    },
+    {
+     "key": "webcam",
+     "issues": 1
+    },
+    {
+     "key": "battery-power",
+     "issues": 1
+    },
+    {
+     "key": "printer",
+     "issues": 1
+    },
+    {
+     "key": "touchpad-input",
+     "issues": 1
+    }
+   ],
+   "issues": [
+    {
+     "number": 22526,
+     "title": "Lock screen: password field loses keyboard focus permanently after a failed password attempt",
+     "url": "https://github.com/omacom/omarchy/issues/22526",
+     "state": "OPEN",
+     "components": [
+      "multi-monitor",
+      "boot-limine",
+      "touchpad-input"
+     ],
+     "createdAt": "2026-12-08T22:40:10Z"
+    },
+    {
+     "number": 21671,
+     "title": "Intel Macbook Air 2015-2017 - Broadcom BCM4360 Wi-Fi not working due to incorrect driver binding",
+     "url": "https://github.com/omacom/omarchy/issues/21671",
+     "state": "CLOSED",
+     "components": [
+      "wifi"
+     ],
+     "createdAt": "2026-12-04T16:13:46Z"
+    },
+    {
+     "number": 21584,
+     "title": "facetimehd-firmware-fetcher never succeeds on networks where `updates.cdn-apple.com` is TLS-reset (mainland China) — verified workaround via `swcdn.apple.com`, and a fallback-source proposal",
+     "url": "https://github.com/omacom/omarchy/issues/21584",
+     "state": "OPEN",
+     "components": [
+      "boot-limine"
+     ],
+     "createdAt": "2026-12-04T03:13:08Z"
+    },
+    {
+     "number": 18015,
+     "title": "Login background intro never plays on slow machines: omarchy-theme-bg-boot-intro gives up after 5 s while owed is still blocked on the shell handoff",
+     "url": "https://github.com/omacom/omarchy/issues/18015",
+     "state": "OPEN",
+     "components": [
+      "boot-limine"
+     ],
+     "createdAt": "2026-11-07T12:37:05Z"
+    },
+    {
+     "number": 15821,
+     "title": "Post-update CPU thrash: hidden-entries.sh respawn loop via DesktopEntries.applications valuesChanged (quickshell 0.3.2.r7 + omarchy 4.0.5)",
+     "url": "https://github.com/omacom/omarchy/issues/15821",
+     "state": "OPEN",
+     "components": [
+      "battery-power",
+      "printer"
+     ],
+     "createdAt": "2026-10-18T10:15:41Z"
+    },
+    {
+     "number": 12331,
+     "title": "Macbook Air 7,2 2015/2017  Webcam driver doesn't load on install",
+     "url": "https://github.com/omacom/omarchy/issues/12331",
+     "state": "CLOSED",
+     "components": [
+      "webcam"
+     ],
+     "createdAt": "2026-09-17T22:15:02Z"
+    },
+    {
+     "number": 12217,
+     "title": "MacBookPro12,1 (2015): CS4208 woofers silent; Air pin map + ACP 4.0 dead analog",
+     "url": "https://github.com/omacom/omarchy/issues/12217",
+     "state": "OPEN",
+     "components": [
+      "audio"
+     ],
+     "createdAt": "2026-09-17T04:00:43Z"
+    },
+    {
+     "number": 10928,
+     "title": "Cloned menu plugin (menu+bar-widget kinds) loses appLibrary after plugin rescan, Apps list goes empty",
+     "url": "https://github.com/omacom/omarchy/issues/10928",
+     "state": "CLOSED",
+     "components": [
+      "intel-gpu"
+     ],
+     "createdAt": "2026-09-09T02:47:11Z"
+    },
+    {
+     "number": 10835,
+     "title": "Macbook air 7,2 early 2015 still no go on built in wifi",
+     "url": "https://github.com/omacom/omarchy/issues/10835",
+     "state": "CLOSED",
+     "components": [
+      "wifi"
+     ],
+     "createdAt": "2026-09-08T16:35:10Z"
+    },
+    {
+     "number": 9386,
+     "title": "Kernel 7.2 update leaves BCM4360 Macs offline: wl module missing and DKMS fails to build",
+     "url": "https://github.com/omacom/omarchy/issues/9386",
+     "state": "OPEN",
+     "components": [
+      "wifi",
+      "boot-limine"
+     ],
+     "createdAt": "2026-08-31T15:22:40Z"
+    },
+    {
+     "number": 7416,
+     "title": "Lock screen wallpaper doesn't reload after suspend/resume, leaving bare password input",
+     "url": "https://github.com/omacom/omarchy/issues/7416",
+     "state": "OPEN",
+     "components": [
+      "intel-gpu",
+      "suspend-sleep",
+      "multi-monitor"
+     ],
+     "createdAt": "2026-08-18T18:55:37Z"
+    }
+   ],
+   "issuesTruncated": false,
+   "quirkScripts": [
+    {
+     "name": "omarchy-hw-display",
+     "path": "bin/omarchy-hw-display",
+     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/bin/omarchy-hw-display",
+     "summary": "Print the most likely display backlight device."
+    },
+    {
+     "name": "fix-brcmfmac-supplicant.sh",
+     "path": "install/hardware/apple/fix-brcmfmac-supplicant.sh",
+     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/hardware/apple/fix-brcmfmac-supplicant.sh",
+     "summary": "handshake itself. On these parts that offload fails against an access point in"
+    },
+    {
+     "name": "fix-spi-keyboard.sh",
+     "path": "install/hardware/apple/fix-spi-keyboard.sh",
+     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/hardware/apple/fix-spi-keyboard.sh",
+     "summary": ""
+    },
+    {
+     "name": "fix-suspend-nvme.sh",
+     "path": "install/hardware/apple/fix-suspend-nvme.sh",
+     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/hardware/apple/fix-suspend-nvme.sh",
+     "summary": "This prevents NVMe drives from failing to wake from sleep properly"
+    },
+    {
+     "name": "fix-t2.sh",
+     "path": "install/hardware/apple/fix-t2.sh",
+     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/hardware/apple/fix-t2.sh",
+     "summary": "Vendor: 106b (Apple), Device IDs: 1801 or 1802 (T2 Security Chip)"
+    },
+    {
+     "name": "fix-fkeys.sh",
+     "path": "install/hardware/fix-fkeys.sh",
+     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/hardware/fix-fkeys.sh",
+     "summary": ""
+    }
+   ],
+   "dmiHints": []
+  },
+  {
    "key": "hp-spectre",
    "vendor": "HP",
    "model": "HP Spectre",
@@ -24031,6 +24703,229 @@
    "dmiHints": []
   },
   {
+   "key": "lenovo-thinkpad-p1",
+   "vendor": "Lenovo",
+   "model": "ThinkPad P1",
+   "aliases": [
+    "ThinkPad P1 Gen 2",
+    "ThinkPad P1 Gen 3",
+    "ThinkPad P1 Gen 5",
+    "ThinkPad P1 Gen 6",
+    "ThinkPad P1 Gen 7",
+    "ThinkPad P1 Gen 8",
+    "Thinkpad P1",
+    "thinkpad P1"
+   ],
+   "variants": [
+    "Gen 2",
+    "Gen 3",
+    "Gen 5",
+    "Gen 6",
+    "Gen 7",
+    "Gen 8"
+   ],
+   "counts": {
+    "issues": 11,
+    "open": 5,
+    "closed": 6,
+    "discussions": 0
+   },
+   "components": [
+    {
+     "key": "nvidia",
+     "issues": 8
+    },
+    {
+     "key": "multi-monitor",
+     "issues": 7
+    },
+    {
+     "key": "intel-gpu",
+     "issues": 6
+    },
+    {
+     "key": "hybrid-gpu",
+     "issues": 5
+    },
+    {
+     "key": "boot-limine",
+     "issues": 5
+    },
+    {
+     "key": "suspend-sleep",
+     "issues": 4
+    },
+    {
+     "key": "bluetooth",
+     "issues": 3
+    },
+    {
+     "key": "battery-power",
+     "issues": 2
+    },
+    {
+     "key": "touchpad-input",
+     "issues": 2
+    },
+    {
+     "key": "thunderbolt-dock",
+     "issues": 2
+    },
+    {
+     "key": "fingerprint",
+     "issues": 1
+    }
+   ],
+   "issues": [
+    {
+     "number": 22558,
+     "title": "linux-omarchy 7.3.6-11: no signal on HDMI output of Lenovo Thunderbolt 5 Smart Dock 7500 (Intel Arc 140T, i915 \"DPRX Max loop count reached\"), works on 7.2.15",
+     "url": "https://github.com/omacom/omarchy/issues/22558",
+     "state": "OPEN",
+     "components": [
+      "nvidia",
+      "intel-gpu",
+      "multi-monitor",
+      "boot-limine",
+      "thunderbolt-dock"
+     ],
+     "createdAt": "2026-12-09T06:30:42Z"
+    },
+    {
+     "number": 21347,
+     "title": "Secure Boot lockdown in linux-omarchy 1:7.3.6-8 blocks nvidia-open-dkms on machines 1793685083 skipped for having a second kernel",
+     "url": "https://github.com/omacom/omarchy/issues/21347",
+     "state": "CLOSED",
+     "components": [
+      "nvidia",
+      "intel-gpu",
+      "hybrid-gpu",
+      "multi-monitor",
+      "boot-limine"
+     ],
+     "createdAt": "2026-12-02T15:57:37Z"
+    },
+    {
+     "number": 16763,
+     "title": "Hibernation resume consistently fails with -EIO (\"Failed to load image, recovering.\") on ThinkPad P1 Gen 8 (21Q8)",
+     "url": "https://github.com/omacom/omarchy/issues/16763",
+     "state": "CLOSED",
+     "components": [
+      "nvidia",
+      "intel-gpu",
+      "hybrid-gpu",
+      "suspend-sleep",
+      "boot-limine",
+      "battery-power"
+     ],
+     "createdAt": "2026-10-27T07:26:36Z"
+    },
+    {
+     "number": 14238,
+     "title": "Resume from suspend with lid closed on Thunderbolt Studio Displays: ~1 min unresponsive wake, session restart, second display wedged at mode 0x0",
+     "url": "https://github.com/omacom/omarchy/issues/14238",
+     "state": "OPEN",
+     "components": [
+      "nvidia",
+      "intel-gpu",
+      "hybrid-gpu",
+      "suspend-sleep",
+      "multi-monitor",
+      "boot-limine",
+      "touchpad-input",
+      "thunderbolt-dock"
+     ],
+     "createdAt": "2026-10-04T13:06:25Z"
+    },
+    {
+     "number": 14067,
+     "title": "Lock screen ignores keyboard after lid close/resume until clicked",
+     "url": "https://github.com/omacom/omarchy/issues/14067",
+     "state": "OPEN",
+     "components": [
+      "nvidia",
+      "hybrid-gpu",
+      "suspend-sleep",
+      "multi-monitor",
+      "bluetooth",
+      "touchpad-input"
+     ],
+     "createdAt": "2026-10-02T17:14:20Z"
+    },
+    {
+     "number": 13153,
+     "title": "Chrome/Teams critical notifications never expire",
+     "url": "https://github.com/omacom/omarchy/issues/13153",
+     "state": "OPEN",
+     "components": [
+      "nvidia",
+      "intel-gpu"
+     ],
+     "createdAt": "2026-09-24T14:33:48Z"
+    },
+    {
+     "number": 9518,
+     "title": "Bluetooth panel cannot re-enable an rfkill-blocked adapter",
+     "url": "https://github.com/omacom/omarchy/issues/9518",
+     "state": "CLOSED",
+     "components": [
+      "multi-monitor",
+      "bluetooth",
+      "battery-power"
+     ],
+     "createdAt": "2026-09-01T00:52:00Z"
+    },
+    {
+     "number": 9517,
+     "title": "Bluetooth panel cannot re-enable an rfkill-blocked adapter",
+     "url": "https://github.com/omacom/omarchy/issues/9517",
+     "state": "CLOSED",
+     "components": [
+      "multi-monitor",
+      "bluetooth",
+      "fingerprint"
+     ],
+     "createdAt": "2026-09-01T00:51:30Z"
+    },
+    {
+     "number": 5695,
+     "title": "Black image on resume from suspend (sometimes ~60s freeze) after 3.7 kernel bump to 7.0",
+     "url": "https://github.com/omacom/omarchy/issues/5695",
+     "state": "OPEN",
+     "components": [
+      "nvidia",
+      "intel-gpu",
+      "hybrid-gpu",
+      "suspend-sleep",
+      "multi-monitor",
+      "boot-limine"
+     ],
+     "createdAt": "2026-05-09T16:11:31Z"
+    },
+    {
+     "number": 4385,
+     "title": "Different Nvidia drivers for Pascal/older GPUs",
+     "url": "https://github.com/omacom/omarchy/issues/4385",
+     "state": "CLOSED",
+     "components": [
+      "nvidia"
+     ],
+     "createdAt": "2026-01-29T13:38:12Z"
+    },
+    {
+     "number": 762,
+     "title": "install.sh Timing Out (TLS Timeout) at Arming ConditionNeedsUpdate",
+     "url": "https://github.com/omacom/omarchy/issues/762",
+     "state": "CLOSED",
+     "components": [],
+     "createdAt": "2025-08-14T03:30:02Z"
+    }
+   ],
+   "issuesTruncated": false,
+   "quirkScripts": [],
+   "dmiHints": []
+  },
+  {
    "key": "lenovo-thinkpad-t14s",
    "vendor": "Lenovo",
    "model": "ThinkPad T14S",
@@ -24228,209 +25123,6 @@
    ],
    "issuesTruncated": false,
    "quirkScripts": [],
-   "dmiHints": []
-  },
-  {
-   "key": "apple-macbookair7-2",
-   "vendor": "Apple",
-   "model": "MacBookAir7,2",
-   "aliases": [
-    "MacBook Air 7,2",
-    "MacBookAir7,2",
-    "Macbook Air 7,2",
-    "Macbook air 7,2",
-    "macbook air 7,2"
-   ],
-   "variants": [],
-   "counts": {
-    "issues": 10,
-    "open": 6,
-    "closed": 4,
-    "discussions": 1
-   },
-   "components": [
-    {
-     "key": "wifi",
-     "issues": 3
-    },
-    {
-     "key": "boot-limine",
-     "issues": 3
-    },
-    {
-     "key": "intel-gpu",
-     "issues": 2
-    },
-    {
-     "key": "suspend-sleep",
-     "issues": 1
-    },
-    {
-     "key": "multi-monitor",
-     "issues": 1
-    },
-    {
-     "key": "audio",
-     "issues": 1
-    },
-    {
-     "key": "webcam",
-     "issues": 1
-    },
-    {
-     "key": "battery-power",
-     "issues": 1
-    },
-    {
-     "key": "printer",
-     "issues": 1
-    }
-   ],
-   "issues": [
-    {
-     "number": 21671,
-     "title": "Intel Macbook Air 2015-2017 - Broadcom BCM4360 Wi-Fi not working due to incorrect driver binding",
-     "url": "https://github.com/omacom/omarchy/issues/21671",
-     "state": "CLOSED",
-     "components": [
-      "wifi"
-     ],
-     "createdAt": "2026-12-04T16:13:46Z"
-    },
-    {
-     "number": 21584,
-     "title": "facetimehd-firmware-fetcher never succeeds on networks where `updates.cdn-apple.com` is TLS-reset (mainland China) — verified workaround via `swcdn.apple.com`, and a fallback-source proposal",
-     "url": "https://github.com/omacom/omarchy/issues/21584",
-     "state": "OPEN",
-     "components": [
-      "boot-limine"
-     ],
-     "createdAt": "2026-12-04T03:13:08Z"
-    },
-    {
-     "number": 18015,
-     "title": "Login background intro never plays on slow machines: omarchy-theme-bg-boot-intro gives up after 5 s while owed is still blocked on the shell handoff",
-     "url": "https://github.com/omacom/omarchy/issues/18015",
-     "state": "OPEN",
-     "components": [
-      "boot-limine"
-     ],
-     "createdAt": "2026-11-07T12:37:05Z"
-    },
-    {
-     "number": 15821,
-     "title": "Post-update CPU thrash: hidden-entries.sh respawn loop via DesktopEntries.applications valuesChanged (quickshell 0.3.2.r7 + omarchy 4.0.5)",
-     "url": "https://github.com/omacom/omarchy/issues/15821",
-     "state": "OPEN",
-     "components": [
-      "battery-power",
-      "printer"
-     ],
-     "createdAt": "2026-10-18T10:15:41Z"
-    },
-    {
-     "number": 12331,
-     "title": "Macbook Air 7,2 2015/2017  Webcam driver doesn't load on install",
-     "url": "https://github.com/omacom/omarchy/issues/12331",
-     "state": "CLOSED",
-     "components": [
-      "webcam"
-     ],
-     "createdAt": "2026-09-17T22:15:02Z"
-    },
-    {
-     "number": 12217,
-     "title": "MacBookPro12,1 (2015): CS4208 woofers silent; Air pin map + ACP 4.0 dead analog",
-     "url": "https://github.com/omacom/omarchy/issues/12217",
-     "state": "OPEN",
-     "components": [
-      "audio"
-     ],
-     "createdAt": "2026-09-17T04:00:43Z"
-    },
-    {
-     "number": 10928,
-     "title": "Cloned menu plugin (menu+bar-widget kinds) loses appLibrary after plugin rescan, Apps list goes empty",
-     "url": "https://github.com/omacom/omarchy/issues/10928",
-     "state": "CLOSED",
-     "components": [
-      "intel-gpu"
-     ],
-     "createdAt": "2026-09-09T02:47:11Z"
-    },
-    {
-     "number": 10835,
-     "title": "Macbook air 7,2 early 2015 still no go on built in wifi",
-     "url": "https://github.com/omacom/omarchy/issues/10835",
-     "state": "CLOSED",
-     "components": [
-      "wifi"
-     ],
-     "createdAt": "2026-09-08T16:35:10Z"
-    },
-    {
-     "number": 9386,
-     "title": "Kernel 7.2 update leaves BCM4360 Macs offline: wl module missing and DKMS fails to build",
-     "url": "https://github.com/omacom/omarchy/issues/9386",
-     "state": "OPEN",
-     "components": [
-      "wifi",
-      "boot-limine"
-     ],
-     "createdAt": "2026-08-31T15:22:40Z"
-    },
-    {
-     "number": 7416,
-     "title": "Lock screen wallpaper doesn't reload after suspend/resume, leaving bare password input",
-     "url": "https://github.com/omacom/omarchy/issues/7416",
-     "state": "OPEN",
-     "components": [
-      "intel-gpu",
-      "suspend-sleep",
-      "multi-monitor"
-     ],
-     "createdAt": "2026-08-18T18:55:37Z"
-    }
-   ],
-   "issuesTruncated": false,
-   "quirkScripts": [
-    {
-     "name": "omarchy-hw-display",
-     "path": "bin/omarchy-hw-display",
-     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/bin/omarchy-hw-display",
-     "summary": "Print the most likely display backlight device."
-    },
-    {
-     "name": "fix-brcmfmac-supplicant.sh",
-     "path": "install/hardware/apple/fix-brcmfmac-supplicant.sh",
-     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/hardware/apple/fix-brcmfmac-supplicant.sh",
-     "summary": "handshake itself. On these parts that offload fails against an access point in"
-    },
-    {
-     "name": "fix-spi-keyboard.sh",
-     "path": "install/hardware/apple/fix-spi-keyboard.sh",
-     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/hardware/apple/fix-spi-keyboard.sh",
-     "summary": ""
-    },
-    {
-     "name": "fix-suspend-nvme.sh",
-     "path": "install/hardware/apple/fix-suspend-nvme.sh",
-     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/hardware/apple/fix-suspend-nvme.sh",
-     "summary": "This prevents NVMe drives from failing to wake from sleep properly"
-    },
-    {
-     "name": "fix-t2.sh",
-     "path": "install/hardware/apple/fix-t2.sh",
-     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/hardware/apple/fix-t2.sh",
-     "summary": "Vendor: 106b (Apple), Device IDs: 1801 or 1802 (T2 Security Chip)"
-    },
-    {
-     "name": "fix-fkeys.sh",
-     "path": "install/hardware/fix-fkeys.sh",
-     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/hardware/fix-fkeys.sh",
-     "summary": ""
-    }
-   ],
    "dmiHints": []
   },
   {
@@ -24904,6 +25596,222 @@
    "dmiHints": []
   },
   {
+   "key": "asus-rog-flow",
+   "vendor": "ASUS",
+   "model": "ASUS ROG Flow",
+   "aliases": [
+    "ASUS ROG Flow X13",
+    "ASUS ROG Flow Z13",
+    "ASUS Rog Flow Z13",
+    "ROG Flow X13"
+   ],
+   "variants": [
+    "X13",
+    "Z13"
+   ],
+   "counts": {
+    "issues": 10,
+    "open": 5,
+    "closed": 5,
+    "discussions": 3
+   },
+   "components": [
+    {
+     "key": "amd-gpu",
+     "issues": 6
+    },
+    {
+     "key": "multi-monitor",
+     "issues": 3
+    },
+    {
+     "key": "touchpad-input",
+     "issues": 1
+    },
+    {
+     "key": "audio",
+     "issues": 1
+    },
+    {
+     "key": "thunderbolt-dock",
+     "issues": 1
+    },
+    {
+     "key": "suspend-sleep",
+     "issues": 1
+    },
+    {
+     "key": "wifi",
+     "issues": 1
+    },
+    {
+     "key": "nvidia",
+     "issues": 1
+    },
+    {
+     "key": "battery-power",
+     "issues": 1
+    }
+   ],
+   "issues": [
+    {
+     "number": 22502,
+     "title": "Power panel: \"Screen on (24h)\" value overlaps \"Used (24h)\" in longer translations (pl)",
+     "url": "https://github.com/omacom/omarchy/issues/22502",
+     "state": "CLOSED",
+     "components": [
+      "nvidia",
+      "amd-gpu",
+      "battery-power"
+     ],
+     "createdAt": "2026-12-08T19:05:07Z"
+    },
+    {
+     "number": 22055,
+     "title": "omarchy-network-wifi: cannot connect to OWE Transition Mode (OWE-TM) networks",
+     "url": "https://github.com/omacom/omarchy/issues/22055",
+     "state": "OPEN",
+     "components": [
+      "amd-gpu",
+      "wifi"
+     ],
+     "createdAt": "2026-12-06T13:16:06Z"
+    },
+    {
+     "number": 22037,
+     "title": "Orphaned empty login.keyring + user.keystore arms the guarded pam_gnome_keyring hook -> unsatisfiable unlock-prompt loop on every autologin session",
+     "url": "https://github.com/omacom/omarchy/issues/22037",
+     "state": "OPEN",
+     "components": [
+      "amd-gpu"
+     ],
+     "createdAt": "2026-12-06T08:42:19Z"
+    },
+    {
+     "number": 16614,
+     "title": "Unplugging the only external display leaves the internal panel\n disabled (synthetic FALLBACK output counted as external)",
+     "url": "https://github.com/omacom/omarchy/issues/16614",
+     "state": "OPEN",
+     "components": [
+      "amd-gpu",
+      "suspend-sleep",
+      "multi-monitor"
+     ],
+     "createdAt": "2026-10-25T13:43:10Z"
+    },
+    {
+     "number": 10995,
+     "title": "Notification card shows Qt broken-image placeholder box for unresolvable app_icon (e.g. Claude Code's 'claude')",
+     "url": "https://github.com/omacom/omarchy/issues/10995",
+     "state": "CLOSED",
+     "components": [],
+     "createdAt": "2026-09-09T15:54:25Z"
+    },
+    {
+     "number": 10935,
+     "title": "omarchy-hyprland-monitor-external-active counts Hyprland's FALLBACK output → laptop panel stuck off after undock-by-unplug",
+     "url": "https://github.com/omacom/omarchy/issues/10935",
+     "state": "CLOSED",
+     "components": [
+      "amd-gpu",
+      "multi-monitor",
+      "thunderbolt-dock"
+     ],
+     "createdAt": "2026-09-09T05:07:06Z"
+    },
+    {
+     "number": 7696,
+     "title": "Brightness 100% turns the panel completely off on ASUS ROG Flow Z13 GZ302EA (invalid top PWM range) — fix included",
+     "url": "https://github.com/omacom/omarchy/issues/7696",
+     "state": "OPEN",
+     "components": [
+      "amd-gpu",
+      "multi-monitor"
+     ],
+     "createdAt": "2026-08-21T17:11:16Z"
+    },
+    {
+     "number": 7458,
+     "title": "ASUS audio soft-mixer fix only initializes ALC285, leaving other Realtek codecs (ALC294) muted",
+     "url": "https://github.com/omacom/omarchy/issues/7458",
+     "state": "CLOSED",
+     "components": [
+      "audio"
+     ],
+     "createdAt": "2026-08-19T07:55:06Z"
+    },
+    {
+     "number": 4883,
+     "title": "Bug: Windows spawned on special workspaces land on underlying workspace + crash on togglefloating (Hyprland 0.54)",
+     "url": "https://github.com/omacom/omarchy/issues/4883",
+     "state": "OPEN",
+     "components": [],
+     "createdAt": "2026-03-03T02:25:16Z"
+    },
+    {
+     "number": 957,
+     "title": "Laptop specific fixes?",
+     "url": "https://github.com/omacom/omarchy/issues/957",
+     "state": "CLOSED",
+     "components": [
+      "touchpad-input"
+     ],
+     "createdAt": "2025-08-21T16:48:55Z"
+    }
+   ],
+   "issuesTruncated": false,
+   "quirkScripts": [
+    {
+     "name": "omarchy-hw-asus-rog",
+     "path": "bin/omarchy-hw-asus-rog",
+     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/bin/omarchy-hw-asus-rog",
+     "summary": "Detect whether the computer is an Asus ROG machine."
+    },
+    {
+     "name": "fix-z13-touchpad.sh",
+     "path": "install/hardware/asus/fix-z13-touchpad.sh",
+     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/hardware/asus/fix-z13-touchpad.sh",
+     "summary": "The Z13's detachable keyboard touchpad is detected as external by udev,"
+    },
+    {
+     "name": "asus-rog.sh",
+     "path": "install/hardware/asus-rog.sh",
+     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/hardware/asus-rog.sh",
+     "summary": ""
+    },
+    {
+     "name": "fix-audio-mixer.sh",
+     "path": "install/user/hardware/asus/fix-audio-mixer.sh",
+     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/user/hardware/asus/fix-audio-mixer.sh",
+     "summary": "Unmute the Master control on the ALC285 card (often muted by default)"
+    },
+    {
+     "name": "fix-mic.sh",
+     "path": "install/user/hardware/asus/fix-mic.sh",
+     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/user/hardware/asus/fix-mic.sh",
+     "summary": "The mic boost is way too high by default, causing clipping."
+    }
+   ],
+   "dmiHints": [],
+   "legacyPrototype": {
+    "id": "asus-flow-z13-2025",
+    "name": "ASUS ROG Flow Z13 (2025, Strix Halo)",
+    "brand": "ASUS",
+    "rating": "silver",
+    "summary": "Hub “Omarchablet” on 128 GB. Community post-install script adds Cachy/g14 kernel, asusctl, TDP. Touchpad fix lives in Omarchy.",
+    "type": "2-in-1",
+    "tags": "flow z13 strix halo tablet",
+    "wifi": "works",
+    "audio": "works",
+    "webcam": "works",
+    "fingerprint": "unknown",
+    "gpu": "works",
+    "suspend": "works",
+    "href": "asus.html#asus-flow-z13-2025"
+   },
+   "legacyPrototypeSource": "legacy-prototype-unverified"
+  },
+  {
    "key": "dell-alienware",
    "vendor": "Dell",
    "model": "Dell Alienware",
@@ -25318,215 +26226,6 @@
    "dmiHints": []
   },
   {
-   "key": "lenovo-thinkpad-p1",
-   "vendor": "Lenovo",
-   "model": "ThinkPad P1",
-   "aliases": [
-    "ThinkPad P1 Gen 2",
-    "ThinkPad P1 Gen 3",
-    "ThinkPad P1 Gen 5",
-    "ThinkPad P1 Gen 6",
-    "ThinkPad P1 Gen 7",
-    "ThinkPad P1 Gen 8",
-    "Thinkpad P1",
-    "thinkpad P1"
-   ],
-   "variants": [
-    "Gen 2",
-    "Gen 3",
-    "Gen 5",
-    "Gen 6",
-    "Gen 7",
-    "Gen 8"
-   ],
-   "counts": {
-    "issues": 10,
-    "open": 4,
-    "closed": 6,
-    "discussions": 0
-   },
-   "components": [
-    {
-     "key": "nvidia",
-     "issues": 7
-    },
-    {
-     "key": "multi-monitor",
-     "issues": 6
-    },
-    {
-     "key": "intel-gpu",
-     "issues": 5
-    },
-    {
-     "key": "hybrid-gpu",
-     "issues": 5
-    },
-    {
-     "key": "suspend-sleep",
-     "issues": 4
-    },
-    {
-     "key": "boot-limine",
-     "issues": 4
-    },
-    {
-     "key": "bluetooth",
-     "issues": 3
-    },
-    {
-     "key": "battery-power",
-     "issues": 2
-    },
-    {
-     "key": "touchpad-input",
-     "issues": 2
-    },
-    {
-     "key": "fingerprint",
-     "issues": 1
-    },
-    {
-     "key": "thunderbolt-dock",
-     "issues": 1
-    }
-   ],
-   "issues": [
-    {
-     "number": 21347,
-     "title": "Secure Boot lockdown in linux-omarchy 1:7.3.6-8 blocks nvidia-open-dkms on machines 1793685083 skipped for having a second kernel",
-     "url": "https://github.com/omacom/omarchy/issues/21347",
-     "state": "CLOSED",
-     "components": [
-      "nvidia",
-      "intel-gpu",
-      "hybrid-gpu",
-      "multi-monitor",
-      "boot-limine"
-     ],
-     "createdAt": "2026-12-02T15:57:37Z"
-    },
-    {
-     "number": 16763,
-     "title": "Hibernation resume consistently fails with -EIO (\"Failed to load image, recovering.\") on ThinkPad P1 Gen 8 (21Q8)",
-     "url": "https://github.com/omacom/omarchy/issues/16763",
-     "state": "CLOSED",
-     "components": [
-      "nvidia",
-      "intel-gpu",
-      "hybrid-gpu",
-      "suspend-sleep",
-      "boot-limine",
-      "battery-power"
-     ],
-     "createdAt": "2026-10-27T07:26:36Z"
-    },
-    {
-     "number": 14238,
-     "title": "Resume from suspend with lid closed on Thunderbolt Studio Displays: ~1 min unresponsive wake, session restart, second display wedged at mode 0x0",
-     "url": "https://github.com/omacom/omarchy/issues/14238",
-     "state": "OPEN",
-     "components": [
-      "nvidia",
-      "intel-gpu",
-      "hybrid-gpu",
-      "suspend-sleep",
-      "multi-monitor",
-      "boot-limine",
-      "touchpad-input",
-      "thunderbolt-dock"
-     ],
-     "createdAt": "2026-10-04T13:06:25Z"
-    },
-    {
-     "number": 14067,
-     "title": "Lock screen ignores keyboard after lid close/resume until clicked",
-     "url": "https://github.com/omacom/omarchy/issues/14067",
-     "state": "OPEN",
-     "components": [
-      "nvidia",
-      "hybrid-gpu",
-      "suspend-sleep",
-      "multi-monitor",
-      "bluetooth",
-      "touchpad-input"
-     ],
-     "createdAt": "2026-10-02T17:14:20Z"
-    },
-    {
-     "number": 13153,
-     "title": "Chrome/Teams critical notifications never expire",
-     "url": "https://github.com/omacom/omarchy/issues/13153",
-     "state": "OPEN",
-     "components": [
-      "nvidia",
-      "intel-gpu"
-     ],
-     "createdAt": "2026-09-24T14:33:48Z"
-    },
-    {
-     "number": 9518,
-     "title": "Bluetooth panel cannot re-enable an rfkill-blocked adapter",
-     "url": "https://github.com/omacom/omarchy/issues/9518",
-     "state": "CLOSED",
-     "components": [
-      "multi-monitor",
-      "bluetooth",
-      "battery-power"
-     ],
-     "createdAt": "2026-09-01T00:52:00Z"
-    },
-    {
-     "number": 9517,
-     "title": "Bluetooth panel cannot re-enable an rfkill-blocked adapter",
-     "url": "https://github.com/omacom/omarchy/issues/9517",
-     "state": "CLOSED",
-     "components": [
-      "multi-monitor",
-      "bluetooth",
-      "fingerprint"
-     ],
-     "createdAt": "2026-09-01T00:51:30Z"
-    },
-    {
-     "number": 5695,
-     "title": "Black image on resume from suspend (sometimes ~60s freeze) after 3.7 kernel bump to 7.0",
-     "url": "https://github.com/omacom/omarchy/issues/5695",
-     "state": "OPEN",
-     "components": [
-      "nvidia",
-      "intel-gpu",
-      "hybrid-gpu",
-      "suspend-sleep",
-      "multi-monitor",
-      "boot-limine"
-     ],
-     "createdAt": "2026-05-09T16:11:31Z"
-    },
-    {
-     "number": 4385,
-     "title": "Different Nvidia drivers for Pascal/older GPUs",
-     "url": "https://github.com/omacom/omarchy/issues/4385",
-     "state": "CLOSED",
-     "components": [
-      "nvidia"
-     ],
-     "createdAt": "2026-01-29T13:38:12Z"
-    },
-    {
-     "number": 762,
-     "title": "install.sh Timing Out (TLS Timeout) at Arming ConditionNeedsUpdate",
-     "url": "https://github.com/omacom/omarchy/issues/762",
-     "state": "CLOSED",
-     "components": [],
-     "createdAt": "2025-08-14T03:30:02Z"
-    }
-   ],
-   "issuesTruncated": false,
-   "quirkScripts": [],
-   "dmiHints": []
-  },
-  {
    "key": "microsoft-surface-go",
    "vendor": "Microsoft",
    "model": "Surface Go",
@@ -25717,192 +26416,6 @@
      "summary": "Module list derived from Chris McLeod's manual install instructions"
     }
    ],
-   "dmiHints": []
-  },
-  {
-   "key": "samsung-galaxy-book",
-   "vendor": "Samsung",
-   "model": "Samsung Galaxy Book",
-   "aliases": [
-    "Galaxy Book4",
-    "Galaxy Book6",
-    "Samsung Galaxy Book",
-    "Samsung Galaxy Book 2",
-    "Samsung Galaxy Book3",
-    "Samsung Galaxy Book4",
-    "Samsung Galaxy Book6"
-   ],
-   "variants": [
-    "2",
-    "3",
-    "4",
-    "6"
-   ],
-   "counts": {
-    "issues": 10,
-    "open": 6,
-    "closed": 4,
-    "discussions": 4
-   },
-   "components": [
-    {
-     "key": "intel-gpu",
-     "issues": 5
-    },
-    {
-     "key": "boot-limine",
-     "issues": 4
-    },
-    {
-     "key": "multi-monitor",
-     "issues": 3
-    },
-    {
-     "key": "fingerprint",
-     "issues": 3
-    },
-    {
-     "key": "webcam",
-     "issues": 2
-    },
-    {
-     "key": "battery-power",
-     "issues": 2
-    },
-    {
-     "key": "amd-gpu",
-     "issues": 1
-    },
-    {
-     "key": "touchpad-input",
-     "issues": 1
-    },
-    {
-     "key": "suspend-sleep",
-     "issues": 1
-    },
-    {
-     "key": "thunderbolt-dock",
-     "issues": 1
-    }
-   ],
-   "issues": [
-    {
-     "number": 21569,
-     "title": "Galaxy Book4 Pro 360: Egis 1c7a:05a1 fingerprint enrollment is lost on first verification",
-     "url": "https://github.com/omacom/omarchy/issues/21569",
-     "state": "OPEN",
-     "components": [
-      "intel-gpu",
-      "fingerprint",
-      "battery-power"
-     ],
-     "createdAt": "2026-12-03T23:22:05Z"
-    },
-    {
-     "number": 20996,
-     "title": "Fullscreen toggle briefly blanks the internal panel on Intel Iris Xe (fullscreen-only VRR from #20584)",
-     "url": "https://github.com/omacom/omarchy/issues/20996",
-     "state": "CLOSED",
-     "components": [
-      "intel-gpu",
-      "multi-monitor"
-     ],
-     "createdAt": "2026-11-30T23:02:56Z"
-    },
-    {
-     "number": 16997,
-     "title": "Shell: the full-screen bar window and per-switch re-renders make every change a full-screen repaint",
-     "url": "https://github.com/omacom/omarchy/issues/16997",
-     "state": "OPEN",
-     "components": [
-      "multi-monitor",
-      "thunderbolt-dock"
-     ],
-     "createdAt": "2026-10-29T14:42:52Z"
-    },
-    {
-     "number": 15620,
-     "title": "IPU7 camera: ov08x40 never gets a /dev/v4l-subdev node on Dell Pro Precision 7 16 (phantom OVTI08F4:01 blocks ISYS notifier)",
-     "url": "https://github.com/omacom/omarchy/issues/15620",
-     "state": "OPEN",
-     "components": [
-      "boot-limine",
-      "webcam"
-     ],
-     "createdAt": "2026-10-16T08:19:03Z"
-    },
-    {
-     "number": 12351,
-     "title": "Galaxy Book6 Pro (NP960XJG): fingerprint reader 1c7a:05d5 (ETU906Axx-E) missing from libfprint-git egismoc table",
-     "url": "https://github.com/omacom/omarchy/issues/12351",
-     "state": "OPEN",
-     "components": [
-      "fingerprint",
-      "battery-power"
-     ],
-     "createdAt": "2026-09-18T01:49:43Z"
-    },
-    {
-     "number": 12347,
-     "title": "Galaxy Book6 Pro (NP960XJG): IPU7 webcam is SSLC2000/SC200PC, intel-ipu7-camera assumes OV08X40",
-     "url": "https://github.com/omacom/omarchy/issues/12347",
-     "state": "OPEN",
-     "components": [
-      "intel-gpu",
-      "suspend-sleep",
-      "boot-limine",
-      "webcam"
-     ],
-     "createdAt": "2026-09-18T01:20:53Z"
-    },
-    {
-     "number": 11384,
-     "title": "omarchy-hw-fingerprint false negative: FocalTech readers (2808:*) report as \"no sensor\"",
-     "url": "https://github.com/omacom/omarchy/issues/11384",
-     "state": "CLOSED",
-     "components": [
-      "amd-gpu",
-      "fingerprint",
-      "touchpad-input"
-     ],
-     "createdAt": "2026-09-11T23:00:36Z"
-    },
-    {
-     "number": 7021,
-     "title": "GDK_SCALE=2 + force_zero_scaling overflows XWayland/Java windows on auto-scaled 1080p",
-     "url": "https://github.com/omacom/omarchy/issues/7021",
-     "state": "OPEN",
-     "components": [
-      "intel-gpu",
-      "multi-monitor"
-     ],
-     "createdAt": "2026-08-15T19:29:52Z"
-    },
-    {
-     "number": 5333,
-     "title": "Brightness Issue",
-     "url": "https://github.com/omacom/omarchy/issues/5333",
-     "state": "CLOSED",
-     "components": [
-      "intel-gpu",
-      "boot-limine"
-     ],
-     "createdAt": "2026-04-17T04:26:16Z"
-    },
-    {
-     "number": 4063,
-     "title": "ISOs are broken",
-     "url": "https://github.com/omacom/omarchy/issues/4063",
-     "state": "CLOSED",
-     "components": [
-      "boot-limine"
-     ],
-     "createdAt": "2026-01-03T00:13:05Z"
-    }
-   ],
-   "issuesTruncated": false,
-   "quirkScripts": [],
    "dmiHints": []
   },
   {
@@ -26580,202 +27093,6 @@
    "legacyPrototypeSource": "legacy-prototype-unverified"
   },
   {
-   "key": "asus-rog-flow",
-   "vendor": "ASUS",
-   "model": "ASUS ROG Flow",
-   "aliases": [
-    "ASUS ROG Flow X13",
-    "ASUS ROG Flow Z13",
-    "ASUS Rog Flow Z13",
-    "ROG Flow X13"
-   ],
-   "variants": [
-    "X13",
-    "Z13"
-   ],
-   "counts": {
-    "issues": 9,
-    "open": 5,
-    "closed": 4,
-    "discussions": 3
-   },
-   "components": [
-    {
-     "key": "amd-gpu",
-     "issues": 5
-    },
-    {
-     "key": "multi-monitor",
-     "issues": 3
-    },
-    {
-     "key": "touchpad-input",
-     "issues": 1
-    },
-    {
-     "key": "audio",
-     "issues": 1
-    },
-    {
-     "key": "thunderbolt-dock",
-     "issues": 1
-    },
-    {
-     "key": "suspend-sleep",
-     "issues": 1
-    },
-    {
-     "key": "wifi",
-     "issues": 1
-    }
-   ],
-   "issues": [
-    {
-     "number": 22055,
-     "title": "omarchy-network-wifi: cannot connect to OWE Transition Mode (OWE-TM) networks",
-     "url": "https://github.com/omacom/omarchy/issues/22055",
-     "state": "OPEN",
-     "components": [
-      "amd-gpu",
-      "wifi"
-     ],
-     "createdAt": "2026-12-06T13:16:06Z"
-    },
-    {
-     "number": 22037,
-     "title": "Orphaned empty login.keyring + user.keystore arms the guarded pam_gnome_keyring hook -> unsatisfiable unlock-prompt loop on every autologin session",
-     "url": "https://github.com/omacom/omarchy/issues/22037",
-     "state": "OPEN",
-     "components": [
-      "amd-gpu"
-     ],
-     "createdAt": "2026-12-06T08:42:19Z"
-    },
-    {
-     "number": 16614,
-     "title": "Unplugging the only external display leaves the internal panel\n disabled (synthetic FALLBACK output counted as external)",
-     "url": "https://github.com/omacom/omarchy/issues/16614",
-     "state": "OPEN",
-     "components": [
-      "amd-gpu",
-      "suspend-sleep",
-      "multi-monitor"
-     ],
-     "createdAt": "2026-10-25T13:43:10Z"
-    },
-    {
-     "number": 10995,
-     "title": "Notification card shows Qt broken-image placeholder box for unresolvable app_icon (e.g. Claude Code's 'claude')",
-     "url": "https://github.com/omacom/omarchy/issues/10995",
-     "state": "CLOSED",
-     "components": [],
-     "createdAt": "2026-09-09T15:54:25Z"
-    },
-    {
-     "number": 10935,
-     "title": "omarchy-hyprland-monitor-external-active counts Hyprland's FALLBACK output → laptop panel stuck off after undock-by-unplug",
-     "url": "https://github.com/omacom/omarchy/issues/10935",
-     "state": "CLOSED",
-     "components": [
-      "amd-gpu",
-      "multi-monitor",
-      "thunderbolt-dock"
-     ],
-     "createdAt": "2026-09-09T05:07:06Z"
-    },
-    {
-     "number": 7696,
-     "title": "Brightness 100% turns the panel completely off on ASUS ROG Flow Z13 GZ302EA (invalid top PWM range) — fix included",
-     "url": "https://github.com/omacom/omarchy/issues/7696",
-     "state": "OPEN",
-     "components": [
-      "amd-gpu",
-      "multi-monitor"
-     ],
-     "createdAt": "2026-08-21T17:11:16Z"
-    },
-    {
-     "number": 7458,
-     "title": "ASUS audio soft-mixer fix only initializes ALC285, leaving other Realtek codecs (ALC294) muted",
-     "url": "https://github.com/omacom/omarchy/issues/7458",
-     "state": "CLOSED",
-     "components": [
-      "audio"
-     ],
-     "createdAt": "2026-08-19T07:55:06Z"
-    },
-    {
-     "number": 4883,
-     "title": "Bug: Windows spawned on special workspaces land on underlying workspace + crash on togglefloating (Hyprland 0.54)",
-     "url": "https://github.com/omacom/omarchy/issues/4883",
-     "state": "OPEN",
-     "components": [],
-     "createdAt": "2026-03-03T02:25:16Z"
-    },
-    {
-     "number": 957,
-     "title": "Laptop specific fixes?",
-     "url": "https://github.com/omacom/omarchy/issues/957",
-     "state": "CLOSED",
-     "components": [
-      "touchpad-input"
-     ],
-     "createdAt": "2025-08-21T16:48:55Z"
-    }
-   ],
-   "issuesTruncated": false,
-   "quirkScripts": [
-    {
-     "name": "omarchy-hw-asus-rog",
-     "path": "bin/omarchy-hw-asus-rog",
-     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/bin/omarchy-hw-asus-rog",
-     "summary": "Detect whether the computer is an Asus ROG machine."
-    },
-    {
-     "name": "fix-z13-touchpad.sh",
-     "path": "install/hardware/asus/fix-z13-touchpad.sh",
-     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/hardware/asus/fix-z13-touchpad.sh",
-     "summary": "The Z13's detachable keyboard touchpad is detected as external by udev,"
-    },
-    {
-     "name": "asus-rog.sh",
-     "path": "install/hardware/asus-rog.sh",
-     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/hardware/asus-rog.sh",
-     "summary": ""
-    },
-    {
-     "name": "fix-audio-mixer.sh",
-     "path": "install/user/hardware/asus/fix-audio-mixer.sh",
-     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/user/hardware/asus/fix-audio-mixer.sh",
-     "summary": "Unmute the Master control on the ALC285 card (often muted by default)"
-    },
-    {
-     "name": "fix-mic.sh",
-     "path": "install/user/hardware/asus/fix-mic.sh",
-     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/user/hardware/asus/fix-mic.sh",
-     "summary": "The mic boost is way too high by default, causing clipping."
-    }
-   ],
-   "dmiHints": [],
-   "legacyPrototype": {
-    "id": "asus-flow-z13-2025",
-    "name": "ASUS ROG Flow Z13 (2025, Strix Halo)",
-    "brand": "ASUS",
-    "rating": "silver",
-    "summary": "Hub “Omarchablet” on 128 GB. Community post-install script adds Cachy/g14 kernel, asusctl, TDP. Touchpad fix lives in Omarchy.",
-    "type": "2-in-1",
-    "tags": "flow z13 strix halo tablet",
-    "wifi": "works",
-    "audio": "works",
-    "webcam": "works",
-    "fingerprint": "unknown",
-    "gpu": "works",
-    "suspend": "works",
-    "href": "asus.html#asus-flow-z13-2025"
-   },
-   "legacyPrototypeSource": "legacy-prototype-unverified"
-  },
-  {
    "key": "minisforum",
    "vendor": "Minisforum",
    "model": "Minisforum",
@@ -26974,6 +27291,193 @@
     "gpu": "works",
     "suspend": "works",
     "href": "minipc.html#minisforum-um760"
+   },
+   "legacyPrototypeSource": "legacy-prototype-unverified"
+  },
+  {
+   "key": "valve-steam-deck",
+   "vendor": "Valve",
+   "model": "Steam Deck",
+   "aliases": [
+    "Steam Deck",
+    "steamdeck"
+   ],
+   "variants": [],
+   "counts": {
+    "issues": 9,
+    "open": 6,
+    "closed": 3,
+    "discussions": 5
+   },
+   "components": [
+    {
+     "key": "multi-monitor",
+     "issues": 5
+    },
+    {
+     "key": "boot-limine",
+     "issues": 5
+    },
+    {
+     "key": "thunderbolt-dock",
+     "issues": 4
+    },
+    {
+     "key": "audio",
+     "issues": 3
+    },
+    {
+     "key": "battery-power",
+     "issues": 3
+    },
+    {
+     "key": "suspend-sleep",
+     "issues": 2
+    },
+    {
+     "key": "amd-gpu",
+     "issues": 2
+    },
+    {
+     "key": "bluetooth",
+     "issues": 1
+    },
+    {
+     "key": "storage-nvme",
+     "issues": 1
+    },
+    {
+     "key": "nvidia",
+     "issues": 1
+    }
+   ],
+   "issues": [
+    {
+     "number": 22614,
+     "title": "Steam Deck: omarchy-settings-dev update conflicts with steamdeck-dsp’s /etc/wireplumber symlink",
+     "url": "https://github.com/omacom/omarchy/issues/22614",
+     "state": "OPEN",
+     "components": [
+      "audio",
+      "boot-limine"
+     ],
+     "createdAt": "2026-12-09T16:11:43Z"
+    },
+    {
+     "number": 21858,
+     "title": "4.6.0-1: Early-boot hang on blank blue/black screen (no LUKS prompt, dead TTY) on ThinkPad T14 Gen 1 AMD (Ryzen 5 PRO 4650U / Renoir)",
+     "url": "https://github.com/omacom/omarchy/issues/21858",
+     "state": "OPEN",
+     "components": [
+      "nvidia",
+      "amd-gpu",
+      "suspend-sleep",
+      "multi-monitor",
+      "boot-limine",
+      "thunderbolt-dock"
+     ],
+     "createdAt": "2026-12-05T16:15:24Z"
+    },
+    {
+     "number": 21748,
+     "title": "Steam Deck (LCD): booting while docked hard-hangs during early boot on 4.6 kernels — workaround: remove the omarchy-splash initramfs hook (4.5 kernel unaffected)",
+     "url": "https://github.com/omacom/omarchy/issues/21748",
+     "state": "OPEN",
+     "components": [
+      "amd-gpu",
+      "multi-monitor",
+      "audio",
+      "boot-limine",
+      "battery-power",
+      "thunderbolt-dock",
+      "storage-nvme"
+     ],
+     "createdAt": "2026-12-05T02:05:31Z"
+    },
+    {
+     "number": 21255,
+     "title": "Xbox controller bonds over BLE but discards the pairing: Linux leaves its identity key out unless Bluetooth privacy is on",
+     "url": "https://github.com/omacom/omarchy/issues/21255",
+     "state": "CLOSED",
+     "components": [
+      "bluetooth"
+     ],
+     "createdAt": "2026-12-02T05:50:08Z"
+    },
+    {
+     "number": 16625,
+     "title": "linux-omarchy 7.2.8-9 (native rust binder) collides with installed binder_linux-dkms: EBUSY every boot → kernel corruption → random freezes; needs migration path",
+     "url": "https://github.com/omacom/omarchy/issues/16625",
+     "state": "OPEN",
+     "components": [
+      "suspend-sleep",
+      "boot-limine",
+      "battery-power"
+     ],
+     "createdAt": "2026-10-25T15:37:57Z"
+    },
+    {
+     "number": 15099,
+     "title": "Kernel hard-hangs on Steam Deck within ~0.7s of undocking USB-C dock (session and journal both die silently)",
+     "url": "https://github.com/omacom/omarchy/issues/15099",
+     "state": "OPEN",
+     "components": [
+      "multi-monitor",
+      "boot-limine",
+      "battery-power",
+      "thunderbolt-dock"
+     ],
+     "createdAt": "2026-10-12T03:25:08Z"
+    },
+    {
+     "number": 10357,
+     "title": "`omarchy toggle bar on/off` behaves in reverse",
+     "url": "https://github.com/omacom/omarchy/issues/10357",
+     "state": "CLOSED",
+     "components": [
+      "multi-monitor"
+     ],
+     "createdAt": "2026-09-05T19:47:16Z"
+    },
+    {
+     "number": 8378,
+     "title": "Shell restart buries external animated wallpapers — omarchy-background remaps above existing layer-shell background layers",
+     "url": "https://github.com/omacom/omarchy/issues/8378",
+     "state": "OPEN",
+     "components": [
+      "multi-monitor",
+      "audio",
+      "thunderbolt-dock"
+     ],
+     "createdAt": "2026-08-26T12:20:43Z"
+    },
+    {
+     "number": 582,
+     "title": "After omarchy update: all walker menus not working",
+     "url": "https://github.com/omacom/omarchy/issues/582",
+     "state": "CLOSED",
+     "components": [],
+     "createdAt": "2025-08-09T09:15:54Z"
+    }
+   ],
+   "issuesTruncated": false,
+   "quirkScripts": [],
+   "dmiHints": [],
+   "legacyPrototype": {
+    "id": "steam-deck",
+    "name": "Steam Deck (LCD / OLED)",
+    "brand": "Valve",
+    "rating": "experimental",
+    "summary": "Community Pizzarchy image exists (controller-only installer). Unofficial — do not grab random ISOs. Official Omarchy ISO is not a Deck image.",
+    "type": "handheld",
+    "tags": "steam deck pizzarchy gamescope",
+    "wifi": "works",
+    "audio": "works",
+    "webcam": "works",
+    "fingerprint": "n/a",
+    "gpu": "works",
+    "suspend": "works",
+    "href": "handheld.html#steam-deck"
    },
    "legacyPrototypeSource": "legacy-prototype-unverified"
   },
@@ -27909,6 +28413,174 @@
    "legacyPrototypeSource": "legacy-prototype-unverified"
   },
   {
+   "key": "apple-macbookpro15-2",
+   "vendor": "Apple",
+   "model": "MacBookPro15,2",
+   "aliases": [
+    "MacBook Pro 15,2",
+    "MacBookPro15,2"
+   ],
+   "variants": [],
+   "counts": {
+    "issues": 7,
+    "open": 5,
+    "closed": 2,
+    "discussions": 0
+   },
+   "components": [
+    {
+     "key": "t2-mac",
+     "issues": 6
+    },
+    {
+     "key": "touchpad-input",
+     "issues": 3
+    },
+    {
+     "key": "boot-limine",
+     "issues": 3
+    },
+    {
+     "key": "suspend-sleep",
+     "issues": 2
+    },
+    {
+     "key": "multi-monitor",
+     "issues": 2
+    },
+    {
+     "key": "fingerprint",
+     "issues": 1
+    },
+    {
+     "key": "battery-power",
+     "issues": 1
+    }
+   ],
+   "issues": [
+    {
+     "number": 22517,
+     "title": "T2 MacBook: 80% charge limit is lost after reboot while the power panel still shows it enabled (battery charges to 100%)",
+     "url": "https://github.com/omacom/omarchy/issues/22517",
+     "state": "OPEN",
+     "components": [
+      "boot-limine",
+      "battery-power",
+      "t2-mac"
+     ],
+     "createdAt": "2026-12-08T21:11:13Z"
+    },
+    {
+     "number": 17755,
+     "title": "T2 MacBook: installer-generated module filter removes t2bce_vhci from the T2 initramfs, preventing internal keyboard use at LUKS unlock",
+     "url": "https://github.com/omacom/omarchy/issues/17755",
+     "state": "OPEN",
+     "components": [
+      "boot-limine",
+      "touchpad-input",
+      "t2-mac"
+     ],
+     "createdAt": "2026-11-05T15:28:24Z"
+    },
+    {
+     "number": 16897,
+     "title": "T2 MacBook internal trackpad motion dropped in libinput 1.32 (clicks work, cursor does not move)",
+     "url": "https://github.com/omacom/omarchy/issues/16897",
+     "state": "OPEN",
+     "components": [
+      "touchpad-input",
+      "t2-mac"
+     ],
+     "createdAt": "2026-10-28T11:57:13Z"
+    },
+    {
+     "number": 15176,
+     "title": "Lock state wedges after unlock: later lock requests are no-ops and the machine suspends unlocked",
+     "url": "https://github.com/omacom/omarchy/issues/15176",
+     "state": "CLOSED",
+     "components": [
+      "suspend-sleep",
+      "multi-monitor",
+      "boot-limine",
+      "fingerprint",
+      "t2-mac"
+     ],
+     "createdAt": "2026-10-12T14:35:10Z"
+    },
+    {
+     "number": 11225,
+     "title": "omarchy-launch-webapp falls back to chromium.desktop without checking it exists (plus allowlist needs constant updates)",
+     "url": "https://github.com/omacom/omarchy/issues/11225",
+     "state": "CLOSED",
+     "components": [],
+     "createdAt": "2026-09-10T20:55:59Z"
+    },
+    {
+     "number": 10815,
+     "title": "T2 Macbook Pro Trackpad disable_while_typing setting not working",
+     "url": "https://github.com/omacom/omarchy/issues/10815",
+     "state": "OPEN",
+     "components": [
+      "touchpad-input",
+      "t2-mac"
+     ],
+     "createdAt": "2026-09-08T12:26:47Z"
+    },
+    {
+     "number": 10618,
+     "title": "omarchy-hw-external-monitors false positive from tiny-dfr Touch Bar DRM device causes lid-close lock to silently fail (T2 Macs)",
+     "url": "https://github.com/omacom/omarchy/issues/10618",
+     "state": "OPEN",
+     "components": [
+      "suspend-sleep",
+      "multi-monitor",
+      "t2-mac"
+     ],
+     "createdAt": "2026-09-07T09:00:20Z"
+    }
+   ],
+   "issuesTruncated": false,
+   "quirkScripts": [
+    {
+     "name": "omarchy-hw-display",
+     "path": "bin/omarchy-hw-display",
+     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/bin/omarchy-hw-display",
+     "summary": "Print the most likely display backlight device."
+    },
+    {
+     "name": "fix-brcmfmac-supplicant.sh",
+     "path": "install/hardware/apple/fix-brcmfmac-supplicant.sh",
+     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/hardware/apple/fix-brcmfmac-supplicant.sh",
+     "summary": "handshake itself. On these parts that offload fails against an access point in"
+    },
+    {
+     "name": "fix-spi-keyboard.sh",
+     "path": "install/hardware/apple/fix-spi-keyboard.sh",
+     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/hardware/apple/fix-spi-keyboard.sh",
+     "summary": ""
+    },
+    {
+     "name": "fix-suspend-nvme.sh",
+     "path": "install/hardware/apple/fix-suspend-nvme.sh",
+     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/hardware/apple/fix-suspend-nvme.sh",
+     "summary": "This prevents NVMe drives from failing to wake from sleep properly"
+    },
+    {
+     "name": "fix-t2.sh",
+     "path": "install/hardware/apple/fix-t2.sh",
+     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/hardware/apple/fix-t2.sh",
+     "summary": "Vendor: 106b (Apple), Device IDs: 1801 or 1802 (T2 Security Chip)"
+    },
+    {
+     "name": "fix-fkeys.sh",
+     "path": "install/hardware/fix-fkeys.sh",
+     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/hardware/fix-fkeys.sh",
+     "summary": ""
+    }
+   ],
+   "dmiHints": []
+  },
+  {
    "key": "dell-g15",
    "vendor": "Dell",
    "model": "Dell G15",
@@ -28326,169 +28998,6 @@
    "issuesTruncated": false,
    "quirkScripts": [],
    "dmiHints": []
-  },
-  {
-   "key": "valve-steam-deck",
-   "vendor": "Valve",
-   "model": "Steam Deck",
-   "aliases": [
-    "Steam Deck"
-   ],
-   "variants": [],
-   "counts": {
-    "issues": 7,
-    "open": 4,
-    "closed": 3,
-    "discussions": 5
-   },
-   "components": [
-    {
-     "key": "multi-monitor",
-     "issues": 4
-    },
-    {
-     "key": "boot-limine",
-     "issues": 4
-    },
-    {
-     "key": "battery-power",
-     "issues": 3
-    },
-    {
-     "key": "thunderbolt-dock",
-     "issues": 3
-    },
-    {
-     "key": "suspend-sleep",
-     "issues": 2
-    },
-    {
-     "key": "amd-gpu",
-     "issues": 2
-    },
-    {
-     "key": "bluetooth",
-     "issues": 1
-    },
-    {
-     "key": "audio",
-     "issues": 1
-    },
-    {
-     "key": "storage-nvme",
-     "issues": 1
-    },
-    {
-     "key": "nvidia",
-     "issues": 1
-    }
-   ],
-   "issues": [
-    {
-     "number": 21858,
-     "title": "4.6.0-1: Early-boot hang on blank blue/black screen (no LUKS prompt, dead TTY) on ThinkPad T14 Gen 1 AMD (Ryzen 5 PRO 4650U / Renoir)",
-     "url": "https://github.com/omacom/omarchy/issues/21858",
-     "state": "OPEN",
-     "components": [
-      "nvidia",
-      "amd-gpu",
-      "suspend-sleep",
-      "multi-monitor",
-      "boot-limine",
-      "thunderbolt-dock"
-     ],
-     "createdAt": "2026-12-05T16:15:24Z"
-    },
-    {
-     "number": 21748,
-     "title": "Steam Deck (LCD): booting while docked hard-hangs during early boot on 4.6 kernels — workaround: remove the omarchy-splash initramfs hook (4.5 kernel unaffected)",
-     "url": "https://github.com/omacom/omarchy/issues/21748",
-     "state": "OPEN",
-     "components": [
-      "amd-gpu",
-      "multi-monitor",
-      "audio",
-      "boot-limine",
-      "battery-power",
-      "thunderbolt-dock",
-      "storage-nvme"
-     ],
-     "createdAt": "2026-12-05T02:05:31Z"
-    },
-    {
-     "number": 21255,
-     "title": "Xbox controller bonds over BLE but discards the pairing: Linux leaves its identity key out unless Bluetooth privacy is on",
-     "url": "https://github.com/omacom/omarchy/issues/21255",
-     "state": "CLOSED",
-     "components": [
-      "bluetooth"
-     ],
-     "createdAt": "2026-12-02T05:50:08Z"
-    },
-    {
-     "number": 16625,
-     "title": "linux-omarchy 7.2.8-9 (native rust binder) collides with installed binder_linux-dkms: EBUSY every boot → kernel corruption → random freezes; needs migration path",
-     "url": "https://github.com/omacom/omarchy/issues/16625",
-     "state": "OPEN",
-     "components": [
-      "suspend-sleep",
-      "boot-limine",
-      "battery-power"
-     ],
-     "createdAt": "2026-10-25T15:37:57Z"
-    },
-    {
-     "number": 15099,
-     "title": "Kernel hard-hangs on Steam Deck within ~0.7s of undocking USB-C dock (session and journal both die silently)",
-     "url": "https://github.com/omacom/omarchy/issues/15099",
-     "state": "OPEN",
-     "components": [
-      "multi-monitor",
-      "boot-limine",
-      "battery-power",
-      "thunderbolt-dock"
-     ],
-     "createdAt": "2026-10-12T03:25:08Z"
-    },
-    {
-     "number": 10357,
-     "title": "`omarchy toggle bar on/off` behaves in reverse",
-     "url": "https://github.com/omacom/omarchy/issues/10357",
-     "state": "CLOSED",
-     "components": [
-      "multi-monitor"
-     ],
-     "createdAt": "2026-09-05T19:47:16Z"
-    },
-    {
-     "number": 582,
-     "title": "After omarchy update: all walker menus not working",
-     "url": "https://github.com/omacom/omarchy/issues/582",
-     "state": "CLOSED",
-     "components": [],
-     "createdAt": "2025-08-09T09:15:54Z"
-    }
-   ],
-   "issuesTruncated": false,
-   "quirkScripts": [],
-   "dmiHints": [],
-   "legacyPrototype": {
-    "id": "steam-deck",
-    "name": "Steam Deck (LCD / OLED)",
-    "brand": "Valve",
-    "rating": "experimental",
-    "summary": "Community Pizzarchy image exists (controller-only installer). Unofficial — do not grab random ISOs. Official Omarchy ISO is not a Deck image.",
-    "type": "handheld",
-    "tags": "steam deck pizzarchy gamescope",
-    "wifi": "works",
-    "audio": "works",
-    "webcam": "works",
-    "fingerprint": "n/a",
-    "gpu": "works",
-    "suspend": "works",
-    "href": "handheld.html#steam-deck"
-   },
-   "legacyPrototypeSource": "legacy-prototype-unverified"
   },
   {
    "key": "acer-predator",
@@ -29099,158 +29608,6 @@
      "path": "install/hardware/apple/fix-t2.sh",
      "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/hardware/apple/fix-t2.sh",
      "summary": "Vendor: 106b (Apple), Device IDs: 1801 or 1802 (T2 Security Chip)"
-    }
-   ],
-   "dmiHints": []
-  },
-  {
-   "key": "apple-macbookpro15-2",
-   "vendor": "Apple",
-   "model": "MacBookPro15,2",
-   "aliases": [
-    "MacBook Pro 15,2",
-    "MacBookPro15,2"
-   ],
-   "variants": [],
-   "counts": {
-    "issues": 6,
-    "open": 4,
-    "closed": 2,
-    "discussions": 0
-   },
-   "components": [
-    {
-     "key": "t2-mac",
-     "issues": 5
-    },
-    {
-     "key": "touchpad-input",
-     "issues": 3
-    },
-    {
-     "key": "suspend-sleep",
-     "issues": 2
-    },
-    {
-     "key": "multi-monitor",
-     "issues": 2
-    },
-    {
-     "key": "boot-limine",
-     "issues": 2
-    },
-    {
-     "key": "fingerprint",
-     "issues": 1
-    }
-   ],
-   "issues": [
-    {
-     "number": 17755,
-     "title": "T2 MacBook: installer-generated module filter removes t2bce_vhci from the T2 initramfs, preventing internal keyboard use at LUKS unlock",
-     "url": "https://github.com/omacom/omarchy/issues/17755",
-     "state": "OPEN",
-     "components": [
-      "boot-limine",
-      "touchpad-input",
-      "t2-mac"
-     ],
-     "createdAt": "2026-11-05T15:28:24Z"
-    },
-    {
-     "number": 16897,
-     "title": "T2 MacBook internal trackpad motion dropped in libinput 1.32 (clicks work, cursor does not move)",
-     "url": "https://github.com/omacom/omarchy/issues/16897",
-     "state": "OPEN",
-     "components": [
-      "touchpad-input",
-      "t2-mac"
-     ],
-     "createdAt": "2026-10-28T11:57:13Z"
-    },
-    {
-     "number": 15176,
-     "title": "Lock state wedges after unlock: later lock requests are no-ops and the machine suspends unlocked",
-     "url": "https://github.com/omacom/omarchy/issues/15176",
-     "state": "CLOSED",
-     "components": [
-      "suspend-sleep",
-      "multi-monitor",
-      "boot-limine",
-      "fingerprint",
-      "t2-mac"
-     ],
-     "createdAt": "2026-10-12T14:35:10Z"
-    },
-    {
-     "number": 11225,
-     "title": "omarchy-launch-webapp falls back to chromium.desktop without checking it exists (plus allowlist needs constant updates)",
-     "url": "https://github.com/omacom/omarchy/issues/11225",
-     "state": "CLOSED",
-     "components": [],
-     "createdAt": "2026-09-10T20:55:59Z"
-    },
-    {
-     "number": 10815,
-     "title": "T2 Macbook Pro Trackpad disable_while_typing setting not working",
-     "url": "https://github.com/omacom/omarchy/issues/10815",
-     "state": "OPEN",
-     "components": [
-      "touchpad-input",
-      "t2-mac"
-     ],
-     "createdAt": "2026-09-08T12:26:47Z"
-    },
-    {
-     "number": 10618,
-     "title": "omarchy-hw-external-monitors false positive from tiny-dfr Touch Bar DRM device causes lid-close lock to silently fail (T2 Macs)",
-     "url": "https://github.com/omacom/omarchy/issues/10618",
-     "state": "OPEN",
-     "components": [
-      "suspend-sleep",
-      "multi-monitor",
-      "t2-mac"
-     ],
-     "createdAt": "2026-09-07T09:00:20Z"
-    }
-   ],
-   "issuesTruncated": false,
-   "quirkScripts": [
-    {
-     "name": "omarchy-hw-display",
-     "path": "bin/omarchy-hw-display",
-     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/bin/omarchy-hw-display",
-     "summary": "Print the most likely display backlight device."
-    },
-    {
-     "name": "fix-brcmfmac-supplicant.sh",
-     "path": "install/hardware/apple/fix-brcmfmac-supplicant.sh",
-     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/hardware/apple/fix-brcmfmac-supplicant.sh",
-     "summary": "handshake itself. On these parts that offload fails against an access point in"
-    },
-    {
-     "name": "fix-spi-keyboard.sh",
-     "path": "install/hardware/apple/fix-spi-keyboard.sh",
-     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/hardware/apple/fix-spi-keyboard.sh",
-     "summary": ""
-    },
-    {
-     "name": "fix-suspend-nvme.sh",
-     "path": "install/hardware/apple/fix-suspend-nvme.sh",
-     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/hardware/apple/fix-suspend-nvme.sh",
-     "summary": "This prevents NVMe drives from failing to wake from sleep properly"
-    },
-    {
-     "name": "fix-t2.sh",
-     "path": "install/hardware/apple/fix-t2.sh",
-     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/hardware/apple/fix-t2.sh",
-     "summary": "Vendor: 106b (Apple), Device IDs: 1801 or 1802 (T2 Security Chip)"
-    },
-    {
-     "name": "fix-fkeys.sh",
-     "path": "install/hardware/fix-fkeys.sh",
-     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/hardware/fix-fkeys.sh",
-     "summary": ""
     }
    ],
    "dmiHints": []
@@ -31669,6 +32026,153 @@
    "dmiHints": []
   },
   {
+   "key": "apple-macbookpro16-2",
+   "vendor": "Apple",
+   "model": "MacBookPro16,2",
+   "aliases": [
+    "MacBookPro16,2"
+   ],
+   "variants": [],
+   "counts": {
+    "issues": 4,
+    "open": 3,
+    "closed": 1,
+    "discussions": 0
+   },
+   "components": [
+    {
+     "key": "multi-monitor",
+     "issues": 3
+    },
+    {
+     "key": "t2-mac",
+     "issues": 3
+    },
+    {
+     "key": "suspend-sleep",
+     "issues": 2
+    },
+    {
+     "key": "apple-silicon-asahi",
+     "issues": 1
+    },
+    {
+     "key": "touchpad-input",
+     "issues": 1
+    },
+    {
+     "key": "audio",
+     "issues": 1
+    },
+    {
+     "key": "boot-limine",
+     "issues": 1
+    },
+    {
+     "key": "intel-gpu",
+     "issues": 1
+    },
+    {
+     "key": "thunderbolt-dock",
+     "issues": 1
+    }
+   ],
+   "issues": [
+    {
+     "number": 22623,
+     "title": "Maximizing and unmaximizing/minimizing a floating window flashes desktop wallpaper behind background windows",
+     "url": "https://github.com/omacom/omarchy/issues/22623",
+     "state": "OPEN",
+     "components": [
+      "intel-gpu",
+      "multi-monitor",
+      "thunderbolt-dock"
+     ],
+     "createdAt": "2026-12-09T16:38:42Z"
+    },
+    {
+     "number": 19582,
+     "title": "MacBookPro16,2 (T2): internal mic captures nothing after resume from deep sleep (t2bce_audio)",
+     "url": "https://github.com/omacom/omarchy/issues/19582",
+     "state": "OPEN",
+     "components": [
+      "suspend-sleep",
+      "audio",
+      "boot-limine",
+      "t2-mac"
+     ],
+     "createdAt": "2026-11-20T16:36:30Z"
+    },
+    {
+     "number": 14011,
+     "title": "Keyboard backlight stays off after unlock: a repeated lock-screen blank saves 0 over the user's level",
+     "url": "https://github.com/omacom/omarchy/issues/14011",
+     "state": "CLOSED",
+     "components": [
+      "suspend-sleep",
+      "multi-monitor",
+      "touchpad-input",
+      "t2-mac"
+     ],
+     "createdAt": "2026-10-02T02:28:23Z"
+    },
+    {
+     "number": 13727,
+     "title": "T2 Macs get vulkan-asahi installed: Vulkan detection matches \"Non-VGA\" Apple T2 devices as an Apple GPU",
+     "url": "https://github.com/omacom/omarchy/issues/13727",
+     "state": "OPEN",
+     "components": [
+      "multi-monitor",
+      "t2-mac",
+      "apple-silicon-asahi"
+     ],
+     "createdAt": "2026-09-29T07:17:08Z"
+    }
+   ],
+   "issuesTruncated": false,
+   "quirkScripts": [
+    {
+     "name": "omarchy-hw-display",
+     "path": "bin/omarchy-hw-display",
+     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/bin/omarchy-hw-display",
+     "summary": "Print the most likely display backlight device."
+    },
+    {
+     "name": "fix-brcmfmac-supplicant.sh",
+     "path": "install/hardware/apple/fix-brcmfmac-supplicant.sh",
+     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/hardware/apple/fix-brcmfmac-supplicant.sh",
+     "summary": "handshake itself. On these parts that offload fails against an access point in"
+    },
+    {
+     "name": "fix-spi-keyboard.sh",
+     "path": "install/hardware/apple/fix-spi-keyboard.sh",
+     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/hardware/apple/fix-spi-keyboard.sh",
+     "summary": ""
+    },
+    {
+     "name": "fix-suspend-nvme.sh",
+     "path": "install/hardware/apple/fix-suspend-nvme.sh",
+     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/hardware/apple/fix-suspend-nvme.sh",
+     "summary": "This prevents NVMe drives from failing to wake from sleep properly"
+    },
+    {
+     "name": "fix-t2.sh",
+     "path": "install/hardware/apple/fix-t2.sh",
+     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/hardware/apple/fix-t2.sh",
+     "summary": "Vendor: 106b (Apple), Device IDs: 1801 or 1802 (T2 Security Chip)"
+    },
+    {
+     "name": "fix-fkeys.sh",
+     "path": "install/hardware/fix-fkeys.sh",
+     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/hardware/fix-fkeys.sh",
+     "summary": ""
+    }
+   ],
+   "dmiHints": [
+    "Apple / product: MacBookPro16,2 / v: 1.0"
+   ]
+  },
+  {
    "key": "apple-macbookpro9-2",
    "vendor": "Apple",
    "model": "MacBookPro9,2",
@@ -32586,131 +33090,6 @@
    "dmiHints": []
   },
   {
-   "key": "apple-macbookpro16-2",
-   "vendor": "Apple",
-   "model": "MacBookPro16,2",
-   "aliases": [
-    "MacBookPro16,2"
-   ],
-   "variants": [],
-   "counts": {
-    "issues": 3,
-    "open": 2,
-    "closed": 1,
-    "discussions": 0
-   },
-   "components": [
-    {
-     "key": "t2-mac",
-     "issues": 3
-    },
-    {
-     "key": "multi-monitor",
-     "issues": 2
-    },
-    {
-     "key": "suspend-sleep",
-     "issues": 2
-    },
-    {
-     "key": "apple-silicon-asahi",
-     "issues": 1
-    },
-    {
-     "key": "touchpad-input",
-     "issues": 1
-    },
-    {
-     "key": "audio",
-     "issues": 1
-    },
-    {
-     "key": "boot-limine",
-     "issues": 1
-    }
-   ],
-   "issues": [
-    {
-     "number": 19582,
-     "title": "MacBookPro16,2 (T2): internal mic captures nothing after resume from deep sleep (t2bce_audio)",
-     "url": "https://github.com/omacom/omarchy/issues/19582",
-     "state": "OPEN",
-     "components": [
-      "suspend-sleep",
-      "audio",
-      "boot-limine",
-      "t2-mac"
-     ],
-     "createdAt": "2026-11-20T16:36:30Z"
-    },
-    {
-     "number": 14011,
-     "title": "Keyboard backlight stays off after unlock: a repeated lock-screen blank saves 0 over the user's level",
-     "url": "https://github.com/omacom/omarchy/issues/14011",
-     "state": "CLOSED",
-     "components": [
-      "suspend-sleep",
-      "multi-monitor",
-      "touchpad-input",
-      "t2-mac"
-     ],
-     "createdAt": "2026-10-02T02:28:23Z"
-    },
-    {
-     "number": 13727,
-     "title": "T2 Macs get vulkan-asahi installed: Vulkan detection matches \"Non-VGA\" Apple T2 devices as an Apple GPU",
-     "url": "https://github.com/omacom/omarchy/issues/13727",
-     "state": "OPEN",
-     "components": [
-      "multi-monitor",
-      "t2-mac",
-      "apple-silicon-asahi"
-     ],
-     "createdAt": "2026-09-29T07:17:08Z"
-    }
-   ],
-   "issuesTruncated": false,
-   "quirkScripts": [
-    {
-     "name": "omarchy-hw-display",
-     "path": "bin/omarchy-hw-display",
-     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/bin/omarchy-hw-display",
-     "summary": "Print the most likely display backlight device."
-    },
-    {
-     "name": "fix-brcmfmac-supplicant.sh",
-     "path": "install/hardware/apple/fix-brcmfmac-supplicant.sh",
-     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/hardware/apple/fix-brcmfmac-supplicant.sh",
-     "summary": "handshake itself. On these parts that offload fails against an access point in"
-    },
-    {
-     "name": "fix-spi-keyboard.sh",
-     "path": "install/hardware/apple/fix-spi-keyboard.sh",
-     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/hardware/apple/fix-spi-keyboard.sh",
-     "summary": ""
-    },
-    {
-     "name": "fix-suspend-nvme.sh",
-     "path": "install/hardware/apple/fix-suspend-nvme.sh",
-     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/hardware/apple/fix-suspend-nvme.sh",
-     "summary": "This prevents NVMe drives from failing to wake from sleep properly"
-    },
-    {
-     "name": "fix-t2.sh",
-     "path": "install/hardware/apple/fix-t2.sh",
-     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/hardware/apple/fix-t2.sh",
-     "summary": "Vendor: 106b (Apple), Device IDs: 1801 or 1802 (T2 Security Chip)"
-    },
-    {
-     "name": "fix-fkeys.sh",
-     "path": "install/hardware/fix-fkeys.sh",
-     "sourceUrl": "https://github.com/omacom/omarchy/blob/v4.0.4/install/hardware/fix-fkeys.sh",
-     "summary": ""
-    }
-   ],
-   "dmiHints": []
-  },
-  {
    "key": "lenovo-thinkpad-l14",
    "vendor": "Lenovo",
    "model": "ThinkPad L14",
@@ -32868,6 +33247,151 @@
       "thunderbolt-dock"
      ],
      "createdAt": "2026-10-24T09:12:21Z"
+    }
+   ],
+   "issuesTruncated": false,
+   "quirkScripts": [],
+   "dmiHints": []
+  },
+  {
+   "key": "lenovo-thinkpad-p53",
+   "vendor": "Lenovo",
+   "model": "ThinkPad P53",
+   "aliases": [
+    "ThinkPad P53",
+    "Thinkpad P53"
+   ],
+   "variants": [],
+   "counts": {
+    "issues": 3,
+    "open": 1,
+    "closed": 2,
+    "discussions": 0
+   },
+   "components": [
+    {
+     "key": "nvidia",
+     "issues": 3
+    },
+    {
+     "key": "intel-gpu",
+     "issues": 2
+    },
+    {
+     "key": "multi-monitor",
+     "issues": 2
+    },
+    {
+     "key": "boot-limine",
+     "issues": 2
+    },
+    {
+     "key": "thunderbolt-dock",
+     "issues": 2
+    }
+   ],
+   "issues": [
+    {
+     "number": 22557,
+     "title": "4.6.0: after #21280, 4K monitor on the NVIDIA GPU flashes until a dock replug when Hyprland adopts the splash picture; plymouth.enable=0 avoids it (ThinkPad P53, WD19 dock)",
+     "url": "https://github.com/omacom/omarchy/issues/22557",
+     "state": "OPEN",
+     "components": [
+      "nvidia",
+      "intel-gpu",
+      "multi-monitor",
+      "boot-limine",
+      "thunderbolt-dock"
+     ],
+     "createdAt": "2026-12-09T06:19:42Z"
+    },
+    {
+     "number": 21274,
+     "title": "4.6.0rc2: external monitors on the NVIDIA GPU stay black after boot with the boot splash hold (hybrid Intel + NVIDIA ThinkPad P53, USB-C dock); plymouth.enable=0 fixes it",
+     "url": "https://github.com/omacom/omarchy/issues/21274",
+     "state": "CLOSED",
+     "components": [
+      "nvidia",
+      "intel-gpu",
+      "multi-monitor",
+      "boot-limine",
+      "thunderbolt-dock"
+     ],
+     "createdAt": "2026-12-02T08:15:52Z"
+    },
+    {
+     "number": 3186,
+     "title": "3.1.5 broke the terminal keybind",
+     "url": "https://github.com/omacom/omarchy/issues/3186",
+     "state": "CLOSED",
+     "components": [
+      "nvidia"
+     ],
+     "createdAt": "2025-11-05T16:30:40Z"
+    }
+   ],
+   "issuesTruncated": false,
+   "quirkScripts": [],
+   "dmiHints": []
+  },
+  {
+   "key": "lenovo-thinkpad-t470",
+   "vendor": "Lenovo",
+   "model": "ThinkPad T470",
+   "aliases": [
+    "ThinkPad T470",
+    "Thinkpad T470"
+   ],
+   "variants": [],
+   "counts": {
+    "issues": 3,
+    "open": 1,
+    "closed": 2,
+    "discussions": 2
+   },
+   "components": [
+    {
+     "key": "boot-limine",
+     "issues": 1
+    },
+    {
+     "key": "multi-monitor",
+     "issues": 1
+    },
+    {
+     "key": "touchpad-input",
+     "issues": 1
+    }
+   ],
+   "issues": [
+    {
+     "number": 22540,
+     "title": "Game Vibes › Cards: dragging a card or a run with a touchscreen snaps it back (canvas lacks `touch-action: none`)",
+     "url": "https://github.com/omacom/omarchy/issues/22540",
+     "state": "OPEN",
+     "components": [
+      "multi-monitor",
+      "touchpad-input"
+     ],
+     "createdAt": "2026-12-09T01:31:28Z"
+    },
+    {
+     "number": 8190,
+     "title": "ThinkPad T470 boot loop when TPM is visible but unresponsive",
+     "url": "https://github.com/omacom/omarchy/issues/8190",
+     "state": "CLOSED",
+     "components": [
+      "boot-limine"
+     ],
+     "createdAt": "2026-08-25T10:11:29Z"
+    },
+    {
+     "number": 4336,
+     "title": "Keybindings window being weird!",
+     "url": "https://github.com/omacom/omarchy/issues/4336",
+     "state": "CLOSED",
+     "components": [],
+     "createdAt": "2026-01-22T16:25:26Z"
     }
    ],
    "issuesTruncated": false,
@@ -33302,7 +33826,7 @@
     "issues": 2,
     "open": 2,
     "closed": 0,
-    "discussions": 2
+    "discussions": 3
    },
    "components": [
     {
@@ -34567,73 +35091,6 @@
    "dmiHints": []
   },
   {
-   "key": "lenovo-thinkpad-p53",
-   "vendor": "Lenovo",
-   "model": "ThinkPad P53",
-   "aliases": [
-    "ThinkPad P53",
-    "Thinkpad P53"
-   ],
-   "variants": [],
-   "counts": {
-    "issues": 2,
-    "open": 0,
-    "closed": 2,
-    "discussions": 0
-   },
-   "components": [
-    {
-     "key": "nvidia",
-     "issues": 2
-    },
-    {
-     "key": "intel-gpu",
-     "issues": 1
-    },
-    {
-     "key": "multi-monitor",
-     "issues": 1
-    },
-    {
-     "key": "boot-limine",
-     "issues": 1
-    },
-    {
-     "key": "thunderbolt-dock",
-     "issues": 1
-    }
-   ],
-   "issues": [
-    {
-     "number": 21274,
-     "title": "4.6.0rc2: external monitors on the NVIDIA GPU stay black after boot with the boot splash hold (hybrid Intel + NVIDIA ThinkPad P53, USB-C dock); plymouth.enable=0 fixes it",
-     "url": "https://github.com/omacom/omarchy/issues/21274",
-     "state": "CLOSED",
-     "components": [
-      "nvidia",
-      "intel-gpu",
-      "multi-monitor",
-      "boot-limine",
-      "thunderbolt-dock"
-     ],
-     "createdAt": "2026-12-02T08:15:52Z"
-    },
-    {
-     "number": 3186,
-     "title": "3.1.5 broke the terminal keybind",
-     "url": "https://github.com/omacom/omarchy/issues/3186",
-     "state": "CLOSED",
-     "components": [
-      "nvidia"
-     ],
-     "createdAt": "2025-11-05T16:30:40Z"
-    }
-   ],
-   "issuesTruncated": false,
-   "quirkScripts": [],
-   "dmiHints": []
-  },
-  {
    "key": "lenovo-thinkpad-t430s",
    "vendor": "Lenovo",
    "model": "ThinkPad T430S",
@@ -34780,51 +35237,6 @@
       "touchpad-input"
      ],
      "createdAt": "2026-08-30T21:09:15Z"
-    }
-   ],
-   "issuesTruncated": false,
-   "quirkScripts": [],
-   "dmiHints": []
-  },
-  {
-   "key": "lenovo-thinkpad-t470",
-   "vendor": "Lenovo",
-   "model": "ThinkPad T470",
-   "aliases": [
-    "ThinkPad T470",
-    "Thinkpad T470"
-   ],
-   "variants": [],
-   "counts": {
-    "issues": 2,
-    "open": 0,
-    "closed": 2,
-    "discussions": 2
-   },
-   "components": [
-    {
-     "key": "boot-limine",
-     "issues": 1
-    }
-   ],
-   "issues": [
-    {
-     "number": 8190,
-     "title": "ThinkPad T470 boot loop when TPM is visible but unresponsive",
-     "url": "https://github.com/omacom/omarchy/issues/8190",
-     "state": "CLOSED",
-     "components": [
-      "boot-limine"
-     ],
-     "createdAt": "2026-08-25T10:11:29Z"
-    },
-    {
-     "number": 4336,
-     "title": "Keybindings window being weird!",
-     "url": "https://github.com/omacom/omarchy/issues/4336",
-     "state": "CLOSED",
-     "components": [],
-     "createdAt": "2026-01-22T16:25:26Z"
     }
    ],
    "issuesTruncated": false,

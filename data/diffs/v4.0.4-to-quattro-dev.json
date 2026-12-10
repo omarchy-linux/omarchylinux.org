@@ -1172,6 +1172,7 @@
       "omarchy-hw-aarch64-gb10",
       "omarchy-hw-aarch64-n1x",
       "omarchy-hw-aarch64-qualcomm",
+      "omarchy-hw-amd-gfx6-8",
       "omarchy-hw-apple-silicon",
       "omarchy-hw-elgato-camlink-4k",
       "omarchy-hw-facetimehd",
@@ -2207,6 +2208,15 @@
       {
         "fields": {
           "summary": [
+            "Update system firmware using fwupd. Ensures the fwupd EFI binary is installed",
+            "Update system firmware using fwupd"
+          ]
+        },
+        "name": "omarchy-update-firmware"
+      },
+      {
+        "fields": {
+          "summary": [
             "Ensure the Omarchy and Arch keyring packages are installed and populated",
             "Ensure the Omarchy, Arch and (on aarch64) Arch Linux ARM keyring packages are installed and populated"
           ]
@@ -2258,11 +2268,11 @@
       }
     ],
     "counts": {
-      "added": 296,
-      "changed": 73,
+      "added": 297,
+      "changed": 74,
       "from": 444,
       "removed": 31,
-      "to": 709
+      "to": 710
     },
     "removed": [
       "omarchy-install-chromium-google-account",

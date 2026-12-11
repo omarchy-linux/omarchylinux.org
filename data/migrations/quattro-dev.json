@@ -1,5 +1,5 @@
 {
-  "count": 445,
+  "count": 449,
   "generatedFrom": "data/source/quattro-dev/migrations",
   "migrations": [
     {
@@ -6869,6 +6869,44 @@
       ]
     },
     {
+      "body": "echo \"Install the generation-correct Intel VAAPI driver\"\n\n# The Intel VA-API driver packages are only available on x86.\nomarchy-hw-x86 || exit 0\n\n# Existing installs could miss a driver entirely (Intel GPUs whose lspci name\n# is not \"HD Graphics\" / \"GMA\") or get intel-media-driver on Haswell-class\n# parts that need libva-intel-driver. Hybrid NVIDIA laptops still encode on\n# the iGPU; screen recording then fails vaInitialize until the Intel package\n# is present. Idempotent: omarchy-pkg-add is a no-op when the package is there.\n#\n# A missing helper must not count as \"no Intel GPU\" — that would write the\n# completion marker and never retry. Exit 1 so omarchy-migrate leaves it pending.\n\nif ! command -v omarchy-hw-intel-vaapi-driver >/dev/null; then\n  echo \"omarchy-hw-intel-vaapi-driver is not on PATH\" >&2\n  exit 1\nfi\n\n# One package per line. Both iHD and i965 when an old iGPU sits next to a\n# later Intel GPU — the display node still needs i965.\nwhile IFS= read -r driver; do\n  [[ -n $driver ]] || continue\n  if [[ $driver == \"intel-media-driver\" ]]; then\n    omarchy-pkg-add intel-media-driver libvpl vpl-gpu-rt\n  elif [[ $driver == \"libva-intel-driver\" ]]; then\n    omarchy-pkg-add libva-intel-driver\n  fi\ndone < <(omarchy-hw-intel-vaapi-driver || true)",
+      "bodyTruncated": false,
+      "date": "2026-12-02T07:22:19Z",
+      "description": "Install the generation-correct Intel VAAPI driver",
+      "file": "1796196139.sh",
+      "lineCount": 29,
+      "packagesAdded": [
+        "intel-media-driver",
+        "libva-intel-driver",
+        "libvpl",
+        "vpl-gpu-rt"
+      ],
+      "packagesRemoved": [],
+      "path": "migrations/1796196139.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796196139.sh",
+      "timestamp": 1796196139,
+      "touches": []
+    },
+    {
+      "body": "echo \"Configure s2idle sleep on the HP OmniBook X 14-kr1xxx\"\n\nif ! omarchy-hw-aarch64-qualcomm || ! omarchy-hw-match-device-tree hp,omnibook-x14-kr1xxx; then\n  exit 0\nfi\n\nunit_src=\"$OMARCHY_PATH/default/systemd/system/omarchy-hp-omnibook-x14-kr1-sleep.service\"\nunit_dst=\"/etc/systemd/system/omarchy-hp-omnibook-x14-kr1-sleep.service\"\nhook_src=\"$OMARCHY_PATH/default/systemd/system-sleep/hp-omnibook-x14-kr1-sleep\"\nhook_dst=\"/usr/lib/systemd/system-sleep/hp-omnibook-x14-kr1-sleep\"\n\nif [[ ! -f $unit_src || ! -f $hook_src ]]; then\n  echo \"Waiting for the omarchy-settings package that ships the HP OmniBook sleep service and hook\" >&2\n  exit 75\nfi\n\nif [[ -f $unit_dst && -x $hook_dst &&\n  ! -e /etc/systemd/sleep.conf.d/60-hp-omnibook-x14-kr1.conf &&\n  ! -e /etc/udev/rules.d/90-hp-omnibook-x14-kr1-sleep.rules ]] &&\n  cmp -s \"$unit_src\" \"$unit_dst\" &&\n  cmp -s \"$hook_src\" \"$hook_dst\" &&\n  systemctl is-enabled -q omarchy-hp-omnibook-x14-kr1-sleep.service 2>/dev/null; then\n  exit 0\nfi\n\nsudo env PATH=\"$PATH\" OMARCHY_PATH=\"$OMARCHY_PATH\" \\\n  bash -euo pipefail -c 'source \"$OMARCHY_PATH/install/hardware/hp/fix-hp-omnibook-x14-kr1-sleep.sh\"'",
+      "bodyTruncated": false,
+      "date": "2026-12-02T08:53:08Z",
+      "description": "Configure s2idle sleep on the HP OmniBook X 14-kr1xxx",
+      "file": "1796201588.sh",
+      "lineCount": 27,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796201588.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796201588.sh",
+      "timestamp": 1796201588,
+      "touches": [
+        "/etc/systemd/sleep.conf.d/60-hp-omnibook-x14-kr1.conf",
+        "/etc/systemd/system/omarchy-hp-omnibook-x14-kr1-sleep.service",
+        "/etc/udev/rules.d/90-hp-omnibook-x14-kr1-sleep.rules",
+        "/usr/lib/systemd/system-sleep/hp-omnibook-x14-kr1-sleep"
+      ]
+    },
+    {
       "body": "echo \"Give a console keymap the XKB layout the boot splash types the disk password with, where the splash's migration skipped it\"\n\n# 1795834060 skipped this on a machine whose edited omarchy_hooks.conf still set\n# Plymouth's line, then marked itself done, so merging the .pacnew later left the\n# splash a KEYMAP it cannot type with. Machine-wide, like that migration.\nmarker=/var/lib/omarchy/migrations/1796207640\n[[ ! -e $marker ]] || exit 0\n\nhooks=$(bash -c 'source <(cat -- /etc/mkinitcpio.conf /etc/mkinitcpio.conf.d/*.conf 2>/dev/null) && echo \" ${HOOKS[*]} \"')\npending=\"\"\nif [[ -e /etc/mkinitcpio.conf.d/omarchy_hooks.conf.pacnew && $hooks == *\" udev \"* && $hooks == *\" plymouth \"* && $hooks != *\" systemd \"* ]]; then\n  pending=$(bash -c '\n    files=(/etc/mkinitcpio.conf)\n    for file in /etc/mkinitcpio.conf.d/*.conf; do\n      if [[ $file == */omarchy_hooks.conf ]]; then\n        file+=.pacnew\n      fi\n      files+=(\"$file\")\n    done\n    source <(cat -- \"${files[@]}\" 2>/dev/null) && echo \" ${HOOKS[*]} \"\n  ')\nfi\n\n# Recorded before the lines go in, so a failed rebuild is retried once they are\n# there and the keymap no longer needs them.\nrebuild=$marker.rebuild\n\nsource \"$OMARCHY_PATH/install/provisioning/setup-form.sh\"\nvconsole_keymap=$(unset KEYMAP XKBLAYOUT; . /etc/vconsole.conf 2>/dev/null || true; [[ -n ${XKBLAYOUT:-} ]] || printf %s \"${KEYMAP:-}\")\nif [[ $hooks == *\" omarchy-splash \"* || $pending == *\" omarchy-splash \"* ]] && vconsole_xkb=$(omarchy_keymap_xkb_settings \"$vconsole_keymap\"); then\n  echo \"Giving console keymap $vconsole_keymap the XKB layout the boot splash types the disk password with\"\n  sudo install -Dm644 /dev/null \"$rebuild\"\n  { [[ -z $(tail -c 1 /etc/vconsole.conf) ]] || echo; printf '%s\\n' \"$vconsole_xkb\"; } | sudo tee -a /etc/vconsole.conf >/dev/null\nfi\n\n# Only an image the splash draws reads the new lines.\nif [[ -e $rebuild && $hooks == *\" omarchy-splash \"* ]] && ! sudo omarchy-update-boot-splash; then\n  echo \"A boot image was not rebuilt. Fix the error above, then run omarchy-migrate again before rebooting.\" >&2\n  exit 1\nfi",
       "bodyTruncated": true,
       "date": "2026-12-02T10:34:00Z",
@@ -7444,6 +7482,25 @@
       ]
     },
     {
+      "body": "echo \"Enable speaker tuning for the Lenovo Yoga Slim 7x 14Q8X9 (83ED)\"\n\nsku=$(cat /sys/class/dmi/id/product_sku 2>/dev/null || true)\nif [[ ${sku,,} != \"lenovo_mt_83ed_bu_idea_fm_yoga slim 7 14q8x9\" ]]; then\n  exit 0\nfi\n\n# The internal speaker sink is unavailable while Omarchy keeps the DSP off.\nif [[ -e /etc/modprobe.d/qualcomm-adsp-nofw.conf ]]; then\n  exit 0\nfi\n\ntuning_conf=\"$OMARCHY_PATH/default/audio/tunings/lenovo-yoga-slim7x-14q8x9/tuning.conf\"\nif [[ ! -r $tuning_conf ]]; then\n  echo \"Waiting for omarchy-settings to ship the lenovo-yoga-slim7x-14q8x9 speaker tuning\"\n  exit 75\nfi\n\nomarchy-pkg-add lsp-plugins-lv2\n\n# An update from a TTY or SSH has no audio session yet, so keep this migration\n# pending for the next graphical login without failing the update.\nif ! pactl info >/dev/null 2>&1; then\n  echo \"Waiting for an audio session to apply speaker tuning\"\n  exit 75\nfi\n\n# Preserve an existing EasyEffects setup rather than failing updates when\n# omarchy-audio-tuning refuses to coexist with it.\nif pactl list sinks short 2>/dev/null | awk '{print $2}' | grep -qx easyeffects_sink ||\n  pgrep -u \"$(id -u)\" -x easyeffects >/dev/null 2>&1 ||\n  systemctl --user is-active --quiet easyeffects.service 2>/dev/null; then\n  echo \"Skipping automatic speaker tuning while EasyEffects is active. To switch later, stop EasyEffects and run: omarchy audio tuning on\"\n  exit 0\nfi\n\nif ! omarchy-audio-tuning on; then\n  # Removing the DSP blacklist takes effect after reboot.\n  if [[ -f $HOME/.local/state/omarchy/reboot-required ]]; then\n    source \"$tuning_conf\"",
+      "bodyTruncated": true,
+      "date": "2026-12-07T15:51:08Z",
+      "description": "Enable speaker tuning for the Lenovo Yoga Slim 7x 14Q8X9 (83ED)",
+      "file": "1796658668.sh",
+      "lineCount": 48,
+      "packagesAdded": [
+        "lsp-plugins-lv2"
+      ],
+      "packagesRemoved": [],
+      "path": "migrations/1796658668.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796658668.sh",
+      "timestamp": 1796658668,
+      "touches": [
+        "/etc/modprobe.d/qualcomm-adsp-nofw.conf",
+        "~/.local/state/omarchy/reboot-required"
+      ]
+    },
+    {
       "body": "echo \"Replace the theme's hex gum colors in the session environment with palette colors\"\n\n# Gum used to be styled from per-theme hex values that Hyprland exported at login,\n# and uwsm carried them into the systemd user environment every app launches from.\n# Gum now takes ANSI palette numbers from default/hypr/gum.lua. Until the next\n# login, the running session would keep painting the login-time theme's hex\n# colors, backgrounds included, so swap them out now.\nsystemctl --user show-environment >/dev/null 2>&1 || exit 0\n\nstale=()\nwhile IFS='=' read -r key value; do\n  if [[ $key =~ ^(GUM_[A-Z_]+|FOREGROUND|BACKGROUND|BORDER_FOREGROUND|BORDER_BACKGROUND)$ && $value == \"#\"* ]]; then\n    stale+=(\"$key\")\n  fi\ndone < <(systemctl --user show-environment)\n\nif (( ${#stale[@]} > 0 )); then\n  systemctl --user unset-environment \"${stale[@]}\"\nfi\n\npalette=()\nwhile IFS=$'\\t' read -r key value; do\n  palette+=(\"$key=$value\")\ndone < <(awk -F'\"' '/^ *GUM_[A-Z_]+ = \"[0-9]+\",/ { gsub(/[ =]/, \"\", $1); print $1 \"\\t\" $2 }' \"$OMARCHY_PATH/default/hypr/gum.lua\")\n\nif (( ${#palette[@]} > 0 )); then\n  systemctl --user set-environment \"${palette[@]}\"\nfi",
       "bodyTruncated": false,
       "date": "2026-12-08T14:14:55Z",
@@ -7455,6 +7512,20 @@
       "path": "migrations/1796739295.sh",
       "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796739295.sh",
       "timestamp": 1796739295,
+      "touches": []
+    },
+    {
+      "body": "echo \"Enable the Microsoft Surface Laptop 8 front camera relay and tuning\"\n\nif ! omarchy-hw-aarch64-qualcomm || ! omarchy-hw-match-device-tree microsoft,surface-laptop-8-13p8 microsoft,surface-laptop-8-15; then\n  exit 0\nfi\n\n# microsoft-surface-laptop-8-support brings the camera plumbing and tuning from 1-9.\n# Skip machines where the owner removed it: an update does not bring it back.\nomarchy-pkg-present microsoft-surface-laptop-8-support || exit 0\nsupport_version=$(pacman -Q microsoft-surface-laptop-8-support 2>/dev/null | awk '{print $2}')\nif (( $(vercmp \"$support_version\" 1-9) < 0 )); then\n  echo \"Waiting for microsoft-surface-laptop-8-support 1-9 to land in the repository\"\n  exit 75\nfi\n\ncamera_dt_node=\"/sys/firmware/devicetree/base/soc@0/cci@ac16000/i2c-bus@1/camera@36\"\nif [[ ! -e $camera_dt_node ]]; then\n  # A custom kernel or boot loader never boots linux-omarchy-dtbs's tree.\n  omarchy-pkg-present linux-omarchy-dtbs || exit 0\n  backends=$(omarchy-boot-backend --managed 2>/dev/null || true)\n  [[ -n $backends && $backends != \"none\" ]] || exit 0\n\n  echo \"Waiting for the Surface Laptop 8 front camera device-tree node after reboot\"\n  omarchy-state set reboot-required\n  exit 75\nfi\n\n# Don't wait for the loopback device: an owner's own v4l2loopback setup may\n# never name one \"Front Camera\". The relay retries until it appears.\nif ! grep -qsx \"Front Camera\" /sys/devices/virtual/video4linux/*/name; then\n  sudo udevadm control --reload-rules || true\n  sudo udevadm trigger --subsystem-match=dma_heap || true\n  sudo modprobe v4l2loopback || true\n  if ! grep -qsx \"Front Camera\" /sys/devices/virtual/video4linux/*/name; then\n    omarchy-state set reboot-required\n  fi\nfi\n\nif ! omarchy-camera-tuning on; then\n  echo \"Camera tuning not applied yet. After logging in, run: omarchy camera tuning on\" >&2",
+      "bodyTruncated": true,
+      "date": "2026-12-09T23:28:56Z",
+      "description": "Enable the Microsoft Surface Laptop 8 front camera relay and tuning",
+      "file": "1796858936.sh",
+      "lineCount": 42,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796858936.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796858936.sh",
+      "timestamp": 1796858936,
       "touches": []
     }
   ],

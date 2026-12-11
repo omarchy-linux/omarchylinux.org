@@ -1071,6 +1071,7 @@
       "omarchy-agent-account-threshold",
       "omarchy-agent-account-transfer",
       "omarchy-agent-account-use",
+      "omarchy-agent-cpu-supported",
       "omarchy-agent-instructions",
       "omarchy-agent-integrate-herdr",
       "omarchy-agent-launcher",
@@ -1107,6 +1108,7 @@
       "omarchy-apply-fingerprint-pam",
       "omarchy-apply-gpu-memory",
       "omarchy-apply-high-memory",
+      "omarchy-apply-hp-omnibook-x14-kr1-sleep",
       "omarchy-apply-n1x-gpu-memory",
       "omarchy-apply-pacman",
       "omarchy-ascii",
@@ -1176,6 +1178,7 @@
       "omarchy-hw-apple-silicon",
       "omarchy-hw-elgato-camlink-4k",
       "omarchy-hw-facetimehd",
+      "omarchy-hw-intel-vaapi-driver",
       "omarchy-hw-match-device-tree",
       "omarchy-hw-n1x",
       "omarchy-hw-nvidia-display",
@@ -2268,11 +2271,11 @@
       }
     ],
     "counts": {
-      "added": 297,
+      "added": 300,
       "changed": 74,
       "from": 444,
       "removed": 31,
-      "to": 710
+      "to": 713
     },
     "removed": [
       "omarchy-install-chromium-google-account",
@@ -3624,9 +3627,9 @@
   "migrations": {
     "counts": {
       "from": 106,
-      "new": 339,
+      "new": 343,
       "removed": 0,
-      "to": 445
+      "to": 449
     },
     "new": [
       {
@@ -5145,6 +5148,16 @@
         "file": "1796190364.sh"
       },
       {
+        "date": "2026-12-02T07:22:19Z",
+        "description": "Install the generation-correct Intel VAAPI driver",
+        "file": "1796196139.sh"
+      },
+      {
+        "date": "2026-12-02T08:53:08Z",
+        "description": "Configure s2idle sleep on the HP OmniBook X 14-kr1xxx",
+        "file": "1796201588.sh"
+      },
+      {
         "date": "2026-12-02T10:34:00Z",
         "description": "Give a console keymap the XKB layout the boot splash types the disk password with, where the splash's migration skipped it",
         "file": "1796207640.sh"
@@ -5320,9 +5333,19 @@
         "file": "1796630073.sh"
       },
       {
+        "date": "2026-12-07T15:51:08Z",
+        "description": "Enable speaker tuning for the Lenovo Yoga Slim 7x 14Q8X9 (83ED)",
+        "file": "1796658668.sh"
+      },
+      {
         "date": "2026-12-08T14:14:55Z",
         "description": "Replace the theme's hex gum colors in the session environment with palette colors",
         "file": "1796739295.sh"
+      },
+      {
+        "date": "2026-12-09T23:28:56Z",
+        "description": "Enable the Microsoft Surface Laptop 8 front camera relay and tuning",
+        "file": "1796858936.sh"
       }
     ],
     "removed": []

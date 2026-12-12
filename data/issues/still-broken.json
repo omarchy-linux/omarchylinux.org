@@ -1,7 +1,7 @@
 {
  "source": "github.com/omacom/omarchy",
- "fetchedAt": "2026-12-11T21:02:58.201201+00:00",
- "derivedAt": "2026-12-11T21:13:21.306385+00:00",
+ "fetchedAt": "2026-12-12T19:49:36.775219+00:00",
+ "derivedAt": "2026-12-12T19:59:36.653071+00:00",
  "criteria": {
   "stateReason": "COMPLETED",
   "minPostCloseComments": 2,
@@ -17,14 +17,48 @@
   ],
   "commentWindow": "last 5 comments fetched per closed issue"
  },
- "count": 44,
+ "count": 45,
  "funnel": {
-  "completedIssues": 3386,
-  "withFetchedComments": 2184,
+  "completedIssues": 3392,
+  "withFetchedComments": 2189,
   "withAtLeastOnePostCloseMarker": 156,
-  "withAtLeastTwoPostCloseMarkers": 44
+  "withAtLeastTwoPostCloseMarkers": 45
  },
  "issues": [
+  {
+   "number": 22401,
+   "title": "[stable] omarchy update fails: nvidia-utils 620.85.02 promoted to stable, but the stable Arch snapshot's nvidia-open (stock linux kernel) pins 620.73.04",
+   "url": "https://github.com/omacom/omarchy/issues/22401",
+   "state": "CLOSED",
+   "stateReason": "COMPLETED",
+   "closedAt": "2026-12-08T22:42:01Z",
+   "closer": null,
+   "fixedBy": [
+    5226,
+    5227,
+    5230
+   ],
+   "components": [
+    "nvidia"
+   ],
+   "comments": 10,
+   "postCloseComments": 2,
+   "sampleSnippets": [
+    {
+     "author": "Linar46",
+     "createdAt": "2026-12-10T14:31:43Z",
+     "url": "https://github.com/omacom/omarchy/issues/22401#issuecomment-7589347600",
+     "snippet": "Still reproducible on stable after `nvidia-open 620.85.02-1` was published (the \"fixed live now\" above). Same machine shape: dual kernel (`linux 7.3.6.arch1-2` kept by migration 1789325478 + `linux-omarchy`).\n\n```\n$ omarchy update -y\n:: Starting full system upgrade...\n:: installing nvidia-utils (620"
+    },
+    {
+     "author": "GLNXT",
+     "createdAt": "2026-12-12T16:20:54Z",
+     "url": "https://github.com/omacom/omarchy/issues/22401#issuecomment-7655448463",
+     "snippet": "### Reproduced on omarchy 4.6.1-1 (stable, 2026-12-12) — plus the migration-queue cascade after the repo-qualified workaround\n\nConfirming @Linar46's repo-order finding on current stable: omarchy 4.6.1-1, `pkgs.omarchy.org/stable`, dual kernel (`linux-omarchy 1:7.3.6-17` + `linux 7.3.6.arch1-2`), RTX"
+    }
+   ],
+   "lastActivity": "2026-12-12T16:20:54Z"
+  },
   {
    "number": 17922,
    "title": "Omarchy Quattro RS 4.5 ISO/USB Installation Failure",

@@ -1,5 +1,5 @@
 {
-  "count": 449,
+  "count": 450,
   "generatedFrom": "data/source/quattro-dev/migrations",
   "migrations": [
     {
@@ -7527,6 +7527,22 @@
       "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796858936.sh",
       "timestamp": 1796858936,
       "touches": []
+    },
+    {
+      "body": "echo \"Hold CX at minimum operating level during sleep on the ASUS Zenbook 14 (UX3480QA)\"\n\n# See install/hardware/asus/fix-asus-zenbook-14-ux3480qa-boot.sh. Stage only\n# the kernel command line drop-in and rebuild the boot image without rewriting\n# /etc/systemd/sleep.conf.d/zenbook-14-ux3480qa.conf, so any owner who switched\n# to s2idle to avoid #21444 hard resets keeps their setting untouched. The done\n# marker goes down after the rebuild: a failed rebuild leaves this pending and\n# the next run retries both. The marker is machine-wide, so a second user's run\n# does nothing.\ndone_marker=/var/lib/omarchy/migrations/1796950673-done\n\nif [[ -e $done_marker ]] || ! omarchy-hw-aarch64-qualcomm || ! omarchy-hw-match \"UX3480QA\"; then\n  exit 0\nfi\n\nsudo omarchy-boot-cmdline set zenbook-14-ux3480qa qcom_aoss.prevent_cx_collapse=1\n\nif ! sudo omarchy-boot-rebuild; then\n  echo \"A boot image was not rebuilt. Fix the error above, then run omarchy-migrate again before rebooting.\" >&2\n  exit 1\nfi\n\nomarchy-state set reboot-required\nsudo install -Dm644 /dev/null \"$done_marker\"",
+      "bodyTruncated": false,
+      "date": "2026-12-11T00:57:53Z",
+      "description": "Hold CX at minimum operating level during sleep on the ASUS Zenbook 14 (UX3480QA)",
+      "file": "1796950673.sh",
+      "lineCount": 24,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796950673.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796950673.sh",
+      "timestamp": 1796950673,
+      "touches": [
+        "/var/lib/omarchy/migrations/1796950673-done"
+      ]
     }
   ],
   "prerelease": true,

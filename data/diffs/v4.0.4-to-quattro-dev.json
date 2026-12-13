@@ -182,8 +182,20 @@
         "label": null
       },
       {
+        "chord": "XF86CameraAccessToggle",
+        "label": "Sync camera privacy"
+      },
+      {
         "chord": "XF86Display",
         "label": "Cycle workspace layout"
+      },
+      {
+        "chord": "XF86PerformanceMode",
+        "label": "Cycle power profile"
+      },
+      {
+        "chord": "XF86WebCam",
+        "label": "Sync camera privacy"
       }
     ],
     "changedAction": [
@@ -917,13 +929,13 @@
       }
     ],
     "counts": {
-      "added": 46,
+      "added": 49,
       "changedAction": 91,
       "from": 228,
       "fromRecords": 228,
       "removed": 32,
-      "to": 242,
-      "toRecords": 242
+      "to": 245,
+      "toRecords": 245
     },
     "note": null,
     "removed": [
@@ -1129,6 +1141,7 @@
       "omarchy-branding-about-cpu",
       "omarchy-camera",
       "omarchy-camera-guard",
+      "omarchy-camera-privacy",
       "omarchy-camera-relay",
       "omarchy-camera-relay-daemon",
       "omarchy-camera-tuning",
@@ -1238,6 +1251,7 @@
       "omarchy-install-video-decode",
       "omarchy-kernel",
       "omarchy-language",
+      "omarchy-launch-app",
       "omarchy-launch-browser-prewarm",
       "omarchy-launch-files",
       "omarchy-launch-files-cwd",
@@ -1262,6 +1276,7 @@
       "omarchy-network-wifi-powersave",
       "omarchy-pkg-add-curated",
       "omarchy-pkg-defaults",
+      "omarchy-powerprofiles-cycle",
       "omarchy-powerprofiles-floor",
       "omarchy-powerprofiles-monitor",
       "omarchy-provision-hardware",
@@ -1310,6 +1325,7 @@
       "omarchy-security-ssh-sync",
       "omarchy-security-sshd",
       "omarchy-security-sudoless-docker",
+      "omarchy-security-tpm",
       "omarchy-setup-git",
       "omarchy-setup-hostname",
       "omarchy-setup-input",
@@ -1323,6 +1339,7 @@
       "omarchy-system-lid-open",
       "omarchy-system-login",
       "omarchy-system-login-recover",
+      "omarchy-system-session",
       "omarchy-system-sleep-facetimehd",
       "omarchy-system-stats-memory",
       "omarchy-system-tiny",
@@ -2014,6 +2031,15 @@
       {
         "fields": {
           "summary": [
+            "Restart an application by killing it and relaunching via uwsm.",
+            "Restart an application by killing and relaunching it"
+          ]
+        },
+        "name": "omarchy-restart-app"
+      },
+      {
+        "fields": {
+          "summary": [
             "Reload hyprland configuration (used by the Omarchy theme switching).",
             "Reload the Hyprland configuration, from inside or outside the session."
           ]
@@ -2272,11 +2298,11 @@
       }
     ],
     "counts": {
-      "added": 301,
-      "changed": 74,
+      "added": 306,
+      "changed": 75,
       "from": 444,
       "removed": 31,
-      "to": 714
+      "to": 719
     },
     "removed": [
       "omarchy-install-chromium-google-account",
@@ -2534,6 +2560,7 @@
       "setup.security.ssh.stop-logins",
       "setup.security.ssh.switch",
       "setup.security.ssh.sync",
+      "setup.security.tpm",
       "system.about",
       "system.firmware",
       "system.snapshots",
@@ -3528,6 +3555,15 @@
       {
         "fields": {
           "action": [
+            "uwsm-app -- localsend",
+            "omarchy-launch-app -- localsend"
+          ]
+        },
+        "id": "trigger.share.receive"
+      },
+      {
+        "fields": {
+          "action": [
             null,
             "omarchy-launch-floating-terminal-with-presentation omarchy-security-password"
           ]
@@ -3536,11 +3572,11 @@
       }
     ],
     "counts": {
-      "added": 250,
-      "changed": 103,
+      "added": 251,
+      "changed": 104,
       "from": 333,
       "removed": 80,
-      "to": 503
+      "to": 504
     },
     "removed": [
       "about",
@@ -3628,9 +3664,9 @@
   "migrations": {
     "counts": {
       "from": 106,
-      "new": 344,
+      "new": 347,
       "removed": 0,
-      "to": 450
+      "to": 453
     },
     "new": [
       {
@@ -5352,6 +5388,21 @@
         "date": "2026-12-11T00:57:53Z",
         "description": "Hold CX at minimum operating level during sleep on the ASUS Zenbook 14 (UX3480QA)",
         "file": "1796950673.sh"
+      },
+      {
+        "date": "2026-12-12T19:19:32Z",
+        "description": "Hard-protect the desktop session's memory and kill apps on pressure alone",
+        "file": "1797103172.sh"
+      },
+      {
+        "date": "2026-12-12T21:08:52Z",
+        "description": "Keep the hibernation swapfile for hibernating only",
+        "file": "1797109732.sh"
+      },
+      {
+        "date": "2026-12-13T17:22:07Z",
+        "description": "Put ~/.local/bin ahead of system binaries for SSH commands, as in a shell",
+        "file": "1797182527.sh"
       }
     ],
     "removed": []

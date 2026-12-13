@@ -1,5 +1,5 @@
 {
-  "count": 450,
+  "count": 453,
   "generatedFrom": "data/source/quattro-dev/migrations",
   "migrations": [
     {
@@ -7542,6 +7542,63 @@
       "timestamp": 1796950673,
       "touches": [
         "/var/lib/omarchy/migrations/1796950673-done"
+      ]
+    },
+    {
+      "body": "echo \"Hard-protect the desktop session's memory and kill apps on pressure alone\"\n\n# These drop-ins are not pacman backup files, so their content only lacks\n# MemoryMin until the omarchy-settings package that ships it lands; any value\n# counts, so a hand edit never holds the queue.\nfor req in \\\n  /etc/systemd/system/user.slice.d/10-omarchy-memory.conf \\\n  /etc/systemd/system/user-.slice.d/10-omarchy-memory.conf \\\n  /etc/systemd/system/user@.service.d/20-omarchy-memory.conf; do\n  if ! grep -q '^MemoryMin=' \"$req\" 2>/dev/null; then\n    echo \"Waiting for the omarchy-settings package that hard-protects session.slice\" >&2\n    exit 75\n  fi\ndone\n\nuid=$(id -u)\nfor unit in user.slice \"user-$uid.slice\" \"user@$uid.service\"; do\n  if [[ $(systemctl show -p MemoryMin --value \"$unit\" 2>/dev/null) != \"1073741824\" ]]; then\n    sudo systemctl daemon-reload\n    break\n  fi\ndone\n\nif systemctl --user show-environment >/dev/null 2>&1; then\n  systemctl --user daemon-reload\nfi",
+      "bodyTruncated": false,
+      "date": "2026-12-12T19:19:32Z",
+      "description": "Hard-protect the desktop session's memory and kill apps on pressure alone",
+      "file": "1797103172.sh",
+      "lineCount": 26,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1797103172.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1797103172.sh",
+      "timestamp": 1797103172,
+      "touches": [
+        "/etc/systemd/system/user-.slice.d/10-omarchy-memory.conf",
+        "/etc/systemd/system/user.slice.d/10-omarchy-memory.conf",
+        "/etc/systemd/system/user@.service.d/20-omarchy-memory.conf"
+      ]
+    },
+    {
+      "body": "echo \"Keep the hibernation swapfile for hibernating only\"\n\n# Only machines with hibernation set up, and not already fully converted.\n[[ -f /etc/mkinitcpio.conf.d/omarchy_resume.conf ]] &&\n  grep -q '^HOOKS+=(resume)$' /etc/mkinitcpio.conf.d/omarchy_resume.conf || exit 0\nawk '$1 == \"/swap/swapfile\" && $3 == \"swap\" { found = 1 } END { exit !found }' /etc/fstab 2>/dev/null || exit 0\nif awk '$1 == \"/swap/swapfile\" && $3 == \"swap\" && $4 ~ /(^|,)noauto(,|$)/ { found = 1 } END { exit !found }' /etc/fstab &&\n  [[ -f /etc/systemd/system/omarchy-hibernate-swap.service &&\n    -f /etc/systemd/system/systemd-logind.service.d/10-omarchy-hibernate-swap.conf ]]; then\n  exit 0\nfi\n\nif [[ ! -f $OMARCHY_PATH/default/systemd/system/omarchy-hibernate-swap.service ]]; then\n  echo \"Waiting for the Omarchy package that ships omarchy-hibernate-swap.service\" >&2\n  exit 75\nfi\n\n# Setup sees hibernation configured and only sets the swapfile aside. An active\n# swapfile stays on until the next boot, when logind has read that it may\n# hibernate without it.\nomarchy-hibernation-setup",
+      "bodyTruncated": false,
+      "date": "2026-12-12T21:08:52Z",
+      "description": "Keep the hibernation swapfile for hibernating only",
+      "file": "1797109732.sh",
+      "lineCount": 21,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1797109732.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1797109732.sh",
+      "timestamp": 1797109732,
+      "touches": [
+        "/etc/fstab",
+        "/etc/mkinitcpio.conf.d/omarchy_resume.conf",
+        "/etc/systemd/system/omarchy-hibernate-swap.service",
+        "/etc/systemd/system/systemd-logind.service.d/10-omarchy-hibernate-swap.conf"
+      ]
+    },
+    {
+      "body": "echo \"Put ~/.local/bin ahead of system binaries for SSH commands, as in a shell\"\n\n# What a user installed for themselves in ~/.local/bin lost to a copy in\n# /usr/local/bin or /usr/bin: the PAM PATH listed it last. Only the exact line\n# Omarchy wrote is changed.\npam_env=/etc/security/pam_env.conf\nold_path='PATH DEFAULT=@{HOME}/.local/state/omarchy/agent-accounts/bin:@{HOME}/.local/share/mise/shims:/usr/local/sbin:/usr/local/bin:/usr/bin:@{HOME}/.local/bin'\nnew_path='PATH DEFAULT=@{HOME}/.local/state/omarchy/agent-accounts/bin:@{HOME}/.local/share/mise/shims:@{HOME}/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/bin'\nif grep -qxF \"$old_path\" \"$pam_env\"; then\n  sudo sed -i \"s|^${old_path//./\\\\.}\\$|${new_path}|\" \"$pam_env\"\nfi",
+      "bodyTruncated": false,
+      "date": "2026-12-13T17:22:07Z",
+      "description": "Put ~/.local/bin ahead of system binaries for SSH commands, as in a shell",
+      "file": "1797182527.sh",
+      "lineCount": 11,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1797182527.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1797182527.sh",
+      "timestamp": 1797182527,
+      "touches": [
+        "/etc/security/pam_env.conf",
+        "/usr/bin",
+        "/usr/local/bin",
+        "/usr/local/sbin",
+        "~/.local/bin"
       ]
     }
   ],

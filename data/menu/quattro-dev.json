@@ -1,5 +1,5 @@
 {
-  "count": 503,
+  "count": 504,
   "flat": [
     {
       "action": null,
@@ -7373,6 +7373,24 @@
       "when": "omarchy-sudo-docker --configured"
     },
     {
+      "action": "omarchy-launch-floating-terminal-with-presentation omarchy-security-tpm",
+      "aliases": [],
+      "checked": null,
+      "command": null,
+      "declared": true,
+      "depth": 2,
+      "icon": "󰍛",
+      "iconFont": null,
+      "id": "setup.security.tpm",
+      "kind": "action",
+      "label": "TPM",
+      "parent": "setup.security",
+      "provider": null,
+      "target": null,
+      "title": null,
+      "when": "omarchy-hw-tpm2"
+    },
+    {
       "action": null,
       "aliases": [
         "power-menu"
@@ -8296,7 +8314,7 @@
       "when": null
     },
     {
-      "action": "uwsm-app -- localsend",
+      "action": "omarchy-launch-app -- localsend",
       "aliases": [],
       "checked": null,
       "command": null,
@@ -11347,7 +11365,7 @@
               "when": null
             },
             {
-              "action": "uwsm-app -- localsend",
+              "action": "omarchy-launch-app -- localsend",
               "aliases": [],
               "checked": null,
               "children": [],
@@ -12756,6 +12774,25 @@
               "target": null,
               "title": null,
               "when": null
+            },
+            {
+              "action": "omarchy-launch-floating-terminal-with-presentation omarchy-security-tpm",
+              "aliases": [],
+              "checked": null,
+              "children": [],
+              "command": null,
+              "declared": true,
+              "depth": 2,
+              "icon": "󰍛",
+              "iconFont": null,
+              "id": "setup.security.tpm",
+              "kind": "action",
+              "label": "TPM",
+              "parent": "setup.security",
+              "provider": null,
+              "target": null,
+              "title": null,
+              "when": "omarchy-hw-tpm2"
             }
           ],
           "command": null,

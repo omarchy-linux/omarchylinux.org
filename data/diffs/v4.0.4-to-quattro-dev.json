@@ -158,6 +158,10 @@
         "label": "Activity"
       },
       {
+        "chord": "SUPER + U",
+        "label": "Toggle agent workspace"
+      },
+      {
         "chord": "switch:off:Apple SMC power/lid events",
         "label": null
       },
@@ -929,13 +933,13 @@
       }
     ],
     "counts": {
-      "added": 49,
+      "added": 50,
       "changedAction": 91,
       "from": 228,
       "fromRecords": 228,
       "removed": 32,
-      "to": 245,
-      "toRecords": 245
+      "to": 246,
+      "toRecords": 246
     },
     "note": null,
     "removed": [
@@ -1155,6 +1159,7 @@
       "omarchy-cmd-default-browser",
       "omarchy-cmd-editor-mimetypes",
       "omarchy-cmd-run",
+      "omarchy-computer",
       "omarchy-crash-mute",
       "omarchy-default-browser-offer-chrome",
       "omarchy-default-browser-switch-to-chrome",
@@ -1340,6 +1345,7 @@
       "omarchy-system-login",
       "omarchy-system-login-recover",
       "omarchy-system-session",
+      "omarchy-system-sleep-brcmfmac",
       "omarchy-system-sleep-facetimehd",
       "omarchy-system-stats-memory",
       "omarchy-system-tiny",
@@ -2237,6 +2243,15 @@
       },
       {
         "fields": {
+          "args": [
+            "",
+            "[--pending]"
+          ]
+        },
+        "name": "omarchy-update-aur-pkgs"
+      },
+      {
+        "fields": {
           "summary": [
             "Update system firmware using fwupd. Ensures the fwupd EFI binary is installed",
             "Update system firmware using fwupd"
@@ -2298,11 +2313,11 @@
       }
     ],
     "counts": {
-      "added": 306,
-      "changed": 75,
+      "added": 308,
+      "changed": 76,
       "from": 444,
       "removed": 31,
-      "to": 719
+      "to": 721
     },
     "removed": [
       "omarchy-install-chromium-google-account",
@@ -2534,6 +2549,7 @@
       "setup.default.dictation.voxtype",
       "setup.default.editor.plain",
       "setup.default.voice",
+      "setup.default.voice-brain",
       "setup.default.voice.man",
       "setup.default.voice.woman",
       "setup.git",
@@ -3572,11 +3588,11 @@
       }
     ],
     "counts": {
-      "added": 251,
+      "added": 252,
       "changed": 104,
       "from": 333,
       "removed": 80,
-      "to": 504
+      "to": 505
     },
     "removed": [
       "about",
@@ -3664,9 +3680,9 @@
   "migrations": {
     "counts": {
       "from": 106,
-      "new": 347,
+      "new": 353,
       "removed": 0,
-      "to": 453
+      "to": 459
     },
     "new": [
       {
@@ -5403,6 +5419,36 @@
         "date": "2026-12-13T17:22:07Z",
         "description": "Put ~/.local/bin ahead of system binaries for SSH commands, as in a shell",
         "file": "1797182527.sh"
+      },
+      {
+        "date": "2026-12-13T22:40:13Z",
+        "description": "Link the new omarchy-computer agent skill",
+        "file": "1797201613.sh"
+      },
+      {
+        "date": "2026-12-14T07:49:58Z",
+        "description": "Remove obsolete intel-lpmd wake-boost sleep hook on Lunar Lake laptops",
+        "file": "1797234598.sh"
+      },
+      {
+        "date": "2026-12-14T10:28:51Z",
+        "description": "Remove obsolete intel-lpmd wake-boost sleep hook on Arrow Lake-H, Panther Lake, and Wildcat Lake laptops",
+        "file": "1797244131.sh"
+      },
+      {
+        "date": "2026-12-14T10:45:32Z",
+        "description": "Scale the desktop's memory floors to RAM on machines under 9 GiB",
+        "file": "1797245132.sh"
+      },
+      {
+        "date": "2026-12-14T11:56:43Z",
+        "description": "Disable Superwhisper keepMicrophoneReady on laptops to allow audio DSP suspend",
+        "file": "1797249403.sh"
+      },
+      {
+        "date": "2026-12-14T14:25:04Z",
+        "description": "Unload Broadcom Wi-Fi before hibernating on MacBookPro12,1",
+        "file": "1797258304.sh"
       }
     ],
     "removed": []

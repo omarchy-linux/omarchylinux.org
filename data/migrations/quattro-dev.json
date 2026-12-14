@@ -1,5 +1,5 @@
 {
-  "count": 453,
+  "count": 459,
   "generatedFrom": "data/source/quattro-dev/migrations",
   "migrations": [
     {
@@ -7600,6 +7600,101 @@
         "/usr/local/sbin",
         "~/.local/bin"
       ]
+    },
+    {
+      "body": "echo \"Link the new omarchy-computer agent skill\"\n\n\"$OMARCHY_PATH/bin/omarchy-agent-skills-link\"",
+      "bodyTruncated": false,
+      "date": "2026-12-13T22:40:13Z",
+      "description": "Link the new omarchy-computer agent skill",
+      "file": "1797201613.sh",
+      "lineCount": 3,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1797201613.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1797201613.sh",
+      "timestamp": 1797201613,
+      "touches": []
+    },
+    {
+      "body": "echo \"Remove obsolete intel-lpmd wake-boost sleep hook on Lunar Lake laptops\"\n\nif ! omarchy-hw-intel || ! omarchy-battery-present; then\n  exit 0\nfi\n\ncpu_model=$(grep -m1 \"^model\\s*:\" /proc/cpuinfo 2>/dev/null | cut -d: -f2 | tr -d ' ')\nif [[ $cpu_model != \"189\" ]]; then\n  exit 0\nfi\n\ndst=/usr/lib/systemd/system-sleep/omarchy-intel-lpmd-wake-boost\n[[ -e $dst ]] || exit 0\n\nsrc=\"$OMARCHY_PATH/default/systemd/system-sleep/omarchy-intel-lpmd-wake-boost\"\nif [[ ! -f $src ]]; then\n  echo \"Missing shipped wake-boost hook template at $src\" >&2\n  exit 1\nfi\n\npkg_installed=0\npkg_ver=\"\"\nif omarchy-pkg-present intel-lpmd; then\n  pkg_installed=1\n  pkg_ver=$(pacman -Q intel-lpmd | awk '{print $2}')\n  exec_start=$(systemctl show -p ExecStart --value intel_lpmd.service)\n  if [[ $exec_start == *\" -c\"* || $exec_start == *\" --config\"* ]]; then\n    exit 0\n  fi\nfi\n\n# Perform privileged hook comparison, config inspection, version gating,\n# reload, and removal in one elevated call so authentication or read failures\n# leave the migration pending, while custom hooks or overrides are preserved.\nsudo bash -euo pipefail -s -- \"$src\" \"$dst\" \"$pkg_installed\" \"$pkg_ver\" <<'ROOT'\nsrc=$1\ndst=$2\npkg_installed=$3\npkg_ver=$4\nconfig_dir=/etc/intel_lpmd",
+      "bodyTruncated": true,
+      "date": "2026-12-14T07:49:58Z",
+      "description": "Remove obsolete intel-lpmd wake-boost sleep hook on Lunar Lake laptops",
+      "file": "1797234598.sh",
+      "lineCount": 88,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1797234598.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1797234598.sh",
+      "timestamp": 1797234598,
+      "touches": [
+        "/etc/intel_lpmd",
+        "/usr/lib/systemd/system-sleep/omarchy-intel-lpmd-wake-boost"
+      ]
+    },
+    {
+      "body": "echo \"Remove obsolete intel-lpmd wake-boost sleep hook on Arrow Lake-H, Panther Lake, and Wildcat Lake laptops\"\n\nif ! omarchy-hw-intel || ! omarchy-battery-present; then\n  exit 0\nfi\n\ncpu_model=$(grep -m1 \"^model\\s*:\" /proc/cpuinfo 2>/dev/null | cut -d: -f2 | tr -d ' ')\nif [[ ! $cpu_model =~ ^(197|204|213)$ ]]; then\n  exit 0\nfi\n\ndst=/usr/lib/systemd/system-sleep/omarchy-intel-lpmd-wake-boost\n[[ -e $dst ]] || exit 0\n\nsrc=\"$OMARCHY_PATH/default/systemd/system-sleep/omarchy-intel-lpmd-wake-boost\"\nif [[ ! -f $src ]]; then\n  echo \"Missing shipped wake-boost hook template at $src\" >&2\n  exit 1\nfi\n\npkg_installed=0\npkg_ver=\"\"\nif omarchy-pkg-present intel-lpmd; then\n  pkg_installed=1\n  pkg_ver=$(pacman -Q intel-lpmd | awk '{print $2}')\n  exec_start=$(systemctl show -p ExecStart --value intel_lpmd.service)\n  if [[ $exec_start == *\" -c\"* || $exec_start == *\" --config\"* ]]; then\n    exit 0\n  fi\nfi\n\n# Perform privileged hook comparison, config inspection, version gating,\n# reload, and removal in one elevated call so authentication or read failures\n# leave the migration pending, while custom hooks or overrides are preserved.\nsudo bash -euo pipefail -s -- \"$src\" \"$dst\" \"$cpu_model\" \"$pkg_installed\" \"$pkg_ver\" <<'ROOT'\nsrc=$1\ndst=$2\ncpu_model=$3\npkg_installed=$4\npkg_ver=$5",
+      "bodyTruncated": true,
+      "date": "2026-12-14T10:28:51Z",
+      "description": "Remove obsolete intel-lpmd wake-boost sleep hook on Arrow Lake-H, Panther Lake, and Wildcat Lake laptops",
+      "file": "1797244131.sh",
+      "lineCount": 89,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1797244131.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1797244131.sh",
+      "timestamp": 1797244131,
+      "touches": [
+        "/etc/intel_lpmd",
+        "/usr/lib/systemd/system-sleep/omarchy-intel-lpmd-wake-boost"
+      ]
+    },
+    {
+      "body": "echo \"Scale the desktop's memory floors to RAM on machines under 9 GiB\"\n\ntotal_kib=$(awk '$1 == \"MemTotal:\" { print $2; exit }' /proc/meminfo 2>/dev/null)\n[[ $total_kib =~ ^[0-9]+$ ]] && (( total_kib > 0 && total_kib <= 9437184 )) || exit 0\n\nif ! grep -Fqx 'MemoryMin=12.5%' /etc/systemd/user/session.slice.d/zz-omarchy-low-memory.conf 2>/dev/null; then\n  sudo bash -e \"$OMARCHY_PATH/install/hardware/low-memory.sh\"\nfi\n\n# Only while systemd has not loaded the floors yet, so a second user without sudo\n# finds the machine-wide part already done.\nuid=$(id -u)\nfor unit in user.slice \"user-$uid.slice\" \"user@$uid.service\"; do\n  if ! systemctl show -p DropInPaths --value \"$unit\" 2>/dev/null | grep -q 'zz-omarchy-low-memory\\.conf'; then\n    sudo systemctl daemon-reload\n    break\n  fi\ndone\n\nif systemctl --user show-environment >/dev/null 2>&1; then\n  systemctl --user daemon-reload\nfi",
+      "bodyTruncated": false,
+      "date": "2026-12-14T10:45:32Z",
+      "description": "Scale the desktop's memory floors to RAM on machines under 9 GiB",
+      "file": "1797245132.sh",
+      "lineCount": 22,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1797245132.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1797245132.sh",
+      "timestamp": 1797245132,
+      "touches": [
+        "/etc/systemd/user/session.slice.d/zz-omarchy-low-memory.conf"
+      ]
+    },
+    {
+      "body": "echo \"Disable Superwhisper keepMicrophoneReady on laptops to allow audio DSP suspend\"\n\nomarchy-battery-present || exit 0\nomarchy-pkg-present superwhisper-bin || exit 0\n\nconfig_home=\"${XDG_CONFIG_HOME:-$HOME/.config}\"\ndata_home=\"${XDG_DATA_HOME:-$HOME/.local/share}\"\nsuperwhisper_prefs=\"$config_home/superwhisper/preferences.json\"\n[[ -f $superwhisper_prefs ]] || exit 0\n\npref_state=$(jq -r '\n  if type != \"object\" then\n    error(\"expected JSON object\")\n  elif (has(\"keepMicrophoneReady\") | not) then\n    \"unset\"\n  elif .keepMicrophoneReady == false then\n    \"false\"\n  else\n    \"explicit\"\n  end\n' \"$superwhisper_prefs\")\n\nif [[ $pref_state == \"explicit\" ]]; then\n  exit 0\nfi\n\nactive_state=$(systemctl --user show -p ActiveState --value superwhisper.service)\nif [[ $active_state == \"active\" ]]; then\n  if [[ $pref_state == \"unset\" ]]; then\n    superwhisper audio set keepMicrophoneReady false >/dev/null\n  fi\n  exit 0\nelif [[ $active_state != \"inactive\" && $active_state != \"failed\" ]]; then\n  echo \"Superwhisper service is in state '$active_state'; retry later\" >&2\n  exit 1\nfi\n\nwp_changed=0\nfor wp_link in \\\n  \"$config_home/wireplumber/wireplumber.conf.d/superwhisper-keep-inputs-ready.conf\" \\",
+      "bodyTruncated": true,
+      "date": "2026-12-14T11:56:43Z",
+      "description": "Disable Superwhisper keepMicrophoneReady on laptops to allow audio DSP suspend",
+      "file": "1797249403.sh",
+      "lineCount": 68,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1797249403.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1797249403.sh",
+      "timestamp": 1797249403,
+      "touches": [
+        "~/.config",
+        "~/.local/share"
+      ]
+    },
+    {
+      "body": "echo \"Unload Broadcom Wi-Fi before hibernating on MacBookPro12,1\"\n\nsource \"$OMARCHY_PATH/install/hardware/apple/fix-brcmfmac-hibernate.sh\"",
+      "bodyTruncated": false,
+      "date": "2026-12-14T14:25:04Z",
+      "description": "Unload Broadcom Wi-Fi before hibernating on MacBookPro12,1",
+      "file": "1797258304.sh",
+      "lineCount": 3,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1797258304.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1797258304.sh",
+      "timestamp": 1797258304,
+      "touches": []
     }
   ],
   "prerelease": true,

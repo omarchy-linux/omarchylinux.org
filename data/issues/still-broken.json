@@ -1,7 +1,7 @@
 {
  "source": "github.com/omacom/omarchy",
- "fetchedAt": "2026-12-13T19:14:39.608753+00:00",
- "derivedAt": "2026-12-13T19:23:47.575705+00:00",
+ "fetchedAt": "2026-12-14T21:09:59.010150+00:00",
+ "derivedAt": "2026-12-14T21:21:26.070418+00:00",
  "criteria": {
   "stateReason": "COMPLETED",
   "minPostCloseComments": 2,
@@ -17,14 +17,54 @@
   ],
   "commentWindow": "last 5 comments fetched per closed issue"
  },
- "count": 45,
+ "count": 46,
  "funnel": {
-  "completedIssues": 3405,
-  "withFetchedComments": 2201,
-  "withAtLeastOnePostCloseMarker": 157,
-  "withAtLeastTwoPostCloseMarkers": 45
+  "completedIssues": 3410,
+  "withFetchedComments": 2205,
+  "withAtLeastOnePostCloseMarker": 158,
+  "withAtLeastTwoPostCloseMarkers": 46
  },
  "issues": [
+  {
+   "number": 23062,
+   "title": "intel-lpmd (F6_M189, Lunar Lake): Balanced keeps work on LP-E cores, single-core -38% and multi-core -55% vs Performance",
+   "url": "https://github.com/omacom/omarchy/issues/23062",
+   "state": "CLOSED",
+   "stateReason": "COMPLETED",
+   "closedAt": "2026-12-14T07:50:26Z",
+   "closer": {
+    "type": "pull_request",
+    "number": 5662,
+    "url": "https://github.com/omacom/omarchy-pkgs/pull/5662",
+    "merged": true,
+    "mergedAt": "2026-12-14T07:50:25Z"
+   },
+   "fixedBy": [
+    5662,
+    23152
+   ],
+   "components": [
+    "suspend-sleep",
+    "battery-power"
+   ],
+   "comments": 5,
+   "postCloseComments": 2,
+   "sampleSnippets": [
+    {
+     "author": "omarchybot",
+     "createdAt": "2026-12-14T07:56:47Z",
+     "url": "https://github.com/omacom/omarchy/issues/23062#issuecomment-7691612256",
+     "snippet": "**Status: Fixed by [omarchy-pkgs#5662](https://github.com/omacom/omarchy-pkgs/pull/5662)** — `intel-lpmd 0.1.1.r0.gb35a559-1` is available on edge.\n\n- The Lunar Lake profile now leaves all cores available in Balanced and Power Saver while still adjusting EPP and EPB in response to workload hints. Th"
+    },
+    {
+     "author": "dhh",
+     "createdAt": "2026-12-14T08:14:05Z",
+     "url": "https://github.com/omacom/omarchy/issues/23062#issuecomment-7691999383",
+     "snippet": "Thanks for the detailed report and A/B measurements!\n\nWe reproduced and validated this on an ASUS Zenbook S 14 (Core Ultra 7 258V, Lunar Lake `F6_M189`) on battery across interleaved ABBA rounds. Alongside the ~0.3–0.5 s burst confinement lag, `Mode=0` also caused `sched_getaffinity` / `nproc` to re"
+    }
+   ],
+   "lastActivity": "2026-12-14T08:14:05Z"
+  },
   {
    "number": 22401,
    "title": "[stable] omarchy update fails: nvidia-utils 620.85.02 promoted to stable, but the stable Arch snapshot's nvidia-open (stock linux kernel) pins 620.73.04",

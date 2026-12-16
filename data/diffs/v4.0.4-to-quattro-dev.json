@@ -1087,6 +1087,8 @@
       "omarchy-agent-account-threshold",
       "omarchy-agent-account-transfer",
       "omarchy-agent-account-use",
+      "omarchy-agent-browser",
+      "omarchy-agent-computer",
       "omarchy-agent-cpu-supported",
       "omarchy-agent-instructions",
       "omarchy-agent-integrate-herdr",
@@ -1159,7 +1161,6 @@
       "omarchy-cmd-default-browser",
       "omarchy-cmd-editor-mimetypes",
       "omarchy-cmd-run",
-      "omarchy-computer",
       "omarchy-crash-mute",
       "omarchy-default-browser-offer-chrome",
       "omarchy-default-browser-switch-to-chrome",
@@ -1198,6 +1199,7 @@
       "omarchy-hw-facetimehd",
       "omarchy-hw-intel-vaapi-driver",
       "omarchy-hw-match-device-tree",
+      "omarchy-hw-mt7925-bluetooth-shutdown",
       "omarchy-hw-n1x",
       "omarchy-hw-nvidia-display",
       "omarchy-hw-pci",
@@ -1273,6 +1275,7 @@
       "omarchy-models-warmup",
       "omarchy-n1x-gpu-modules",
       "omarchy-n1x-probe",
+      "omarchy-network-captive-dns",
       "omarchy-network-captive-portal",
       "omarchy-network-ethernet",
       "omarchy-network-suggest-timezone",
@@ -1378,6 +1381,7 @@
       "omarchy-update-boot",
       "omarchy-update-boot-splash",
       "omarchy-update-legacy-mac-check",
+      "omarchy-update-memory",
       "omarchy-update-pacman",
       "omarchy-update-qualcomm-device-trees",
       "omarchy-voice",
@@ -1982,6 +1986,33 @@
       },
       {
         "fields": {
+          "args": [
+            "<background-hex> <text-hex> <path-to-logo.png>",
+            "[background foreground logo.png]"
+          ],
+          "examples": [
+            [
+              "omarchy plymouth set '#1d2021' '#ebdbb2' ~/.local/state/omarchy/current/theme/plymouth/logo.png"
+            ],
+            []
+          ],
+          "hidden": [
+            false,
+            true
+          ],
+          "requiresSudo": [
+            true,
+            false
+          ],
+          "summary": [
+            "Set the Plymouth boot theme colors and logo",
+            "Keep legacy Plymouth theme hooks working without changing the splash"
+          ]
+        },
+        "name": "omarchy-plymouth-set"
+      },
+      {
+        "fields": {
           "summary": [
             "Ensure default application launchers and mise wrappers are installed.",
             "Ensure default application launchers are installed."
@@ -2313,11 +2344,11 @@
       }
     ],
     "counts": {
-      "added": 308,
-      "changed": 76,
+      "added": 312,
+      "changed": 77,
       "from": 444,
-      "removed": 31,
-      "to": 721
+      "removed": 30,
+      "to": 726
     },
     "removed": [
       "omarchy-install-chromium-google-account",
@@ -2329,7 +2360,6 @@
       "omarchy-plymouth-list",
       "omarchy-plymouth-preview",
       "omarchy-plymouth-reset",
-      "omarchy-plymouth-set",
       "omarchy-plymouth-set-by-theme",
       "omarchy-plymouth-switcher",
       "omarchy-refresh-plymouth",
@@ -2550,6 +2580,7 @@
       "setup.default.editor.plain",
       "setup.default.voice",
       "setup.default.voice-brain",
+      "setup.default.voice.install",
       "setup.default.voice.man",
       "setup.default.voice.woman",
       "setup.git",
@@ -2605,6 +2636,7 @@
       "trigger.toggle.screensaver-on",
       "update.config.dock",
       "update.games",
+      "update.hardware.ram-tuning",
       "update.icons",
       "update.kernel",
       "update.process.browser"
@@ -3588,11 +3620,11 @@
       }
     ],
     "counts": {
-      "added": 252,
+      "added": 254,
       "changed": 104,
       "from": 333,
       "removed": 80,
-      "to": 505
+      "to": 507
     },
     "removed": [
       "about",
@@ -3680,9 +3712,9 @@
   "migrations": {
     "counts": {
       "from": 106,
-      "new": 353,
+      "new": 357,
       "removed": 0,
-      "to": 459
+      "to": 463
     },
     "new": [
       {
@@ -5396,6 +5428,11 @@
         "file": "1796739295.sh"
       },
       {
+        "date": "2026-12-09T21:48:47Z",
+        "description": "Guard the MediaTek MT7925 Bluetooth shutdown hook",
+        "file": "1796852927.sh"
+      },
+      {
         "date": "2026-12-09T23:28:56Z",
         "description": "Enable the Microsoft Surface Laptop 8 front camera relay and tuning",
         "file": "1796858936.sh"
@@ -5449,6 +5486,21 @@
         "date": "2026-12-14T14:25:04Z",
         "description": "Unload Broadcom Wi-Fi before hibernating on MacBookPro12,1",
         "file": "1797258304.sh"
+      },
+      {
+        "date": "2026-12-14T14:27:12Z",
+        "description": "Link the new omarchy-browser agent skill",
+        "file": "1797258432.sh"
+      },
+      {
+        "date": "2026-12-14T20:01:09Z",
+        "description": "Tune zram and reclaim for 12 and 16 GiB machines",
+        "file": "1797278469.sh"
+      },
+      {
+        "date": "2026-12-15T08:28:53Z",
+        "description": "Scale zram, swappiness, and kswapd watermarks proportionally to RAM",
+        "file": "1797323333.sh"
       }
     ],
     "removed": []

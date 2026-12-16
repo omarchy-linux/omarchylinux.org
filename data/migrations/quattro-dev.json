@@ -1,5 +1,5 @@
 {
-  "count": 459,
+  "count": 463,
   "generatedFrom": "data/source/quattro-dev/migrations",
   "migrations": [
     {
@@ -5378,12 +5378,12 @@
       "touches": []
     },
     {
-      "body": "echo \"Install Pi as a package instead of a mise tool\"\n\n# The settings package drops Pi's mise declaration. Until it has, stay pending:\n# the declaration would only install Pi through mise again.\nif omarchy-mise-default-tools list | grep -qx pi; then\n  echo \"Waiting for the omarchy-settings package that drops Pi from the default mise tools\" >&2\n  exit 75\nfi\n\nomarchy-pkg-add pi-coding-agent\n\n# mise's shims come before /usr/bin on PATH, and the shim left by the dropped\n# declaration fails rather than falling through to the package. A Pi the user\n# declared in a mise config of their own is theirs and stays.\nif ! mise ls pi --json | jq -e 'any(.[]; .source)' >/dev/null; then\n  mise uninstall --all pi\n  mise reshim\nfi",
+      "body": "echo \"Install Pi as a package instead of a mise tool\"\n\n# The settings package drops Pi's mise declaration. Until it has, stay pending:\n# the declaration would only install Pi through mise again.\nif omarchy-mise-default-tools list | grep -qx pi; then\n  echo \"Waiting for the omarchy-settings package that drops Pi from the default mise tools\" >&2\n  exit 75\nfi\n\nomarchy-pkg-add pi-coding-agent\n\n# mise's shims come before /usr/bin on PATH, and the shim left by the dropped\n# declaration fails rather than falling through to the package. A Pi the user\n# declared in a mise config of their own is theirs and stays. Without mise\n# there are no shims to retire.\nif omarchy-cmd-present mise && ! mise ls pi --json | jq -e 'any(.[]; .source)' >/dev/null; then\n  mise uninstall --all pi\n  mise reshim\nfi",
       "bodyTruncated": false,
       "date": "2026-11-22T03:40:56Z",
       "description": "Install Pi as a package instead of a mise tool",
       "file": "1795318856.sh",
-      "lineCount": 18,
+      "lineCount": 19,
       "packagesAdded": [
         "pi-coding-agent"
       ],
@@ -5541,12 +5541,12 @@
       ]
     },
     {
-      "body": "echo \"Install coding agents and CLI tools as packages instead of mise tools\"\n\n# The settings package drops every mise declaration. Until it has, stay\n# pending: the declarations would only install the tools through mise again.\nif [[ -n $(omarchy-mise-default-tools list) ]]; then\n  echo \"Waiting for the omarchy-settings package that drops the default mise tools\" >&2\n  exit 75\nfi\n\n# Wrappers older releases wrote in ~/.local/bin run `mise use -g`, and would\n# count as the user's own install of the agent. Only an exact copy goes.\nomarchy-mise-install npm:@moonshot-ai/kimi-code kimi\nomarchy-mise-install cursor-agent\nomarchy-mise-install \"http:muse[url=https://api.meta.ai/muse-launcher.sh,bin=muse,version_list_url=https://api.meta.ai/muse-code/channels/muse-stable,version_json_path=.version]\" muse\n\n# A copy mise installed for Omarchy's declaration goes. One a mise config of\n# the user's own asks for is theirs and stays.\nfrom_omarchy() {\n  mise ls \"$1\" --json 2>/dev/null | jq -e 'length > 0 and all(.[]; .source == null)' >/dev/null\n}\ninstalled_version() {\n  mise ls \"$1\" --json | jq -r 'map(.version) | last'\n}\n\n# Everyone gets these. gh comes with Setup > Git, Hunk, Basecamp, HEY and\n# Cloudflare from Install > CLI, and each coding agent from Install > AI > CLI,\n# so one of them becomes its package only if it was in use. The lists are read\n# first and installed in one go, with the terminal still on stdin for sudo.\npackages=(playwright-cli uv)\n# A Node already there, like the nodejs-lts-jod bitwarden-cli needs, serves as\n# well, and the nodejs package would conflict with it.\nif omarchy-pkg-missing nodejs; then\n  packages+=(nodejs)\nfi\nretired=(playwright uv)\nwhile read -r tool package; do\n  if from_omarchy \"$tool\"; then\n    packages+=(\"$package\")\n    retired+=(\"$tool\")\n  fi",
+      "body": "echo \"Install coding agents and CLI tools as packages instead of mise tools\"\n\n# The settings package drops every mise declaration. Until it has, stay\n# pending: the declarations would only install the tools through mise again.\nif [[ -n $(omarchy-mise-default-tools list) ]]; then\n  echo \"Waiting for the omarchy-settings package that drops the default mise tools\" >&2\n  exit 75\nfi\n\n# Wrappers older releases wrote in ~/.local/bin run `mise use -g`, and would\n# count as the user's own install of the agent. Only an exact copy goes.\nomarchy-mise-install npm:@moonshot-ai/kimi-code kimi\nomarchy-mise-install cursor-agent\nomarchy-mise-install \"http:muse[url=https://api.meta.ai/muse-launcher.sh,bin=muse,version_list_url=https://api.meta.ai/muse-code/channels/muse-stable,version_json_path=.version]\" muse\n\nmise_path=$(command -v mise || true)\n\n# A copy mise installed for Omarchy's declaration goes. One a mise config of\n# the user's own asks for is theirs and stays. Without mise there is nothing\n# to retire, so nothing is from Omarchy.\nfrom_omarchy() {\n  [[ -n $mise_path ]] || return 1\n  mise ls \"$1\" --json 2>/dev/null | jq -e 'length > 0 and all(.[]; .source == null)' >/dev/null\n}\ninstalled_version() {\n  mise ls \"$1\" --json | jq -r 'map(.version) | last'\n}\n\n# Everyone gets these. gh comes with Setup > Git, Hunk, Basecamp, HEY and\n# Cloudflare from Install > CLI, and each coding agent from Install > AI > CLI,\n# so one of them becomes its package only if it was in use. The lists are read\n# first and installed in one go, with the terminal still on stdin for sudo.\npackages=(playwright-cli uv)\n# A Node already there, like the nodejs-lts-jod bitwarden-cli needs, serves as\n# well, and the nodejs package would conflict with it.\nif omarchy-pkg-missing nodejs; then\n  packages+=(nodejs)\nfi\nretired=(playwright uv)\nwhile read -r tool package; do",
       "bodyTruncated": true,
       "date": "2026-11-23T13:43:03Z",
       "description": "Install coding agents and CLI tools as packages instead of mise tools",
       "file": "1795441383.sh",
-      "lineCount": 140,
+      "lineCount": 154,
       "packagesAdded": [],
       "packagesRemoved": [],
       "path": "migrations/1795441383.sh",
@@ -5609,12 +5609,12 @@
       "touches": []
     },
     {
-      "body": "echo \"Cap zram at 8 GiB with lzo-rle and prefer dropping page cache over swapping desktop apps\"\n\n# Wait until omarchy-settings delivers the updated vendor drop-in and sysctl file.\nzram_dropin=/usr/lib/systemd/zram-generator.conf.d/90-omarchy.conf\nif [[ ! -f $zram_dropin ]] || ! grep -q '^compression-algorithm = lzo-rle$' \"$zram_dropin\"; then\n  echo \"Waiting for the omarchy-settings package that ships the updated zram and reclaim tuning\" >&2\n  exit 75\nfi\n\n# Skip privileged work when another user or a reboot already applied the tuning.\nzram_ready=1\nif [[ -r /sys/block/zram0/comp_algorithm && -r /sys/block/zram0/disksize ]]; then\n  zram_algo=$(< /sys/block/zram0/comp_algorithm)\n  zram_size=$(< /sys/block/zram0/disksize)\n  half_ram=$(awk '$1 == \"MemTotal:\" {print $2 * 512}' /proc/meminfo)\n  max_zram=$(( half_ram < 8589934592 ? half_ram : 8589934592 ))\n  if [[ $zram_algo != *\"[lzo-rle]\"* ]] || (( zram_size > max_zram + 16777216 )); then\n    zram_ready=0\n  fi\nfi\n\ncur_swappiness=$(sysctl -n vm.swappiness)\ncur_vfs_pressure=$(sysctl -n vm.vfs_cache_pressure)\n\nif [[ $cur_swappiness == \"1\" && $cur_vfs_pressure != \"50\" ]] && (( zram_ready == 1 )); then\n  exit 0\nfi\n\n# Apply only the two sysctl keys this update changes so later drop-ins (such as\n# zz-omarchy-gb10-memory.conf) keep their live values. Fail if sudo or sysctl\n# fails so the migration stays pending instead of being marked complete.\nsysctl_updates=()\nif [[ $cur_swappiness != \"1\" ]]; then\n  sysctl_updates+=(vm.swappiness=1)\nfi\nif [[ $cur_vfs_pressure == \"50\" ]]; then\n  sysctl_updates+=(vm.vfs_cache_pressure=100)\nfi\nif (( ${#sysctl_updates[@]} > 0 )); then\n  sudo sysctl -q -w \"${sysctl_updates[@]}\"",
+      "body": "echo \"Cap zram at 8 GiB with lzo-rle and prefer dropping page cache over swapping desktop apps\"\n\n# Wait until omarchy-settings delivers the updated vendor drop-in and sysctl file.\nzram_dropin=/usr/lib/systemd/zram-generator.conf.d/90-omarchy.conf\nif [[ ! -f $zram_dropin ]] || ! grep -q '^compression-algorithm = lzo-rle$' \"$zram_dropin\"; then\n  echo \"Waiting for the omarchy-settings package that ships the updated zram and reclaim tuning\" >&2\n  exit 75\nfi\n\n# Superseded by 1797323333.sh once the 16 GiB zram drop-in is installed, so a\n# pending account never downgrades swappiness or restarts zram0 live.\nif grep -Fqx 'zram-size = min(ram / 2, 16384)' \"$zram_dropin\"; then\n  exit 0\nfi\n\n# Skip privileged work when another user or a reboot already applied the tuning.\nzram_ready=1\nif [[ -r /sys/block/zram0/comp_algorithm && -r /sys/block/zram0/disksize ]]; then\n  zram_algo=$(< /sys/block/zram0/comp_algorithm)\n  zram_size=$(< /sys/block/zram0/disksize)\n  half_ram=$(awk '$1 == \"MemTotal:\" {print $2 * 512}' /proc/meminfo)\n  max_zram=$(( half_ram < 8589934592 ? half_ram : 8589934592 ))\n  if [[ $zram_algo != *\"[lzo-rle]\"* ]] || (( zram_size > max_zram + 16777216 )); then\n    zram_ready=0\n  fi\nfi\n\ncur_swappiness=$(sysctl -n vm.swappiness)\ncur_vfs_pressure=$(sysctl -n vm.vfs_cache_pressure)\n\nif [[ $cur_swappiness == \"1\" && $cur_vfs_pressure != \"50\" ]] && (( zram_ready == 1 )); then\n  exit 0\nfi\n\n# Apply only the two sysctl keys this update changes so later drop-ins (such as\n# zz-omarchy-gb10-memory.conf) keep their live values. Fail if sudo or sysctl\n# fails so the migration stays pending instead of being marked complete.\nsysctl_updates=()\nif [[ $cur_swappiness != \"1\" ]]; then\n  sysctl_updates+=(vm.swappiness=1)",
       "bodyTruncated": true,
       "date": "2026-11-24T08:45:04Z",
       "description": "Cap zram at 8 GiB with lzo-rle and prefer dropping page cache over swapping desktop apps",
       "file": "1795509904.sh",
-      "lineCount": 57,
+      "lineCount": 63,
       "packagesAdded": [],
       "packagesRemoved": [],
       "path": "migrations/1795509904.sh",
@@ -7515,6 +7515,23 @@
       "touches": []
     },
     {
+      "body": "echo \"Guard the MediaTek MT7925 Bluetooth shutdown hook\"\n\nservice=omarchy-mt7925-bluetooth-shutdown.service\nsource_unit=\"$OMARCHY_PATH/default/systemd/system/$service\"\nunit=\"/etc/systemd/system/$service\"\nhelper=/usr/bin/omarchy-hw-mt7925-bluetooth-shutdown\n\n[[ -f $unit && ! -L $unit ]] || exit 0\n\n# Replace only the original stock unit.\nstock_sha=f7047e90fed0e85a10e14095bb82e1205d8b912dd28ea9e42cfec34095c963f0\nif [[ $(sha256sum <\"$unit\") == \"$stock_sha  -\" ]]; then\n  # The helper and the unit template ship in separate packages.\n  if [[ ! -x $helper || ! -f $source_unit || $(sha256sum <\"$source_unit\") == \"$stock_sha  -\" ]]; then\n    echo \"Waiting for the updated $service template and shutdown helper\"\n    exit 75\n  fi\n\n  staged_unit=$(sudo mktemp \"$unit.XXXXXX\")\n  trap 'sudo rm -f -- \"$staged_unit\"' EXIT\n  sudo install -m644 \"$source_unit\" \"$staged_unit\"\n  sudo mv -T -- \"$staged_unit\" \"$unit\"\n  trap - EXIT\nelif ! cmp -s \"$source_unit\" \"$unit\"; then\n  exit 0\nfi\n\n# Reload the unit without running the old stop command.\nreload_needed=$(systemctl show \"$service\" --property=NeedDaemonReload --value)\nif [[ $reload_needed == \"yes\" ]]; then\n  sudo systemctl daemon-reload\nfi",
+      "bodyTruncated": false,
+      "date": "2026-12-09T21:48:47Z",
+      "description": "Guard the MediaTek MT7925 Bluetooth shutdown hook",
+      "file": "1796852927.sh",
+      "lineCount": 32,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1796852927.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1796852927.sh",
+      "timestamp": 1796852927,
+      "touches": [
+        "/etc/systemd/system/",
+        "/usr/bin/omarchy-hw-mt7925-bluetooth-shutdown"
+      ]
+    },
+    {
       "body": "echo \"Enable the Microsoft Surface Laptop 8 front camera relay and tuning\"\n\nif ! omarchy-hw-aarch64-qualcomm || ! omarchy-hw-match-device-tree microsoft,surface-laptop-8-13p8 microsoft,surface-laptop-8-15; then\n  exit 0\nfi\n\n# microsoft-surface-laptop-8-support brings the camera plumbing and tuning from 1-9.\n# Skip machines where the owner removed it: an update does not bring it back.\nomarchy-pkg-present microsoft-surface-laptop-8-support || exit 0\nsupport_version=$(pacman -Q microsoft-surface-laptop-8-support 2>/dev/null | awk '{print $2}')\nif (( $(vercmp \"$support_version\" 1-9) < 0 )); then\n  echo \"Waiting for microsoft-surface-laptop-8-support 1-9 to land in the repository\"\n  exit 75\nfi\n\ncamera_dt_node=\"/sys/firmware/devicetree/base/soc@0/cci@ac16000/i2c-bus@1/camera@36\"\nif [[ ! -e $camera_dt_node ]]; then\n  # A custom kernel or boot loader never boots linux-omarchy-dtbs's tree.\n  omarchy-pkg-present linux-omarchy-dtbs || exit 0\n  backends=$(omarchy-boot-backend --managed 2>/dev/null || true)\n  [[ -n $backends && $backends != \"none\" ]] || exit 0\n\n  echo \"Waiting for the Surface Laptop 8 front camera device-tree node after reboot\"\n  omarchy-state set reboot-required\n  exit 75\nfi\n\n# Don't wait for the loopback device: an owner's own v4l2loopback setup may\n# never name one \"Front Camera\". The relay retries until it appears.\nif ! grep -qsx \"Front Camera\" /sys/devices/virtual/video4linux/*/name; then\n  sudo udevadm control --reload-rules || true\n  sudo udevadm trigger --subsystem-match=dma_heap || true\n  sudo modprobe v4l2loopback || true\n  if ! grep -qsx \"Front Camera\" /sys/devices/virtual/video4linux/*/name; then\n    omarchy-state set reboot-required\n  fi\nfi\n\nif ! omarchy-camera-tuning on; then\n  echo \"Camera tuning not applied yet. After logging in, run: omarchy camera tuning on\" >&2",
       "bodyTruncated": true,
       "date": "2026-12-09T23:28:56Z",
@@ -7545,12 +7562,12 @@
       ]
     },
     {
-      "body": "echo \"Hard-protect the desktop session's memory and kill apps on pressure alone\"\n\n# These drop-ins are not pacman backup files, so their content only lacks\n# MemoryMin until the omarchy-settings package that ships it lands; any value\n# counts, so a hand edit never holds the queue.\nfor req in \\\n  /etc/systemd/system/user.slice.d/10-omarchy-memory.conf \\\n  /etc/systemd/system/user-.slice.d/10-omarchy-memory.conf \\\n  /etc/systemd/system/user@.service.d/20-omarchy-memory.conf; do\n  if ! grep -q '^MemoryMin=' \"$req\" 2>/dev/null; then\n    echo \"Waiting for the omarchy-settings package that hard-protects session.slice\" >&2\n    exit 75\n  fi\ndone\n\nuid=$(id -u)\nfor unit in user.slice \"user-$uid.slice\" \"user@$uid.service\"; do\n  if [[ $(systemctl show -p MemoryMin --value \"$unit\" 2>/dev/null) != \"1073741824\" ]]; then\n    sudo systemctl daemon-reload\n    break\n  fi\ndone\n\nif systemctl --user show-environment >/dev/null 2>&1; then\n  systemctl --user daemon-reload\nfi",
+      "body": "echo \"Hard-protect the desktop session's memory and kill apps on pressure alone\"\n\n# These drop-ins are not pacman backup files, so their content only lacks\n# MemoryMin until the omarchy-settings package that ships it lands; any value\n# counts, so a hand edit never holds the queue.\nfor req in \\\n  /etc/systemd/system/user.slice.d/10-omarchy-memory.conf \\\n  /etc/systemd/system/user-.slice.d/10-omarchy-memory.conf \\\n  /etc/systemd/system/user@.service.d/20-omarchy-memory.conf; do\n  if ! grep -q '^MemoryMin=' \"$req\" 2>/dev/null; then\n    echo \"Waiting for the omarchy-settings package that hard-protects session.slice\" >&2\n    exit 75\n  fi\ndone\n\nuid=$(id -u)\nfor unit in user.slice \"user-$uid.slice\" \"user@$uid.service\"; do\n  cur_min=$(systemctl show -p MemoryMin --value \"$unit\" 2>/dev/null || true)\n  if [[ -z $cur_min || $cur_min == \"0\" || $cur_min == \"infinity\" ]]; then\n    sudo systemctl daemon-reload\n    break\n  fi\ndone\n\nif systemctl --user show-environment >/dev/null 2>&1; then\n  systemctl --user daemon-reload\nfi",
       "bodyTruncated": false,
       "date": "2026-12-12T19:19:32Z",
       "description": "Hard-protect the desktop session's memory and kill apps on pressure alone",
       "file": "1797103172.sh",
-      "lineCount": 26,
+      "lineCount": 27,
       "packagesAdded": [],
       "packagesRemoved": [],
       "path": "migrations/1797103172.sh",
@@ -7695,6 +7712,62 @@
       "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1797258304.sh",
       "timestamp": 1797258304,
       "touches": []
+    },
+    {
+      "body": "echo \"Link the new omarchy-browser agent skill\"\n\n\"$OMARCHY_PATH/bin/omarchy-agent-skills-link\"",
+      "bodyTruncated": false,
+      "date": "2026-12-14T14:27:12Z",
+      "description": "Link the new omarchy-browser agent skill",
+      "file": "1797258432.sh",
+      "lineCount": 3,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1797258432.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1797258432.sh",
+      "timestamp": 1797258432,
+      "touches": []
+    },
+    {
+      "body": "echo \"Tune zram and reclaim for 12 and 16 GiB machines\"\n\n# 8 GiB machines got this profile in 1795788500; 17 GiB catches 16 GiB machines and leaves 32 GiB and up alone.\ntotal_kib=$(awk '$1 == \"MemTotal:\" { print $2; exit }' /proc/meminfo)\n(( total_kib > 9437184 && total_kib <= 17825792 )) || exit 0\n\n# The profile takes effect at the next boot. Every account runs this, and one without sudo is not asked once it is written.\n[[ -f /etc/systemd/zram-generator.conf.d/95-omarchy-low-memory.conf &&\n  ! -e /etc/systemd/system/user.slice.d/zz-omarchy-low-memory.conf ]] ||\n  sudo bash -e \"$OMARCHY_PATH/install/hardware/low-memory.sh\"",
+      "bodyTruncated": false,
+      "date": "2026-12-14T20:01:09Z",
+      "description": "Tune zram and reclaim for 12 and 16 GiB machines",
+      "file": "1797278469.sh",
+      "lineCount": 10,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1797278469.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1797278469.sh",
+      "timestamp": 1797278469,
+      "touches": [
+        "/etc/systemd/system/user.slice.d/zz-omarchy-low-memory.conf",
+        "/etc/systemd/zram-generator.conf.d/95-omarchy-low-memory.conf"
+      ]
+    },
+    {
+      "body": "echo \"Scale zram, swappiness, and kswapd watermarks proportionally to RAM\"\n\n# Wait until omarchy-settings and omarchy deliver the updated vendor zram\n# drop-in and high-memory helper. Do not gate on 99-omarchy-sysctl.conf because\n# pacman tracks it in backup=().\nzram_dropin=/usr/lib/systemd/zram-generator.conf.d/90-omarchy.conf\nif [[ ! -f $zram_dropin ]] || ! grep -Fqx 'zram-size = min(ram / 2, 16384)' \"$zram_dropin\"; then\n  echo \"Waiting for the omarchy-settings package that ships the proportional zram and reclaim tuning\" >&2\n  exit 75\nfi\n\neffective_sysctl() {\n  local key=$1\n  /usr/lib/systemd/systemd-sysctl --cat-config --no-pager 2>/dev/null |\n    awk -v key=\"$key\" '\n      /^[[:space:]]*(#|;|$)/ { next }\n      {\n        pos = index($0, \"=\")\n        if (pos == 0) next\n        k = substr($0, 1, pos - 1)\n        v = substr($0, pos + 1)\n        gsub(/^[[:space:]]+|[[:space:]]+$/, \"\", k)\n        gsub(/^[[:space:]]+|[[:space:]]+$/, \"\", v)\n        sub(/^-/, \"\", k)\n        gsub(/\\//, \".\", k)\n        if (k == key) val = v\n      }\n      END { print val }\n    '\n}\n\n# Carry forward the 1795509904.sh vfs_cache_pressure reset across all RAM sizes\n# when that migration exited early because the new zram drop-in was installed.\ncur_vfs_pressure=$(sysctl -n vm.vfs_cache_pressure 2>/dev/null || true)\neff_vfs_pressure=$(effective_sysctl vm.vfs_cache_pressure)\nif [[ $cur_vfs_pressure == \"50\" && ( -z $eff_vfs_pressure || $eff_vfs_pressure == \"100\" ) ]]; then\n  sudo sysctl -q -w vm.vfs_cache_pressure=100\nfi\n\n# <=16 GiB machines already carry full-RAM zstd zram, swappiness=100, and",
+      "bodyTruncated": true,
+      "date": "2026-12-15T08:28:53Z",
+      "description": "Scale zram, swappiness, and kswapd watermarks proportionally to RAM",
+      "file": "1797323333.sh",
+      "lineCount": 145,
+      "packagesAdded": [],
+      "packagesRemoved": [],
+      "path": "migrations/1797323333.sh",
+      "sourceUrl": "https://github.com/omacom/omarchy/blob/quattro/migrations/1797323333.sh",
+      "timestamp": 1797323333,
+      "touches": [
+        "/etc/sysctl.d/99-omarchy-sysctl.conf",
+        "/etc/sysctl.d/99-omarchy-sysctl.conf.pacnew",
+        "/etc/sysctl.d/99-omarchy-watermark.conf",
+        "/etc/sysctl.d/zz-omarchy-low-memory.conf",
+        "/etc/systemd/system/user.slice.d/zz-omarchy-low-memory.conf",
+        "/etc/systemd/zram-generator.conf.d/",
+        "/etc/systemd/zram-generator.conf.d/95-omarchy-low-memory.conf",
+        "/usr/bin/omarchy-apply-high-memory",
+        "/usr/lib/systemd/systemd-sysctl",
+        "/usr/lib/systemd/zram-generator.conf.d/90-omarchy.conf"
+      ]
     }
   ],
   "prerelease": true,

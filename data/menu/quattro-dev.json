@@ -1,5 +1,5 @@
 {
-  "count": 505,
+  "count": 507,
   "flat": [
     {
       "action": null,
@@ -6572,6 +6572,24 @@
       "when": null
     },
     {
+      "action": "omarchy-voice language --install",
+      "aliases": [],
+      "checked": null,
+      "command": null,
+      "declared": true,
+      "depth": 3,
+      "icon": "󰍬",
+      "iconFont": null,
+      "id": "setup.default.voice.install",
+      "kind": "action",
+      "label": "Install Voice",
+      "parent": "setup.default.voice",
+      "provider": null,
+      "target": null,
+      "title": null,
+      "when": null
+    },
+    {
       "action": "omarchy-voice voice man",
       "aliases": [],
       "checked": "[[ \"$(omarchy-voice voice --current)\" == \"man\" ]]",
@@ -8892,7 +8910,7 @@
       "parent": "update",
       "provider": null,
       "target": null,
-      "title": "Restart",
+      "title": null,
       "when": null
     },
     {
@@ -8925,6 +8943,24 @@
       "id": "update.hardware.bluetooth",
       "kind": "action",
       "label": "Bluetooth",
+      "parent": "update.hardware",
+      "provider": null,
+      "target": null,
+      "title": null,
+      "when": null
+    },
+    {
+      "action": "omarchy-launch-floating-terminal-with-presentation omarchy-update-memory",
+      "aliases": [],
+      "checked": null,
+      "command": null,
+      "declared": true,
+      "depth": 2,
+      "icon": "󰍛",
+      "iconFont": null,
+      "id": "update.hardware.ram-tuning",
+      "kind": "action",
+      "label": "RAM Tuning",
       "parent": "update.hardware",
       "provider": null,
       "target": null,
@@ -12080,6 +12116,25 @@
                   "id": "setup.default.voice.man",
                   "kind": "action",
                   "label": "Man",
+                  "parent": "setup.default.voice",
+                  "provider": null,
+                  "target": null,
+                  "title": null,
+                  "when": null
+                },
+                {
+                  "action": "omarchy-voice language --install",
+                  "aliases": [],
+                  "checked": null,
+                  "children": [],
+                  "command": null,
+                  "declared": true,
+                  "depth": 3,
+                  "icon": "󰍬",
+                  "iconFont": null,
+                  "id": "setup.default.voice.install",
+                  "kind": "action",
+                  "label": "Install Voice",
                   "parent": "setup.default.voice",
                   "provider": null,
                   "target": null,
@@ -18430,6 +18485,25 @@
               "target": null,
               "title": null,
               "when": null
+            },
+            {
+              "action": "omarchy-launch-floating-terminal-with-presentation omarchy-update-memory",
+              "aliases": [],
+              "checked": null,
+              "children": [],
+              "command": null,
+              "declared": true,
+              "depth": 2,
+              "icon": "󰍛",
+              "iconFont": null,
+              "id": "update.hardware.ram-tuning",
+              "kind": "action",
+              "label": "RAM Tuning",
+              "parent": "update.hardware",
+              "provider": null,
+              "target": null,
+              "title": null,
+              "when": null
             }
           ],
           "command": null,
@@ -18443,7 +18517,7 @@
           "parent": "update",
           "provider": null,
           "target": null,
-          "title": "Restart",
+          "title": null,
           "when": null
         },
         {

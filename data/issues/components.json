@@ -1,7 +1,7 @@
 {
  "source": "github.com/omacom/omarchy",
- "fetchedAt": "2026-12-14T21:09:59.010150+00:00",
- "derivedAt": "2026-12-14T21:20:24.540641+00:00",
+ "fetchedAt": "2026-12-16T00:32:01.847416+00:00",
+ "derivedAt": "2026-12-16T00:42:12.938585+00:00",
  "quirkScriptRef": "v4.0.4",
  "matchScope": "issue/discussion title + body (opening post only)",
  "components": [
@@ -10,10 +10,10 @@
    "title": "Displays and multi-monitor",
    "matchPattern": "\\bmonitor\\w*|\\bdisplay\\w*|hidpi|scaling|fractional|external\\s+display|\\bdock\\w*|thunderbolt",
    "counts": {
-    "issues": 2241,
-    "open": 1285,
-    "closed": 956,
-    "discussions": 630
+    "issues": 2251,
+    "open": 1290,
+    "closed": 961,
+    "discussions": 635
    },
    "topIssues": [
     {
@@ -198,6 +198,26 @@
      ]
     },
     {
+     "number": 22563,
+     "title": "quickshell memory growth root-caused via heaptrack: per-window distance-field glyph caches and retained QImage decodes (~630 MB leaked in 102 min)",
+     "url": "https://github.com/omacom/omarchy/issues/22563",
+     "state": "OPEN",
+     "comments": 36,
+     "reactions": 0,
+     "createdAt": "2026-12-09T07:10:55Z",
+     "closedAt": null
+    },
+    {
+     "number": 18448,
+     "title": "Hyprland still aborts in monitor-workspaces reconcile() focus(window) on 4.5.0-3, including from the deferred monitor.removed timer",
+     "url": "https://github.com/omacom/omarchy/issues/18448",
+     "state": "OPEN",
+     "comments": 35,
+     "reactions": 0,
+     "createdAt": "2026-11-11T10:01:09Z",
+     "closedAt": null
+    },
+    {
      "number": 19125,
      "title": "Shell deadlocks after resume + unlock on NVIDIA: main thread in futex wait, QSGRenderThread spinning at 100% after nvidia-drm semsurf fence error",
      "url": "https://github.com/omacom/omarchy/issues/19125",
@@ -269,35 +289,115 @@
      "reactions": 4,
      "createdAt": "2026-09-09T18:48:10Z",
      "closedAt": "2026-10-20T22:25:30Z"
-    },
-    {
-     "number": 18448,
-     "title": "Hyprland still aborts in monitor-workspaces reconcile() focus(window) on 4.5.0-3, including from the deferred monitor.removed timer",
-     "url": "https://github.com/omacom/omarchy/issues/18448",
-     "state": "OPEN",
-     "comments": 31,
-     "reactions": 0,
-     "createdAt": "2026-11-11T10:01:09Z",
-     "closedAt": null
-    },
-    {
-     "number": 7280,
-     "title": "omarchy-sleep-lock.service fails on resume: Restart=always re-runs systemd-inhibit while logind's sleep operation is still in flight",
-     "url": "https://github.com/omacom/omarchy/issues/7280",
-     "state": "OPEN",
-     "comments": 28,
-     "reactions": 2,
-     "createdAt": "2026-08-17T14:05:04Z",
-     "closedAt": null
     }
    ],
    "recentIssues": [
+    {
+     "number": 23392,
+     "title": "Audio panel: devices on ALSA's stereo-fallback profile are all labelled \"Stereo\"",
+     "url": "https://github.com/omacom/omarchy/issues/23392",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-15T23:04:01Z",
+     "closedAt": null
+    },
+    {
+     "number": 23374,
+     "title": "4.6.1: splash sway aborts (SIGABRT) when amdgpu takes over simpledrm after switch_root on iMac Pro (T2, Vega 56)",
+     "url": "https://github.com/omacom/omarchy/issues/23374",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-15T19:57:08Z",
+     "closedAt": null
+    },
+    {
+     "number": 23367,
+     "title": "Yoga Slim 7x: external monitor on USB-C dock stays dark at disk unlock prompt (ADSP + qrtr_smd not in initramfs)",
+     "url": "https://github.com/omacom/omarchy/issues/23367",
+     "state": "OPEN",
+     "comments": 3,
+     "reactions": 0,
+     "createdAt": "2026-12-15T18:25:45Z",
+     "closedAt": null
+    },
+    {
+     "number": 23364,
+     "title": "Switching a tiled workspace to Floating re-centers and resizes its windows (gaps remain with Window Gaps Off)",
+     "url": "https://github.com/omacom/omarchy/issues/23364",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-15T17:41:36Z",
+     "closedAt": null
+    },
+    {
+     "number": 23358,
+     "title": "Dock: bringForward() mutates m_windows z-order for tiled/scrolling windows via alter_zorder(\"top\")",
+     "url": "https://github.com/omacom/omarchy/issues/23358",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-15T16:33:09Z",
+     "closedAt": null
+    },
+    {
+     "number": 23344,
+     "title": "Minimize warps the pointer to the center of the next focused window",
+     "url": "https://github.com/omacom/omarchy/issues/23344",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-15T13:55:03Z",
+     "closedAt": null
+    },
+    {
+     "number": 23312,
+     "title": "Animations Off leaves blur enabled when Glassy Windows is on",
+     "url": "https://github.com/omacom/omarchy/issues/23312",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-15T06:41:43Z",
+     "closedAt": null
+    },
+    {
+     "number": 23307,
+     "title": "linux-firmware-amdgpu 20261124 (DMUB 0x09005A00): Apple Studio Display over USB4 flickers, then static, then black on Strix Halo (HP Z2 Mini G1a); 20260810 fixes it",
+     "url": "https://github.com/omacom/omarchy/issues/23307",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-15T04:11:01Z",
+     "closedAt": null
+    },
+    {
+     "number": 23298,
+     "title": "omarchy.audio: bar icon and output label do not update when switching 3.5mm analog ports (Speakers ↔ Headphones)",
+     "url": "https://github.com/omacom/omarchy/issues/23298",
+     "state": "OPEN",
+     "comments": 9,
+     "reactions": 0,
+     "createdAt": "2026-12-15T03:16:26Z",
+     "closedAt": null
+    },
+    {
+     "number": 23274,
+     "title": "N1X (Dell XPS 16, aarch64): kernel NULL-pointer oops in nvidia_modeset `ApplyModeSetConfig` during USB-C dock re-enumeration kills Hyprland (620.85.02, 7.3.6-47)",
+     "url": "https://github.com/omacom/omarchy/issues/23274",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-14T21:51:24Z",
+     "closedAt": null
+    },
     {
      "number": 23263,
      "title": "Audio panel does not list Bluetooth headset microphone with WirePlumber 0.5.19",
      "url": "https://github.com/omacom/omarchy/issues/23263",
      "state": "OPEN",
-     "comments": 0,
+     "comments": 1,
      "reactions": 0,
      "createdAt": "2026-12-14T21:04:53Z",
      "closedAt": null
@@ -307,7 +407,7 @@
      "title": "Hard freezes shortly after login on AMD Strix Halo (GPD G1638-01 / gfx1151)",
      "url": "https://github.com/omacom/omarchy/issues/23242",
      "state": "OPEN",
-     "comments": 5,
+     "comments": 6,
      "reactions": 0,
      "createdAt": "2026-12-14T19:30:00Z",
      "closedAt": null
@@ -340,106 +440,6 @@
      "comments": 1,
      "reactions": 0,
      "createdAt": "2026-12-14T15:35:35Z",
-     "closedAt": null
-    },
-    {
-     "number": 23202,
-     "title": "GeForce GT 610 (GF119, nouveau): CTXSW_TIMEOUT storm freezes the session on linux-omarchy 7.3.6-15 and 7.3.6-17; 7.2.15-4 is clean",
-     "url": "https://github.com/omacom/omarchy/issues/23202",
-     "state": "OPEN",
-     "comments": 1,
-     "reactions": 0,
-     "createdAt": "2026-12-14T12:50:49Z",
-     "closedAt": null
-    },
-    {
-     "number": 23181,
-     "title": "Power widget shows \"Charging\" and \"Time to full\" while the battery is discharging on AC",
-     "url": "https://github.com/omacom/omarchy/issues/23181",
-     "state": "OPEN",
-     "comments": 2,
-     "reactions": 0,
-     "createdAt": "2026-12-14T11:32:15Z",
-     "closedAt": null
-    },
-    {
-     "number": 23119,
-     "title": "Panel separators draw 1 or 2 device pixels thick at fractional scales",
-     "url": "https://github.com/omacom/omarchy/issues/23119",
-     "state": "OPEN",
-     "comments": 1,
-     "reactions": 0,
-     "createdAt": "2026-12-13T22:57:03Z",
-     "closedAt": null
-    },
-    {
-     "number": 23109,
-     "title": "Sleep and lock timeouts are not reachable from the menu: no command and no row",
-     "url": "https://github.com/omacom/omarchy/issues/23109",
-     "state": "OPEN",
-     "comments": 1,
-     "reactions": 0,
-     "createdAt": "2026-12-13T22:14:24Z",
-     "closedAt": null
-    },
-    {
-     "number": 23107,
-     "title": "Lock screen: unlock as soon as the password is typed, without pressing Enter",
-     "url": "https://github.com/omacom/omarchy/issues/23107",
-     "state": "OPEN",
-     "comments": 0,
-     "reactions": 0,
-     "createdAt": "2026-12-13T22:14:18Z",
-     "closedAt": null
-    },
-    {
-     "number": 23101,
-     "title": "linux-omarchy 1:7.3.6-8+: lockdown under Secure Boot disables hibernation, and omarchy-hibernation quietly falls back to suspend",
-     "url": "https://github.com/omacom/omarchy/issues/23101",
-     "state": "CLOSED",
-     "comments": 1,
-     "reactions": 0,
-     "createdAt": "2026-12-13T21:29:38Z",
-     "closedAt": "2026-12-14T20:32:00Z"
-    },
-    {
-     "number": 23099,
-     "title": "Scratchpad window floated with Super+T keeps the size and position of the monitor it was floated on and is cut off on another monitor",
-     "url": "https://github.com/omacom/omarchy/issues/23099",
-     "state": "OPEN",
-     "comments": 1,
-     "reactions": 0,
-     "createdAt": "2026-12-13T21:13:02Z",
-     "closedAt": null
-    },
-    {
-     "number": 23066,
-     "title": "Dock flashes into view when its visibility changes from off to hidden",
-     "url": "https://github.com/omacom/omarchy/issues/23066",
-     "state": "OPEN",
-     "comments": 1,
-     "reactions": 0,
-     "createdAt": "2026-12-13T14:18:04Z",
-     "closedAt": null
-    },
-    {
-     "number": 23064,
-     "title": "Poor font rendering and blurry UI on Omarchy 4.6.1 compared to Ubuntu on identical hardware",
-     "url": "https://github.com/omacom/omarchy/issues/23064",
-     "state": "OPEN",
-     "comments": 0,
-     "reactions": 0,
-     "createdAt": "2026-12-13T13:41:26Z",
-     "closedAt": null
-    },
-    {
-     "number": 23063,
-     "title": "Titlebars swallow mouse clicks in floating fullscreen Proton games",
-     "url": "https://github.com/omacom/omarchy/issues/23063",
-     "state": "OPEN",
-     "comments": 1,
-     "reactions": 0,
-     "createdAt": "2026-12-13T13:32:48Z",
      "closedAt": null
     }
    ],
@@ -612,10 +612,10 @@
    "title": "Boot, Limine and LUKS",
    "matchPattern": "limine|\\bboot\\b|\\bgrub\\b|\\buefi\\b|secure\\s+boot|\\bluks\\b|emergency\\s+mode|kernel\\s+panic",
    "counts": {
-    "issues": 1467,
-    "open": 864,
-    "closed": 603,
-    "discussions": 307
+    "issues": 1476,
+    "open": 866,
+    "closed": 610,
+    "discussions": 309
    },
    "topIssues": [
     {
@@ -684,6 +684,16 @@
      "closedAt": "2025-11-25T16:36:16Z"
     },
     {
+     "number": 5953,
+     "title": "Dell XPS 14 DA14260 periodic hard reset after unplugging; power-button diagnostic blink code",
+     "url": "https://github.com/omacom/omarchy/issues/5953",
+     "state": "OPEN",
+     "comments": 42,
+     "reactions": 3,
+     "createdAt": "2026-05-23T02:14:30Z",
+     "closedAt": null
+    },
+    {
      "number": 1776,
      "title": "Laptop / Hybrid GPU Power Management Issue (NVIDIA, iGPU + dGPU)",
      "url": "https://github.com/omacom/omarchy/issues/1776",
@@ -692,16 +702,6 @@
      "reactions": 29,
      "createdAt": "2025-09-18T15:55:23Z",
      "closedAt": "2026-02-01T19:59:32Z"
-    },
-    {
-     "number": 5953,
-     "title": "Dell XPS 14 DA14260 periodic hard reset after unplugging; power-button diagnostic blink code",
-     "url": "https://github.com/omacom/omarchy/issues/5953",
-     "state": "OPEN",
-     "comments": 39,
-     "reactions": 3,
-     "createdAt": "2026-05-23T02:14:30Z",
-     "closedAt": null
     },
     {
      "number": 2408,
@@ -837,6 +837,16 @@
      "closedAt": "2026-10-20T22:25:30Z"
     },
     {
+     "number": 23013,
+     "title": "linux-omarchy 7.3.6-17: every restart/shutdown hangs on Razer Blade Stealth (Kaby Lake); stock linux 7.3.6 restarts cleanly",
+     "url": "https://github.com/omacom/omarchy/issues/23013",
+     "state": "OPEN",
+     "comments": 30,
+     "reactions": 0,
+     "createdAt": "2026-12-13T01:01:45Z",
+     "closedAt": null
+    },
+    {
      "number": 1887,
      "title": "Black screen after post installation update on Thinkpad T460s",
      "url": "https://github.com/omacom/omarchy/issues/1887",
@@ -865,19 +875,99 @@
      "reactions": 3,
      "createdAt": "2026-05-09T16:11:31Z",
      "closedAt": null
-    },
-    {
-     "number": 22503,
-     "title": "Surface Laptop 7 13.8\" (romulus13): never wakes from suspend, both deep and s2idle",
-     "url": "https://github.com/omacom/omarchy/issues/22503",
-     "state": "OPEN",
-     "comments": 28,
-     "reactions": 0,
-     "createdAt": "2026-12-08T19:22:28Z",
-     "closedAt": null
     }
    ],
    "recentIssues": [
+    {
+     "number": 23390,
+     "title": "linux-omarchy 7.3.6-17 panics in rb_erase while a CPU goes idle (Attempted to kill the idle task)",
+     "url": "https://github.com/omacom/omarchy/issues/23390",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-15T22:06:00Z",
+     "closedAt": null
+    },
+    {
+     "number": 23374,
+     "title": "4.6.1: splash sway aborts (SIGABRT) when amdgpu takes over simpledrm after switch_root on iMac Pro (T2, Vega 56)",
+     "url": "https://github.com/omacom/omarchy/issues/23374",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-15T19:57:08Z",
+     "closedAt": null
+    },
+    {
+     "number": 23368,
+     "title": "Kernel panic: Timeout: Not all CPUs entered broadcast exception handler",
+     "url": "https://github.com/omacom/omarchy/issues/23368",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-15T18:59:34Z",
+     "closedAt": null
+    },
+    {
+     "number": 23367,
+     "title": "Yoga Slim 7x: external monitor on USB-C dock stays dark at disk unlock prompt (ADSP + qrtr_smd not in initramfs)",
+     "url": "https://github.com/omacom/omarchy/issues/23367",
+     "state": "OPEN",
+     "comments": 3,
+     "reactions": 0,
+     "createdAt": "2026-12-15T18:25:45Z",
+     "closedAt": null
+    },
+    {
+     "number": 23354,
+     "title": "HP OmniBook 5 14-he0 (X1P42100): boot hangs on SPSS TPM after switching to Edge (black screen)",
+     "url": "https://github.com/omacom/omarchy/issues/23354",
+     "state": "OPEN",
+     "comments": 5,
+     "reactions": 0,
+     "createdAt": "2026-12-15T15:34:48Z",
+     "closedAt": null
+    },
+    {
+     "number": 23321,
+     "title": "Switching themes mid-session causes Ghostty to dump raw SGR mouse escape sequences (35;x;yM, 65;x;yM) into active mouse-tracking TUIs",
+     "url": "https://github.com/omacom/omarchy/issues/23321",
+     "state": "OPEN",
+     "comments": 3,
+     "reactions": 0,
+     "createdAt": "2026-12-15T09:20:31Z",
+     "closedAt": null
+    },
+    {
+     "number": 23316,
+     "title": "linux-omarchy 7.3.6-11: btrfs deadlock between fsync tree-log (`btrfs_iget` → `find_inode`) and `btrfs-cleaner` inode eviction freezes the system",
+     "url": "https://github.com/omacom/omarchy/issues/23316",
+     "state": "OPEN",
+     "comments": 0,
+     "reactions": 0,
+     "createdAt": "2026-12-15T08:20:48Z",
+     "closedAt": null
+    },
+    {
+     "number": 23307,
+     "title": "linux-firmware-amdgpu 20261124 (DMUB 0x09005A00): Apple Studio Display over USB4 flickers, then static, then black on Strix Halo (HP Z2 Mini G1a); 20260810 fixes it",
+     "url": "https://github.com/omacom/omarchy/issues/23307",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-15T04:11:01Z",
+     "closedAt": null
+    },
+    {
+     "number": 23274,
+     "title": "N1X (Dell XPS 16, aarch64): kernel NULL-pointer oops in nvidia_modeset `ApplyModeSetConfig` during USB-C dock re-enumeration kills Hyprland (620.85.02, 7.3.6-47)",
+     "url": "https://github.com/omacom/omarchy/issues/23274",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-14T21:51:24Z",
+     "closedAt": null
+    },
     {
      "number": 23251,
      "title": "HP Presario CQ43 (Insyde F.43): reboot fixed with reboot=acpi, poweroff still hangs on black screen",
@@ -903,7 +993,7 @@
      "title": "Hard freezes shortly after login on AMD Strix Halo (GPD G1638-01 / gfx1151)",
      "url": "https://github.com/omacom/omarchy/issues/23242",
      "state": "OPEN",
-     "comments": 5,
+     "comments": 6,
      "reactions": 0,
      "createdAt": "2026-12-14T19:30:00Z",
      "closedAt": null
@@ -937,96 +1027,6 @@
      "reactions": 0,
      "createdAt": "2026-12-14T18:14:27Z",
      "closedAt": null
-    },
-    {
-     "number": 23202,
-     "title": "GeForce GT 610 (GF119, nouveau): CTXSW_TIMEOUT storm freezes the session on linux-omarchy 7.3.6-15 and 7.3.6-17; 7.2.15-4 is clean",
-     "url": "https://github.com/omacom/omarchy/issues/23202",
-     "state": "OPEN",
-     "comments": 1,
-     "reactions": 0,
-     "createdAt": "2026-12-14T12:50:49Z",
-     "closedAt": null
-    },
-    {
-     "number": 23201,
-     "title": "MacBook Pro 14\" M1 Pro (J314s) powers off instead of rebooting and never powers on again: no MagSafe LED, no DFU, USB-C controller still answers",
-     "url": "https://github.com/omacom/omarchy/issues/23201",
-     "state": "OPEN",
-     "comments": 0,
-     "reactions": 0,
-     "createdAt": "2026-12-14T12:49:49Z",
-     "closedAt": null
-    },
-    {
-     "number": 23193,
-     "title": "Zenbook A16 (UX3607OA/Glymur): internal NVMe caps at ~1.3 GB/s seq read regardless of PCIe link speed (Gen3/4/5), MPS, or SMMU mode",
-     "url": "https://github.com/omacom/omarchy/issues/23193",
-     "state": "OPEN",
-     "comments": 8,
-     "reactions": 0,
-     "createdAt": "2026-12-14T12:08:56Z",
-     "closedAt": null
-    },
-    {
-     "number": 23157,
-     "title": "linux-omarchy 7.3.6-17: Logitech MX Brio (046d:0944) disconnects and re-enumerates every ~11 s on AMD Raphael xHCI with USB autosuspend on; 7.3.6-11 fine",
-     "url": "https://github.com/omacom/omarchy/issues/23157",
-     "state": "OPEN",
-     "comments": 3,
-     "reactions": 0,
-     "createdAt": "2026-12-14T08:47:21Z",
-     "closedAt": null
-    },
-    {
-     "number": 23140,
-     "title": "lpmd.sh enables intel_lpmd on Intel CPUs without an XML profile, leaving it inert with boot errors",
-     "url": "https://github.com/omacom/omarchy/issues/23140",
-     "state": "OPEN",
-     "comments": 1,
-     "reactions": 0,
-     "createdAt": "2026-12-14T04:22:02Z",
-     "closedAt": null
-    },
-    {
-     "number": 23125,
-     "title": "Passwordless Login skips locking on suspend but still locks on idle",
-     "url": "https://github.com/omacom/omarchy/issues/23125",
-     "state": "OPEN",
-     "comments": 0,
-     "reactions": 0,
-     "createdAt": "2026-12-13T23:42:56Z",
-     "closedAt": null
-    },
-    {
-     "number": 23115,
-     "title": "Login greeter locks the account on empty Enter, then only turns the password box red",
-     "url": "https://github.com/omacom/omarchy/issues/23115",
-     "state": "OPEN",
-     "comments": 3,
-     "reactions": 0,
-     "createdAt": "2026-12-13T22:27:06Z",
-     "closedAt": null
-    },
-    {
-     "number": 23101,
-     "title": "linux-omarchy 1:7.3.6-8+: lockdown under Secure Boot disables hibernation, and omarchy-hibernation quietly falls back to suspend",
-     "url": "https://github.com/omacom/omarchy/issues/23101",
-     "state": "CLOSED",
-     "comments": 1,
-     "reactions": 0,
-     "createdAt": "2026-12-13T21:29:38Z",
-     "closedAt": "2026-12-14T20:32:00Z"
-    },
-    {
-     "number": 23094,
-     "title": "Hyprland 0.57.2-12.1 wedges Fermi GF119 (GeForce GT 705, nouveau) into a CTXSW_TIMEOUT storm; 0.57.2-12 with the rest of 4.6.1 is fine",
-     "url": "https://github.com/omacom/omarchy/issues/23094",
-     "state": "OPEN",
-     "comments": 5,
-     "reactions": 0,
-     "createdAt": "2026-12-13T20:15:29Z",
-     "closedAt": null
     }
    ],
    "commonErrorStrings": [
@@ -1036,14 +1036,14 @@
      "example": "❌ Failed to start Windows VM!"
     },
     {
-     "signature": "pm: hibernation: resume failed (-<n>)",
-     "issues": 6,
-     "example": "PM: hibernation: resume failed (-5)"
-    },
-    {
      "signature": "pm: hibernation: failed to load image, recovering.",
      "issues": 6,
      "example": "PM: hibernation: Failed to load image, recovering."
+    },
+    {
+     "signature": "pm: hibernation: resume failed (-<n>)",
+     "issues": 6,
+     "example": "PM: hibernation: resume failed (-5)"
     },
     {
      "signature": "failed to start windows vm!",
@@ -1168,10 +1168,10 @@
    "title": "NVIDIA GPUs",
    "matchPattern": "nvidia|geforce|\\brtx\\s?\\d{3,4}\\b|\\bgtx\\s?\\d{3,4}\\b|nouveau|\\bcuda\\b|nvidia-open|nvidia-dkms|\\bnvk\\b",
    "counts": {
-    "issues": 1417,
-    "open": 734,
-    "closed": 683,
-    "discussions": 156
+    "issues": 1426,
+    "open": 739,
+    "closed": 687,
+    "discussions": 159
    },
    "topIssues": [
     {
@@ -1347,6 +1347,16 @@
      "closedAt": "2025-10-13T07:04:15Z"
     },
     {
+     "number": 22563,
+     "title": "quickshell memory growth root-caused via heaptrack: per-window distance-field glyph caches and retained QImage decodes (~630 MB leaked in 102 min)",
+     "url": "https://github.com/omacom/omarchy/issues/22563",
+     "state": "OPEN",
+     "comments": 36,
+     "reactions": 0,
+     "createdAt": "2026-12-09T07:10:55Z",
+     "closedAt": null
+    },
+    {
      "number": 4834,
      "title": "screenrecorder does not work for region",
      "url": "https://github.com/omacom/omarchy/issues/4834",
@@ -1428,25 +1438,105 @@
      "reactions": 10,
      "createdAt": "2025-09-27T19:04:45Z",
      "closedAt": "2025-11-01T19:17:18Z"
-    },
-    {
-     "number": 2635,
-     "title": "Omarchy 3.1 No Signal to Monitors When Waking from Sleep",
-     "url": "https://github.com/omacom/omarchy/issues/2635",
-     "state": "OPEN",
-     "comments": 19,
-     "reactions": 13,
-     "createdAt": "2025-10-20T17:46:16Z",
-     "closedAt": null
     }
    ],
    "recentIssues": [
+    {
+     "number": 23374,
+     "title": "4.6.1: splash sway aborts (SIGABRT) when amdgpu takes over simpledrm after switch_root on iMac Pro (T2, Vega 56)",
+     "url": "https://github.com/omacom/omarchy/issues/23374",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-15T19:57:08Z",
+     "closedAt": null
+    },
+    {
+     "number": 23372,
+     "title": "Selecting Obsidian from the application menu leaves its open window on another workspace",
+     "url": "https://github.com/omacom/omarchy/issues/23372",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-15T19:45:24Z",
+     "closedAt": null
+    },
+    {
+     "number": 23364,
+     "title": "Switching a tiled workspace to Floating re-centers and resizes its windows (gaps remain with Window Gaps Off)",
+     "url": "https://github.com/omacom/omarchy/issues/23364",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-15T17:41:36Z",
+     "closedAt": null
+    },
+    {
+     "number": 23321,
+     "title": "Switching themes mid-session causes Ghostty to dump raw SGR mouse escape sequences (35;x;yM, 65;x;yM) into active mouse-tracking TUIs",
+     "url": "https://github.com/omacom/omarchy/issues/23321",
+     "state": "OPEN",
+     "comments": 3,
+     "reactions": 0,
+     "createdAt": "2026-12-15T09:20:31Z",
+     "closedAt": null
+    },
+    {
+     "number": 23316,
+     "title": "linux-omarchy 7.3.6-11: btrfs deadlock between fsync tree-log (`btrfs_iget` → `find_inode`) and `btrfs-cleaner` inode eviction freezes the system",
+     "url": "https://github.com/omacom/omarchy/issues/23316",
+     "state": "OPEN",
+     "comments": 0,
+     "reactions": 0,
+     "createdAt": "2026-12-15T08:20:48Z",
+     "closedAt": null
+    },
+    {
+     "number": 23312,
+     "title": "Animations Off leaves blur enabled when Glassy Windows is on",
+     "url": "https://github.com/omacom/omarchy/issues/23312",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-15T06:41:43Z",
+     "closedAt": null
+    },
+    {
+     "number": 23298,
+     "title": "omarchy.audio: bar icon and output label do not update when switching 3.5mm analog ports (Speakers ↔ Headphones)",
+     "url": "https://github.com/omacom/omarchy/issues/23298",
+     "state": "OPEN",
+     "comments": 9,
+     "reactions": 0,
+     "createdAt": "2026-12-15T03:16:26Z",
+     "closedAt": null
+    },
+    {
+     "number": 23282,
+     "title": "Flatpak apps lose NVIDIA GPU acceleration after a driver update, because `omarchy-update` never installs the matching Flatpak GL extension",
+     "url": "https://github.com/omacom/omarchy/issues/23282",
+     "state": "OPEN",
+     "comments": 3,
+     "reactions": 0,
+     "createdAt": "2026-12-14T22:49:48Z",
+     "closedAt": null
+    },
+    {
+     "number": 23274,
+     "title": "N1X (Dell XPS 16, aarch64): kernel NULL-pointer oops in nvidia_modeset `ApplyModeSetConfig` during USB-C dock re-enumeration kills Hyprland (620.85.02, 7.3.6-47)",
+     "url": "https://github.com/omacom/omarchy/issues/23274",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-14T21:51:24Z",
+     "closedAt": null
+    },
     {
      "number": 23263,
      "title": "Audio panel does not list Bluetooth headset microphone with WirePlumber 0.5.19",
      "url": "https://github.com/omacom/omarchy/issues/23263",
      "state": "OPEN",
-     "comments": 0,
+     "comments": 1,
      "reactions": 0,
      "createdAt": "2026-12-14T21:04:53Z",
      "closedAt": null
@@ -1500,96 +1590,6 @@
      "reactions": 0,
      "createdAt": "2026-12-14T01:30:17Z",
      "closedAt": null
-    },
-    {
-     "number": 23115,
-     "title": "Login greeter locks the account on empty Enter, then only turns the password box red",
-     "url": "https://github.com/omacom/omarchy/issues/23115",
-     "state": "OPEN",
-     "comments": 3,
-     "reactions": 0,
-     "createdAt": "2026-12-13T22:27:06Z",
-     "closedAt": null
-    },
-    {
-     "number": 23110,
-     "title": "Game Vibes can't detect or use Hermes, even when it's the configured default agent",
-     "url": "https://github.com/omacom/omarchy/issues/23110",
-     "state": "OPEN",
-     "comments": 0,
-     "reactions": 0,
-     "createdAt": "2026-12-13T22:17:44Z",
-     "closedAt": null
-    },
-    {
-     "number": 23108,
-     "title": "Setup > Security has no Face unlock entry: an IR camera can unlock sudo and polkit only by hand",
-     "url": "https://github.com/omacom/omarchy/issues/23108",
-     "state": "OPEN",
-     "comments": 2,
-     "reactions": 0,
-     "createdAt": "2026-12-13T22:14:23Z",
-     "closedAt": null
-    },
-    {
-     "number": 23101,
-     "title": "linux-omarchy 1:7.3.6-8+: lockdown under Secure Boot disables hibernation, and omarchy-hibernation quietly falls back to suspend",
-     "url": "https://github.com/omacom/omarchy/issues/23101",
-     "state": "CLOSED",
-     "comments": 1,
-     "reactions": 0,
-     "createdAt": "2026-12-13T21:29:38Z",
-     "closedAt": "2026-12-14T20:32:00Z"
-    },
-    {
-     "number": 23094,
-     "title": "Hyprland 0.57.2-12.1 wedges Fermi GF119 (GeForce GT 705, nouveau) into a CTXSW_TIMEOUT storm; 0.57.2-12 with the rest of 4.6.1 is fine",
-     "url": "https://github.com/omacom/omarchy/issues/23094",
-     "state": "OPEN",
-     "comments": 5,
-     "reactions": 0,
-     "createdAt": "2026-12-13T20:15:29Z",
-     "closedAt": null
-    },
-    {
-     "number": 23083,
-     "title": "omarchy-audio-output-set-default moves streams pinned to another sink",
-     "url": "https://github.com/omacom/omarchy/issues/23083",
-     "state": "OPEN",
-     "comments": 1,
-     "reactions": 0,
-     "createdAt": "2026-12-13T16:30:37Z",
-     "closedAt": null
-    },
-    {
-     "number": 23055,
-     "title": "An administrator policy drops Omarchy's forced Firefox decoding preference",
-     "url": "https://github.com/omacom/omarchy/issues/23055",
-     "state": "OPEN",
-     "comments": 1,
-     "reactions": 0,
-     "createdAt": "2026-12-13T11:07:07Z",
-     "closedAt": null
-    },
-    {
-     "number": 22983,
-     "title": "Kernel panic: Fatal exception in interrupt",
-     "url": "https://github.com/omacom/omarchy/issues/22983",
-     "state": "OPEN",
-     "comments": 1,
-     "reactions": 0,
-     "createdAt": "2026-12-12T19:03:55Z",
-     "closedAt": null
-    },
-    {
-     "number": 22982,
-     "title": "Pascal: NVD_BACKEND=egl (no-GSP branch) deadlocks VA-API once libva-nvidia-driver is installed — scrcpy hangs",
-     "url": "https://github.com/omacom/omarchy/issues/22982",
-     "state": "OPEN",
-     "comments": 1,
-     "reactions": 0,
-     "createdAt": "2026-12-12T19:02:51Z",
-     "closedAt": null
     }
    ],
    "commonErrorStrings": [
@@ -1609,14 +1609,14 @@
      "example": "Failed to initialize graphics backend for OpenGL."
     },
     {
-     "signature": "pm: hibernation: resume failed (-<n>)",
-     "issues": 6,
-     "example": "PM: hibernation: resume failed (-5)"
-    },
-    {
      "signature": "pm: hibernation: failed to load image, recovering.",
      "issues": 6,
      "example": "PM: hibernation: Failed to load image, recovering."
+    },
+    {
+     "signature": "pm: hibernation: resume failed (-<n>)",
+     "issues": 6,
+     "example": "PM: hibernation: resume failed (-5)"
     },
     {
      "signature": "❌ failed to start windows vm!",
@@ -1649,14 +1649,14 @@
      "example": "error: failed to prepare transaction (could not satisfy dependencies)"
     },
     {
-     "signature": "error:ui<path>:<n>] failed to create eglimage: egl_success",
-     "issues": 5,
-     "example": "ERROR:ui/gl/scoped_egl_image.cc:23] Failed to create EGLImage: EGL_SUCCESS"
-    },
-    {
      "signature": "error:ui<path>:<n>] unable to initialize binding from pixmap",
      "issues": 5,
      "example": "ERROR:ui/ozone/common/native_pixmap_egl_binding.cc:76] Unable to initialize binding from pixmap"
+    },
+    {
+     "signature": "error:ui<path>:<n>] failed to create eglimage: egl_success",
+     "issues": 5,
+     "example": "ERROR:ui/gl/scoped_egl_image.cc:23] Failed to create EGLImage: EGL_SUCCESS"
     },
     {
      "signature": "please review the output above carefully, correct the error, and retry the update.",
@@ -1713,10 +1713,10 @@
    "title": "Suspend, sleep and resume",
    "matchPattern": "\\bsuspend\\w*|\\bsleep\\b|s2idle|\\bhibernat\\w*|\\bresume\\b|\\blid\\b",
    "counts": {
-    "issues": 958,
-    "open": 605,
-    "closed": 353,
-    "discussions": 146
+    "issues": 963,
+    "open": 609,
+    "closed": 354,
+    "discussions": 147
    },
    "topIssues": [
     {
@@ -1765,6 +1765,16 @@
      "closedAt": "2025-11-03T09:54:47Z"
     },
     {
+     "number": 5953,
+     "title": "Dell XPS 14 DA14260 periodic hard reset after unplugging; power-button diagnostic blink code",
+     "url": "https://github.com/omacom/omarchy/issues/5953",
+     "state": "OPEN",
+     "comments": 42,
+     "reactions": 3,
+     "createdAt": "2026-05-23T02:14:30Z",
+     "closedAt": null
+    },
+    {
      "number": 1776,
      "title": "Laptop / Hybrid GPU Power Management Issue (NVIDIA, iGPU + dGPU)",
      "url": "https://github.com/omacom/omarchy/issues/1776",
@@ -1773,16 +1783,6 @@
      "reactions": 29,
      "createdAt": "2025-09-18T15:55:23Z",
      "closedAt": "2026-02-01T19:59:32Z"
-    },
-    {
-     "number": 5953,
-     "title": "Dell XPS 14 DA14260 periodic hard reset after unplugging; power-button diagnostic blink code",
-     "url": "https://github.com/omacom/omarchy/issues/5953",
-     "state": "OPEN",
-     "comments": 39,
-     "reactions": 3,
-     "createdAt": "2026-05-23T02:14:30Z",
-     "closedAt": null
     },
     {
      "number": 1840,
@@ -1815,6 +1815,16 @@
      "closedAt": null
     },
     {
+     "number": 18448,
+     "title": "Hyprland still aborts in monitor-workspaces reconcile() focus(window) on 4.5.0-3, including from the deferred monitor.removed timer",
+     "url": "https://github.com/omacom/omarchy/issues/18448",
+     "state": "OPEN",
+     "comments": 35,
+     "reactions": 0,
+     "createdAt": "2026-11-11T10:01:09Z",
+     "closedAt": null
+    },
+    {
      "number": 19125,
      "title": "Shell deadlocks after resume + unlock on NVIDIA: main thread in futex wait, QSGRenderThread spinning at 100% after nvidia-drm semsurf fence error",
      "url": "https://github.com/omacom/omarchy/issues/19125",
@@ -1832,16 +1842,6 @@
      "comments": 19,
      "reactions": 13,
      "createdAt": "2025-10-20T17:46:16Z",
-     "closedAt": null
-    },
-    {
-     "number": 18448,
-     "title": "Hyprland still aborts in monitor-workspaces reconcile() focus(window) on 4.5.0-3, including from the deferred monitor.removed timer",
-     "url": "https://github.com/omacom/omarchy/issues/18448",
-     "state": "OPEN",
-     "comments": 31,
-     "reactions": 0,
-     "createdAt": "2026-11-11T10:01:09Z",
      "closedAt": null
     },
     {
@@ -1983,6 +1983,56 @@
    ],
    "recentIssues": [
     {
+     "number": 23367,
+     "title": "Yoga Slim 7x: external monitor on USB-C dock stays dark at disk unlock prompt (ADSP + qrtr_smd not in initramfs)",
+     "url": "https://github.com/omacom/omarchy/issues/23367",
+     "state": "OPEN",
+     "comments": 3,
+     "reactions": 0,
+     "createdAt": "2026-12-15T18:25:45Z",
+     "closedAt": null
+    },
+    {
+     "number": 23357,
+     "title": "ThinkPad P1 Gen 9 (17aa:235d, Panther Lake): speakers sound doubled, tweeters play ~26 ms before the woofers",
+     "url": "https://github.com/omacom/omarchy/issues/23357",
+     "state": "OPEN",
+     "comments": 5,
+     "reactions": 0,
+     "createdAt": "2026-12-15T16:27:38Z",
+     "closedAt": null
+    },
+    {
+     "number": 23335,
+     "title": "T3 Code theme: usage-limit banner shows black notches inside the composer frame",
+     "url": "https://github.com/omacom/omarchy/issues/23335",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-15T12:54:04Z",
+     "closedAt": null
+    },
+    {
+     "number": 23274,
+     "title": "N1X (Dell XPS 16, aarch64): kernel NULL-pointer oops in nvidia_modeset `ApplyModeSetConfig` during USB-C dock re-enumeration kills Hyprland (620.85.02, 7.3.6-47)",
+     "url": "https://github.com/omacom/omarchy/issues/23274",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-14T21:51:24Z",
+     "closedAt": null
+    },
+    {
+     "number": 23264,
+     "title": "ZRAM config (90-omarchy.conf) assumes a pri=0 disk swapfile that isn't present by default, pairing 8 GiB lzo-rle with vm.swappiness=1",
+     "url": "https://github.com/omacom/omarchy/issues/23264",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-14T21:32:18Z",
+     "closedAt": null
+    },
+    {
      "number": 23252,
      "title": "linux-omarchy 7.3.6-17: ThinkPad T14 Gen 6 TrackPoint buttons move the pointer right after s2idle",
      "url": "https://github.com/omacom/omarchy/issues/23252",
@@ -1997,7 +2047,7 @@
      "title": "Hard freezes shortly after login on AMD Strix Halo (GPD G1638-01 / gfx1151)",
      "url": "https://github.com/omacom/omarchy/issues/23242",
      "state": "OPEN",
-     "comments": 5,
+     "comments": 6,
      "reactions": 0,
      "createdAt": "2026-12-14T19:30:00Z",
      "closedAt": null
@@ -2047,7 +2097,7 @@
      "title": "ASUS Zenbook A14 UX3407NA (Snapdragon X2 / Glymur): QCC2072 Wi-Fi dead after every resume from deep suspend (ath12k \"failed to start mhi\")",
      "url": "https://github.com/omacom/omarchy/issues/23089",
      "state": "OPEN",
-     "comments": 7,
+     "comments": 10,
      "reactions": 0,
      "createdAt": "2026-12-13T19:01:08Z",
      "closedAt": null
@@ -2085,59 +2135,6 @@
      "reactions": 0,
      "createdAt": "2026-12-13T04:13:36Z",
      "closedAt": null
-    },
-    {
-     "number": 23023,
-     "title": "Dell Pro 14 Plus PB14255 (AMD): no Wi-Fi after long s2idle since linux-omarchy 7.3.6; clock runs during sleep and the watchdog kills logind",
-     "url": "https://github.com/omacom/omarchy/issues/23023",
-     "state": "OPEN",
-     "comments": 1,
-     "reactions": 0,
-     "createdAt": "2026-12-13T03:06:27Z",
-     "closedAt": null
-    },
-    {
-     "number": 22972,
-     "title": "ASUS Zenbook 14 UX3480KA: no internal audio on linux-omarchy 7.3.6 (ACP70 link-0 rt721+tas2783 match, tas2783 fw names, rt721 resume -ENODATA)",
-     "url": "https://github.com/omacom/omarchy/issues/22972",
-     "state": "OPEN",
-     "comments": 1,
-     "reactions": 0,
-     "createdAt": "2026-12-12T18:00:57Z",
-     "closedAt": null
-    },
-    {
-     "number": 22969,
-     "title": "MacBookPro12,1 (BCM43602 / brcmfmac): black screen hang after LUKS unlock on hibernate resume",
-     "url": "https://github.com/omacom/omarchy/issues/22969",
-     "state": "OPEN",
-     "comments": 5,
-     "reactions": 0,
-     "createdAt": "2026-12-12T17:44:15Z",
-     "closedAt": null,
-     "fixedBy": [
-      23212
-     ]
-    },
-    {
-     "number": 22905,
-     "title": "sudo echoes password in plain text when typing during fingerprint retry prompt",
-     "url": "https://github.com/omacom/omarchy/issues/22905",
-     "state": "OPEN",
-     "comments": 1,
-     "reactions": 0,
-     "createdAt": "2026-12-12T00:18:53Z",
-     "closedAt": null
-    },
-    {
-     "number": 22864,
-     "title": "ASUS Zenbook A14 UX3407QA: deep sleep intermittently hard-resets SoC and loops on 5-min wakes (same Purwa CX collapse bug as #21444)",
-     "url": "https://github.com/omacom/omarchy/issues/22864",
-     "state": "OPEN",
-     "comments": 13,
-     "reactions": 0,
-     "createdAt": "2026-12-11T15:31:33Z",
-     "closedAt": null
     }
    ],
    "commonErrorStrings": [
@@ -2147,14 +2144,14 @@
      "example": "Authentication service cannot retrieve authentication info"
     },
     {
-     "signature": "pm: hibernation: resume failed (-<n>)",
-     "issues": 6,
-     "example": "PM: hibernation: resume failed (-5)"
-    },
-    {
      "signature": "pm: hibernation: failed to load image, recovering.",
      "issues": 6,
      "example": "PM: hibernation: Failed to load image, recovering."
+    },
+    {
+     "signature": "pm: hibernation: resume failed (-<n>)",
+     "issues": 6,
+     "example": "PM: hibernation: resume failed (-5)"
     },
     {
      "signature": "omarchy shell exited with status <n>; relaunching.",
@@ -2182,14 +2179,14 @@
      "example": "uwsm_hyprland.desktop[1710]: error in client communication (pid 1881)"
     },
     {
-     "signature": "usb usb<n>: pm: failed to suspend async: error -<n>",
-     "issues": 3,
-     "example": "usb usb1: PM: failed to suspend async: error -16"
-    },
-    {
      "signature": "the system attempts to suspend but immediately wakes back up with the following errors in journalctl:",
      "issues": 3,
      "example": "The system attempts to suspend but immediately wakes back up with the following errors in journalctl:"
+    },
+    {
+     "signature": "usb usb<n>: pm: failed to suspend async: error -<n>",
+     "issues": 3,
+     "example": "usb usb1: PM: failed to suspend async: error -16"
     },
     {
      "signature": "selective fetch area calculation failed in pipe a",
@@ -2279,10 +2276,10 @@
    "title": "Touchpad, keyboard and input",
    "matchPattern": "touchpad|trackpad|keyboard|libinput|gesture\\w*",
    "counts": {
-    "issues": 921,
-    "open": 509,
-    "closed": 412,
-    "discussions": 424
+    "issues": 923,
+    "open": 510,
+    "closed": 413,
+    "discussions": 431
    },
    "topIssues": [
     {
@@ -2365,6 +2362,16 @@
      ]
     },
     {
+     "number": 23013,
+     "title": "linux-omarchy 7.3.6-17: every restart/shutdown hangs on Razer Blade Stealth (Kaby Lake); stock linux 7.3.6 restarts cleanly",
+     "url": "https://github.com/omacom/omarchy/issues/23013",
+     "state": "OPEN",
+     "comments": 30,
+     "reactions": 0,
+     "createdAt": "2026-12-13T01:01:45Z",
+     "closedAt": null
+    },
+    {
      "number": 1799,
      "title": "Portuguese Layout crashes installer on 3.0.1",
      "url": "https://github.com/omacom/omarchy/issues/1799",
@@ -2382,16 +2389,6 @@
      "comments": 25,
      "reactions": 3,
      "createdAt": "2026-09-16T08:50:20Z",
-     "closedAt": null
-    },
-    {
-     "number": 23013,
-     "title": "linux-omarchy 7.3.6-17: every restart/shutdown hangs on Razer Blade Stealth (Kaby Lake); stock linux 7.3.6 restarts cleanly",
-     "url": "https://github.com/omacom/omarchy/issues/23013",
-     "state": "OPEN",
-     "comments": 28,
-     "reactions": 0,
-     "createdAt": "2026-12-13T01:01:45Z",
      "closedAt": null
     },
     {
@@ -2554,6 +2551,26 @@
    ],
    "recentIssues": [
     {
+     "number": 23344,
+     "title": "Minimize warps the pointer to the center of the next focused window",
+     "url": "https://github.com/omacom/omarchy/issues/23344",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-15T13:55:03Z",
+     "closedAt": null
+    },
+    {
+     "number": 23296,
+     "title": "Game Vibes: keyboard shortcuts ignore system keyboard layout (uses event.code instead of event.key)",
+     "url": "https://github.com/omacom/omarchy/issues/23296",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-15T02:49:37Z",
+     "closedAt": null
+    },
+    {
      "number": 23252,
      "title": "linux-omarchy 7.3.6-17: ThinkPad T14 Gen 6 TrackPoint buttons move the pointer right after s2idle",
      "url": "https://github.com/omacom/omarchy/issues/23252",
@@ -2588,7 +2605,7 @@
      "title": "HP OmniBook 5 14-he0 (X1P42100): no internal audio — topology file missing from Snapdragon ISO (4.6.0 and 4.6.1)",
      "url": "https://github.com/omacom/omarchy/issues/23061",
      "state": "OPEN",
-     "comments": 4,
+     "comments": 6,
      "reactions": 0,
      "createdAt": "2026-12-13T12:52:50Z",
      "closedAt": null
@@ -2598,7 +2615,7 @@
      "title": "linux-omarchy 7.3.6-17: every restart/shutdown hangs on Razer Blade Stealth (Kaby Lake); stock linux 7.3.6 restarts cleanly",
      "url": "https://github.com/omacom/omarchy/issues/23013",
      "state": "OPEN",
-     "comments": 28,
+     "comments": 30,
      "reactions": 0,
      "createdAt": "2026-12-13T01:01:45Z",
      "closedAt": null
@@ -2681,26 +2698,6 @@
      "comments": 1,
      "reactions": 0,
      "createdAt": "2026-12-11T01:44:21Z",
-     "closedAt": null
-    },
-    {
-     "number": 22791,
-     "title": "Lock screen blanks the display and pauses fingerprint retries after 5s while actively scanning a finger",
-     "url": "https://github.com/omacom/omarchy/issues/22791",
-     "state": "OPEN",
-     "comments": 1,
-     "reactions": 0,
-     "createdAt": "2026-12-10T19:44:37Z",
-     "closedAt": null
-    },
-    {
-     "number": 22768,
-     "title": "Polkit dialog password field leaves the fcitx5 input method active (typing a password produces CJK text)",
-     "url": "https://github.com/omacom/omarchy/issues/22768",
-     "state": "OPEN",
-     "comments": 2,
-     "reactions": 0,
-     "createdAt": "2026-12-10T17:02:46Z",
      "closedAt": null
     }
    ],
@@ -2879,10 +2876,10 @@
    "title": "AMD GPUs",
    "matchPattern": "\\bamdgpu\\b|\\bradeon\\b|\\brx\\s?[5-9]\\d{3}\\b|\\bvega\\b|\\brdna\\s?\\d?\\b|amd\\s+(gpu|graphics|igpu|apu)|strix\\s+halo|\\b(680m|780m|880m|890m)\\b",
    "counts": {
-    "issues": 913,
-    "open": 533,
-    "closed": 380,
-    "discussions": 52
+    "issues": 922,
+    "open": 540,
+    "closed": 382,
+    "discussions": 53
    },
    "topIssues": [
     {
@@ -3098,8 +3095,18 @@
      "url": "https://github.com/omacom/omarchy/issues/6805",
      "state": "OPEN",
      "comments": 20,
-     "reactions": 1,
+     "reactions": 2,
      "createdAt": "2026-08-13T14:17:25Z",
+     "closedAt": null
+    },
+    {
+     "number": 22235,
+     "title": "Lock: panel stays black after resume when it was DPMS-blanked before suspend (wake runs while session is inactive, dpmsStatus stuck true)",
+     "url": "https://github.com/omacom/omarchy/issues/22235",
+     "state": "OPEN",
+     "comments": 22,
+     "reactions": 0,
+     "createdAt": "2026-12-07T10:53:24Z",
      "closedAt": null
     },
     {
@@ -3133,16 +3140,6 @@
      "closedAt": "2026-01-06T16:04:12Z"
     },
     {
-     "number": 22235,
-     "title": "Lock: panel stays black after resume when it was DPMS-blanked before suspend (wake runs while session is inactive, dpmsStatus stuck true)",
-     "url": "https://github.com/omacom/omarchy/issues/22235",
-     "state": "OPEN",
-     "comments": 20,
-     "reactions": 0,
-     "createdAt": "2026-12-07T10:53:24Z",
-     "closedAt": null
-    },
-    {
      "number": 14058,
      "title": "ASUS Zenbook UM3406KA: AMDGPU MES timeout and failed GPU recovery after hibernation",
      "url": "https://github.com/omacom/omarchy/issues/14058",
@@ -3167,6 +3164,96 @@
     }
    ],
    "recentIssues": [
+    {
+     "number": 23390,
+     "title": "linux-omarchy 7.3.6-17 panics in rb_erase while a CPU goes idle (Attempted to kill the idle task)",
+     "url": "https://github.com/omacom/omarchy/issues/23390",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-15T22:06:00Z",
+     "closedAt": null
+    },
+    {
+     "number": 23374,
+     "title": "4.6.1: splash sway aborts (SIGABRT) when amdgpu takes over simpledrm after switch_root on iMac Pro (T2, Vega 56)",
+     "url": "https://github.com/omacom/omarchy/issues/23374",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-15T19:57:08Z",
+     "closedAt": null
+    },
+    {
+     "number": 23372,
+     "title": "Selecting Obsidian from the application menu leaves its open window on another workspace",
+     "url": "https://github.com/omacom/omarchy/issues/23372",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-15T19:45:24Z",
+     "closedAt": null
+    },
+    {
+     "number": 23364,
+     "title": "Switching a tiled workspace to Floating re-centers and resizes its windows (gaps remain with Window Gaps Off)",
+     "url": "https://github.com/omacom/omarchy/issues/23364",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-15T17:41:36Z",
+     "closedAt": null
+    },
+    {
+     "number": 23335,
+     "title": "T3 Code theme: usage-limit banner shows black notches inside the composer frame",
+     "url": "https://github.com/omacom/omarchy/issues/23335",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-15T12:54:04Z",
+     "closedAt": null
+    },
+    {
+     "number": 23321,
+     "title": "Switching themes mid-session causes Ghostty to dump raw SGR mouse escape sequences (35;x;yM, 65;x;yM) into active mouse-tracking TUIs",
+     "url": "https://github.com/omacom/omarchy/issues/23321",
+     "state": "OPEN",
+     "comments": 3,
+     "reactions": 0,
+     "createdAt": "2026-12-15T09:20:31Z",
+     "closedAt": null
+    },
+    {
+     "number": 23307,
+     "title": "linux-firmware-amdgpu 20261124 (DMUB 0x09005A00): Apple Studio Display over USB4 flickers, then static, then black on Strix Halo (HP Z2 Mini G1a); 20260810 fixes it",
+     "url": "https://github.com/omacom/omarchy/issues/23307",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-15T04:11:01Z",
+     "closedAt": null
+    },
+    {
+     "number": 23298,
+     "title": "omarchy.audio: bar icon and output label do not update when switching 3.5mm analog ports (Speakers ↔ Headphones)",
+     "url": "https://github.com/omacom/omarchy/issues/23298",
+     "state": "OPEN",
+     "comments": 9,
+     "reactions": 0,
+     "createdAt": "2026-12-15T03:16:26Z",
+     "closedAt": null
+    },
+    {
+     "number": 23296,
+     "title": "Game Vibes: keyboard shortcuts ignore system keyboard layout (uses event.code instead of event.key)",
+     "url": "https://github.com/omacom/omarchy/issues/23296",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-15T02:49:37Z",
+     "closedAt": null
+    },
     {
      "number": 23255,
      "title": "Black screen on startup",
@@ -3202,7 +3289,7 @@
      "title": "Hard freezes shortly after login on AMD Strix Halo (GPD G1638-01 / gfx1151)",
      "url": "https://github.com/omacom/omarchy/issues/23242",
      "state": "OPEN",
-     "comments": 5,
+     "comments": 6,
      "reactions": 0,
      "createdAt": "2026-12-14T19:30:00Z",
      "closedAt": null
@@ -3226,96 +3313,6 @@
      "reactions": 0,
      "createdAt": "2026-12-14T15:35:35Z",
      "closedAt": null
-    },
-    {
-     "number": 23136,
-     "title": "Chromium hardware video encoding (AcceleratedVideoEncoder) crashes GPU process with SIGTRAP on Intel VA-API",
-     "url": "https://github.com/omacom/omarchy/issues/23136",
-     "state": "OPEN",
-     "comments": 1,
-     "reactions": 0,
-     "createdAt": "2026-12-14T01:30:17Z",
-     "closedAt": null
-    },
-    {
-     "number": 23064,
-     "title": "Poor font rendering and blurry UI on Omarchy 4.6.1 compared to Ubuntu on identical hardware",
-     "url": "https://github.com/omacom/omarchy/issues/23064",
-     "state": "OPEN",
-     "comments": 0,
-     "reactions": 0,
-     "createdAt": "2026-12-13T13:41:26Z",
-     "closedAt": null
-    },
-    {
-     "number": 23063,
-     "title": "Titlebars swallow mouse clicks in floating fullscreen Proton games",
-     "url": "https://github.com/omacom/omarchy/issues/23063",
-     "state": "OPEN",
-     "comments": 1,
-     "reactions": 0,
-     "createdAt": "2026-12-13T13:32:48Z",
-     "closedAt": null
-    },
-    {
-     "number": 23023,
-     "title": "Dell Pro 14 Plus PB14255 (AMD): no Wi-Fi after long s2idle since linux-omarchy 7.3.6; clock runs during sleep and the watchdog kills logind",
-     "url": "https://github.com/omacom/omarchy/issues/23023",
-     "state": "OPEN",
-     "comments": 1,
-     "reactions": 0,
-     "createdAt": "2026-12-13T03:06:27Z",
-     "closedAt": null
-    },
-    {
-     "number": 22983,
-     "title": "Kernel panic: Fatal exception in interrupt",
-     "url": "https://github.com/omacom/omarchy/issues/22983",
-     "state": "OPEN",
-     "comments": 1,
-     "reactions": 0,
-     "createdAt": "2026-12-12T19:03:55Z",
-     "closedAt": null
-    },
-    {
-     "number": 22960,
-     "title": "Webcam picker hides the AMD ISP4 camera (Strix Halo): I/O MC filter from #14558 excludes amd_isp_capture",
-     "url": "https://github.com/omacom/omarchy/issues/22960",
-     "state": "OPEN",
-     "comments": 1,
-     "reactions": 0,
-     "createdAt": "2026-12-12T15:15:58Z",
-     "closedAt": null
-    },
-    {
-     "number": 22959,
-     "title": "Hex dictation fails when an older CLI shadows the packaged client on PATH",
-     "url": "https://github.com/omacom/omarchy/issues/22959",
-     "state": "OPEN",
-     "comments": 2,
-     "reactions": 0,
-     "createdAt": "2026-12-12T14:58:31Z",
-     "closedAt": null
-    },
-    {
-     "number": 22948,
-     "title": "[Regression] Omarchy 4.6.0: Native Wayland GPU crashes and Apple T1 Touch Bar failure following December update",
-     "url": "https://github.com/omacom/omarchy/issues/22948",
-     "state": "CLOSED",
-     "comments": 2,
-     "reactions": 0,
-     "createdAt": "2026-12-12T12:17:11Z",
-     "closedAt": "2026-12-12T12:58:12Z"
-    },
-    {
-     "number": 22900,
-     "title": "Micro Computer (HK) Tech MS-S1 MAX (ALC245): 3.5 mm jack never detected (dead jack-sense) — phantom-jack jack_detect=no udev rule fixes it",
-     "url": "https://github.com/omacom/omarchy/issues/22900",
-     "state": "OPEN",
-     "comments": 3,
-     "reactions": 0,
-     "createdAt": "2026-12-11T23:19:45Z",
-     "closedAt": null
     }
    ],
    "commonErrorStrings": [
@@ -3325,14 +3322,14 @@
      "example": "❌ Failed to start Windows VM!"
     },
     {
-     "signature": "error: failed to prepare transaction (conflicting dependencies)",
-     "issues": 4,
-     "example": "error: failed to prepare transaction (conflicting dependencies)"
-    },
-    {
      "signature": "error: unresolvable package conflicts detected",
      "issues": 4,
      "example": "error: unresolvable package conflicts detected"
+    },
+    {
+     "signature": "error: failed to prepare transaction (conflicting dependencies)",
+     "issues": 4,
+     "example": "error: failed to prepare transaction (conflicting dependencies)"
     },
     {
      "signature": "authentication service cannot retrieve authentication info",
@@ -3348,6 +3345,11 @@
      "signature": "oops: invalid opcode: <n> [#<n>] smp nopti",
      "issues": 3,
      "example": "Oops: invalid opcode: 0000 [#1] SMP NOPTI"
+    },
+    {
+     "signature": "[drm:dcn<n>_wait_for_blank_complete [amdgpu]] *error* dc: failed to blank crtc!",
+     "issues": 3,
+     "example": "[drm:dcn20_wait_for_blank_complete [amdgpu]] *ERROR* DC: failed to blank crtc!"
     },
     {
      "signature": "warn scene: @shell.qml[<n>:-<n>]: referenceerror: errorstring is not defined",
@@ -3388,11 +3390,6 @@
      "signature": "amdgpu <n>:<n>:<n>.<n>: [drm:amdgpu_ring_test_helper [amdgpu]] *error* ring gfx test failed (-<n>)",
      "issues": 3,
      "example": "amdgpu 0000:01:00.0: [drm:amdgpu_ring_test_helper [amdgpu]] *ERROR* ring gfx test failed (-110)"
-    },
-    {
-     "signature": "amdgpu <n>:<n>:<n>.<n>: [drm] enabling link <n> failed: <n>",
-     "issues": 3,
-     "example": "amdgpu 0000:07:00.0: [drm] enabling link 2 failed: 15"
     }
    ],
    "relatedQuirkScripts": [
@@ -3421,10 +3418,10 @@
    "title": "Battery and power management",
    "matchPattern": "battery|\\bpower\\b|\\btlp\\b|charging",
    "counts": {
-    "issues": 770,
-    "open": 510,
-    "closed": 260,
-    "discussions": 210
+    "issues": 773,
+    "open": 511,
+    "closed": 262,
+    "discussions": 211
    },
    "topIssues": [
     {
@@ -3453,6 +3450,16 @@
      ]
     },
     {
+     "number": 5953,
+     "title": "Dell XPS 14 DA14260 periodic hard reset after unplugging; power-button diagnostic blink code",
+     "url": "https://github.com/omacom/omarchy/issues/5953",
+     "state": "OPEN",
+     "comments": 42,
+     "reactions": 3,
+     "createdAt": "2026-05-23T02:14:30Z",
+     "closedAt": null
+    },
+    {
      "number": 1684,
      "title": "Slow launches on laptop",
      "url": "https://github.com/omacom/omarchy/issues/1684",
@@ -3471,16 +3478,6 @@
      "reactions": 29,
      "createdAt": "2025-09-18T15:55:23Z",
      "closedAt": "2026-02-01T19:59:32Z"
-    },
-    {
-     "number": 5953,
-     "title": "Dell XPS 14 DA14260 periodic hard reset after unplugging; power-button diagnostic blink code",
-     "url": "https://github.com/omacom/omarchy/issues/5953",
-     "state": "OPEN",
-     "comments": 39,
-     "reactions": 3,
-     "createdAt": "2026-05-23T02:14:30Z",
-     "closedAt": null
     },
     {
      "number": 1840,
@@ -3533,6 +3530,16 @@
      "closedAt": null
     },
     {
+     "number": 23013,
+     "title": "linux-omarchy 7.3.6-17: every restart/shutdown hangs on Razer Blade Stealth (Kaby Lake); stock linux 7.3.6 restarts cleanly",
+     "url": "https://github.com/omacom/omarchy/issues/23013",
+     "state": "OPEN",
+     "comments": 30,
+     "reactions": 0,
+     "createdAt": "2026-12-13T01:01:45Z",
+     "closedAt": null
+    },
+    {
      "number": 6000,
      "title": "Camera (IPU7-PTL / OV08X40) on ThinkPad X1 Carbon Gen 14: ACPI status=0, sensor invisible to Linux",
      "url": "https://github.com/omacom/omarchy/issues/6000",
@@ -3550,16 +3557,6 @@
      "comments": 28,
      "reactions": 0,
      "createdAt": "2026-12-08T19:22:28Z",
-     "closedAt": null
-    },
-    {
-     "number": 23013,
-     "title": "linux-omarchy 7.3.6-17: every restart/shutdown hangs on Razer Blade Stealth (Kaby Lake); stock linux 7.3.6 restarts cleanly",
-     "url": "https://github.com/omacom/omarchy/issues/23013",
-     "state": "OPEN",
-     "comments": 28,
-     "reactions": 0,
-     "createdAt": "2026-12-13T01:01:45Z",
      "closedAt": null
     },
     {
@@ -3614,6 +3611,16 @@
      "closedAt": "2026-12-10T21:12:09Z"
     },
     {
+     "number": 22235,
+     "title": "Lock: panel stays black after resume when it was DPMS-blanked before suspend (wake runs while session is inactive, dpmsStatus stuck true)",
+     "url": "https://github.com/omacom/omarchy/issues/22235",
+     "state": "OPEN",
+     "comments": 22,
+     "reactions": 0,
+     "createdAt": "2026-12-07T10:53:24Z",
+     "closedAt": null
+    },
+    {
      "number": 8596,
      "title": "powerprofilesctl crashes (SIGABRT) when power-profiles-daemon is masked — hit on every power event with TLP",
      "url": "https://github.com/omacom/omarchy/issues/8596",
@@ -3634,16 +3641,6 @@
      "comments": 19,
      "reactions": 1,
      "createdAt": "2026-08-20T05:18:42Z",
-     "closedAt": null
-    },
-    {
-     "number": 22235,
-     "title": "Lock: panel stays black after resume when it was DPMS-blanked before suspend (wake runs while session is inactive, dpmsStatus stuck true)",
-     "url": "https://github.com/omacom/omarchy/issues/22235",
-     "state": "OPEN",
-     "comments": 20,
-     "reactions": 0,
-     "createdAt": "2026-12-07T10:53:24Z",
      "closedAt": null
     },
     {
@@ -3705,6 +3702,36 @@
    ],
    "recentIssues": [
     {
+     "number": 23367,
+     "title": "Yoga Slim 7x: external monitor on USB-C dock stays dark at disk unlock prompt (ADSP + qrtr_smd not in initramfs)",
+     "url": "https://github.com/omacom/omarchy/issues/23367",
+     "state": "OPEN",
+     "comments": 3,
+     "reactions": 0,
+     "createdAt": "2026-12-15T18:25:45Z",
+     "closedAt": null
+    },
+    {
+     "number": 23354,
+     "title": "HP OmniBook 5 14-he0 (X1P42100): boot hangs on SPSS TPM after switching to Edge (black screen)",
+     "url": "https://github.com/omacom/omarchy/issues/23354",
+     "state": "OPEN",
+     "comments": 5,
+     "reactions": 0,
+     "createdAt": "2026-12-15T15:34:48Z",
+     "closedAt": null
+    },
+    {
+     "number": 23274,
+     "title": "N1X (Dell XPS 16, aarch64): kernel NULL-pointer oops in nvidia_modeset `ApplyModeSetConfig` during USB-C dock re-enumeration kills Hyprland (620.85.02, 7.3.6-47)",
+     "url": "https://github.com/omacom/omarchy/issues/23274",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-14T21:51:24Z",
+     "closedAt": null
+    },
+    {
      "number": 23251,
      "title": "HP Presario CQ43 (Insyde F.43): reboot fixed with reboot=acpi, poweroff still hangs on black screen",
      "url": "https://github.com/omacom/omarchy/issues/23251",
@@ -3729,7 +3756,7 @@
      "title": "Hard freezes shortly after login on AMD Strix Halo (GPD G1638-01 / gfx1151)",
      "url": "https://github.com/omacom/omarchy/issues/23242",
      "state": "OPEN",
-     "comments": 5,
+     "comments": 6,
      "reactions": 0,
      "createdAt": "2026-12-14T19:30:00Z",
      "closedAt": null
@@ -3789,7 +3816,7 @@
      "title": "ASUS Zenbook A14 UX3407NA (Snapdragon X2 / Glymur): QCC2072 Wi-Fi dead after every resume from deep suspend (ath12k \"failed to start mhi\")",
      "url": "https://github.com/omacom/omarchy/issues/23089",
      "state": "OPEN",
-     "comments": 7,
+     "comments": 10,
      "reactions": 0,
      "createdAt": "2026-12-13T19:01:08Z",
      "closedAt": null
@@ -3813,7 +3840,7 @@
      "title": "HP OmniBook 5 14-he0 (X1P42100): no internal audio — topology file missing from Snapdragon ISO (4.6.0 and 4.6.1)",
      "url": "https://github.com/omacom/omarchy/issues/23061",
      "state": "OPEN",
-     "comments": 4,
+     "comments": 6,
      "reactions": 0,
      "createdAt": "2026-12-13T12:52:50Z",
      "closedAt": null
@@ -3827,51 +3854,18 @@
      "reactions": 0,
      "createdAt": "2026-12-13T04:13:36Z",
      "closedAt": null
-    },
-    {
-     "number": 23023,
-     "title": "Dell Pro 14 Plus PB14255 (AMD): no Wi-Fi after long s2idle since linux-omarchy 7.3.6; clock runs during sleep and the watchdog kills logind",
-     "url": "https://github.com/omacom/omarchy/issues/23023",
-     "state": "OPEN",
-     "comments": 1,
-     "reactions": 0,
-     "createdAt": "2026-12-13T03:06:27Z",
-     "closedAt": null
-    },
-    {
-     "number": 23013,
-     "title": "linux-omarchy 7.3.6-17: every restart/shutdown hangs on Razer Blade Stealth (Kaby Lake); stock linux 7.3.6 restarts cleanly",
-     "url": "https://github.com/omacom/omarchy/issues/23013",
-     "state": "OPEN",
-     "comments": 28,
-     "reactions": 0,
-     "createdAt": "2026-12-13T01:01:45Z",
-     "closedAt": null
-    },
-    {
-     "number": 22969,
-     "title": "MacBookPro12,1 (BCM43602 / brcmfmac): black screen hang after LUKS unlock on hibernate resume",
-     "url": "https://github.com/omacom/omarchy/issues/22969",
-     "state": "OPEN",
-     "comments": 5,
-     "reactions": 0,
-     "createdAt": "2026-12-12T17:44:15Z",
-     "closedAt": null,
-     "fixedBy": [
-      23212
-     ]
     }
    ],
    "commonErrorStrings": [
     {
-     "signature": "pm: hibernation: resume failed (-<n>)",
-     "issues": 5,
-     "example": "PM: hibernation: resume failed (-5)"
-    },
-    {
      "signature": "pm: hibernation: failed to load image, recovering.",
      "issues": 5,
      "example": "PM: hibernation: Failed to load image, recovering."
+    },
+    {
+     "signature": "pm: hibernation: resume failed (-<n>)",
+     "issues": 5,
+     "example": "PM: hibernation: resume failed (-5)"
     },
     {
      "signature": "qcom-pcie <hash>.pcie: timeout waiting for l<n> entry! ltssm: <hex>",
@@ -3879,14 +3873,14 @@
      "example": "qcom-pcie 1c08000.pcie: Timeout waiting for L2 entry! LTSSM: 0x11"
     },
     {
-     "signature": "usb usb<n>: pm: failed to suspend async: error -<n>",
-     "issues": 3,
-     "example": "usb usb1: PM: failed to suspend async: error -16"
-    },
-    {
      "signature": "the system attempts to suspend but immediately wakes back up with the following errors in journalctl:",
      "issues": 3,
      "example": "The system attempts to suspend but immediately wakes back up with the following errors in journalctl:"
+    },
+    {
+     "signature": "usb usb<n>: pm: failed to suspend async: error -<n>",
+     "issues": 3,
+     "example": "usb usb1: PM: failed to suspend async: error -16"
     },
     {
      "signature": "no such device",
@@ -3909,14 +3903,14 @@
      "example": "kernel: Bluetooth: hci0: Error when powering off device on rfkill (-19)"
     },
     {
-     "signature": "bluetooth: hci<n>: command <hex> tx timeout",
-     "issues": 3,
-     "example": "Bluetooth: hci0: command 0x0c56 tx timeout"
-    },
-    {
      "signature": "bluetooth: hci<n>: opcode <hex> failed: -<n>",
      "issues": 3,
      "example": "Bluetooth: hci0: Opcode 0x0c1a failed: -71"
+    },
+    {
+     "signature": "bluetooth: hci<n>: command <hex> tx timeout",
+     "issues": 3,
+     "example": "Bluetooth: hci0: command 0x0c56 tx timeout"
     },
     {
      "signature": "warn: the wayland connection experienced a fatal error: invalid argument",
@@ -3929,14 +3923,14 @@
      "example": "usb usb2-port3: Cannot enable. Maybe the USB cable is bad?"
     },
     {
-     "signature": "brcmfmac <n>:<n>:<n>.<n>: pm: failed to suspend: error -<n>",
-     "issues": 2,
-     "example": "brcmfmac 0000:01:00.0: PM: failed to suspend: error -5"
-    },
-    {
      "signature": "brcmfmac <n>:<n>:<n>.<n>: brcmf_pcie_pm_enter_d<n>: timeout on response for entering d<n> substate",
      "issues": 2,
      "example": "brcmfmac 0000:01:00.0: brcmf_pcie_pm_enter_D3: Timeout on response for entering D3 substate"
+    },
+    {
+     "signature": "brcmfmac <n>:<n>:<n>.<n>: pm: failed to suspend: error -<n>",
+     "issues": 2,
+     "example": "brcmfmac 0000:01:00.0: PM: failed to suspend: error -5"
     }
    ],
    "relatedQuirkScripts": [
@@ -3965,10 +3959,10 @@
    "title": "Intel GPUs",
    "matchPattern": "intel\\s+(gpu|graphics|arc|igpu)|\\bi915\\b|intel\\s+arc|iris\\s+xe|\\bxe\\s+driver\\b|xe\\s+kernel|intel_gpu",
    "counts": {
-    "issues": 682,
-    "open": 432,
-    "closed": 250,
-    "discussions": 35
+    "issues": 683,
+    "open": 430,
+    "closed": 253,
+    "discussions": 36
    },
    "topIssues": [
     {
@@ -4041,6 +4035,16 @@
      "closedAt": "2026-10-20T22:25:30Z"
     },
     {
+     "number": 23013,
+     "title": "linux-omarchy 7.3.6-17: every restart/shutdown hangs on Razer Blade Stealth (Kaby Lake); stock linux 7.3.6 restarts cleanly",
+     "url": "https://github.com/omacom/omarchy/issues/23013",
+     "state": "OPEN",
+     "comments": 30,
+     "reactions": 0,
+     "createdAt": "2026-12-13T01:01:45Z",
+     "closedAt": null
+    },
+    {
      "number": 5695,
      "title": "Black image on resume from suspend (sometimes ~60s freeze) after 3.7 kernel bump to 7.0",
      "url": "https://github.com/omacom/omarchy/issues/5695",
@@ -4048,16 +4052,6 @@
      "comments": 25,
      "reactions": 3,
      "createdAt": "2026-05-09T16:11:31Z",
-     "closedAt": null
-    },
-    {
-     "number": 23013,
-     "title": "linux-omarchy 7.3.6-17: every restart/shutdown hangs on Razer Blade Stealth (Kaby Lake); stock linux 7.3.6 restarts cleanly",
-     "url": "https://github.com/omacom/omarchy/issues/23013",
-     "state": "OPEN",
-     "comments": 28,
-     "reactions": 0,
-     "createdAt": "2026-12-13T01:01:45Z",
      "closedAt": null
     },
     {
@@ -4110,7 +4104,7 @@
      "url": "https://github.com/omacom/omarchy/issues/6805",
      "state": "OPEN",
      "comments": 20,
-     "reactions": 1,
+     "reactions": 2,
      "createdAt": "2026-08-13T14:17:25Z",
      "closedAt": null
     },
@@ -4175,6 +4169,16 @@
      "closedAt": null
     },
     {
+     "number": 16241,
+     "title": "Fullscreen window on a floating workspace is focused by Alt-Tab but never raised",
+     "url": "https://github.com/omacom/omarchy/issues/16241",
+     "state": "OPEN",
+     "comments": 10,
+     "reactions": 6,
+     "createdAt": "2026-10-22T06:48:14Z",
+     "closedAt": null
+    },
+    {
      "number": 2384,
      "title": "Bug: Chromium crashes on Hyprland after update when moving chromium browsers between monitors",
      "url": "https://github.com/omacom/omarchy/issues/2384",
@@ -4218,27 +4222,30 @@
      "closedAt": "2026-10-20T22:26:24Z"
     },
     {
-     "number": 16241,
-     "title": "Fullscreen window on a floating workspace is focused by Alt-Tab but never raised",
-     "url": "https://github.com/omacom/omarchy/issues/16241",
+     "number": 21135,
+     "title": "omarchy-splash: black screen hang on LUKS unlock when /etc/vconsole.conf has KEYMAP without XKBLAYOUT",
+     "url": "https://github.com/omacom/omarchy/issues/21135",
      "state": "OPEN",
-     "comments": 8,
-     "reactions": 6,
-     "createdAt": "2026-10-22T06:48:14Z",
-     "closedAt": null
-    },
-    {
-     "number": 5755,
-     "title": "Screen on laptop not turning back on after suspend since 3.8 upgrade",
-     "url": "https://github.com/omacom/omarchy/issues/5755",
-     "state": "OPEN",
-     "comments": 7,
-     "reactions": 6,
-     "createdAt": "2026-05-11T11:20:14Z",
-     "closedAt": null
+     "comments": 14,
+     "reactions": 0,
+     "createdAt": "2026-12-01T15:16:59Z",
+     "closedAt": null,
+     "fixedBy": [
+      21290
+     ]
     }
    ],
    "recentIssues": [
+    {
+     "number": 23357,
+     "title": "ThinkPad P1 Gen 9 (17aa:235d, Panther Lake): speakers sound doubled, tweeters play ~26 ms before the woofers",
+     "url": "https://github.com/omacom/omarchy/issues/23357",
+     "state": "OPEN",
+     "comments": 5,
+     "reactions": 0,
+     "createdAt": "2026-12-15T16:27:38Z",
+     "closedAt": null
+    },
     {
      "number": 23252,
      "title": "linux-omarchy 7.3.6-17: ThinkPad T14 Gen 6 TrackPoint buttons move the pointer right after s2idle",
@@ -4305,7 +4312,7 @@
      "url": "https://github.com/omacom/omarchy/issues/23052",
      "state": "OPEN",
      "comments": 3,
-     "reactions": 0,
+     "reactions": 1,
      "createdAt": "2026-12-13T10:14:15Z",
      "closedAt": null
     },
@@ -4324,7 +4331,7 @@
      "title": "linux-omarchy 7.3.6-17: every restart/shutdown hangs on Razer Blade Stealth (Kaby Lake); stock linux 7.3.6 restarts cleanly",
      "url": "https://github.com/omacom/omarchy/issues/23013",
      "state": "OPEN",
-     "comments": 28,
+     "comments": 30,
      "reactions": 0,
      "createdAt": "2026-12-13T01:01:45Z",
      "closedAt": null
@@ -4339,7 +4346,8 @@
      "createdAt": "2026-12-12T17:44:15Z",
      "closedAt": null,
      "fixedBy": [
-      23212
+      23212,
+      23279
      ]
     },
     {
@@ -4380,16 +4388,6 @@
      "comments": 1,
      "reactions": 0,
      "createdAt": "2026-12-12T04:46:19Z",
-     "closedAt": null
-    },
-    {
-     "number": 22905,
-     "title": "sudo echoes password in plain text when typing during fingerprint retry prompt",
-     "url": "https://github.com/omacom/omarchy/issues/22905",
-     "state": "OPEN",
-     "comments": 1,
-     "reactions": 0,
-     "createdAt": "2026-12-12T00:18:53Z",
      "closedAt": null
     }
    ],
@@ -4586,10 +4584,10 @@
    "title": "Audio",
    "matchPattern": "\\baudio\\b|\\bsound\\b|speaker\\w*|microphone|pipewire|wireplumber|headphone\\w*",
    "counts": {
-    "issues": 551,
-    "open": 335,
-    "closed": 216,
-    "discussions": 179
+    "issues": 556,
+    "open": 337,
+    "closed": 219,
+    "discussions": 184
    },
    "topIssues": [
     {
@@ -4644,7 +4642,7 @@
      "title": "linux-omarchy 7.3.6-17: every restart/shutdown hangs on Razer Blade Stealth (Kaby Lake); stock linux 7.3.6 restarts cleanly",
      "url": "https://github.com/omacom/omarchy/issues/23013",
      "state": "OPEN",
-     "comments": 28,
+     "comments": 30,
      "reactions": 0,
      "createdAt": "2026-12-13T01:01:45Z",
      "closedAt": null
@@ -4755,10 +4753,20 @@
      "title": "[ARM64] Yoga Slim 7x (83ED): built-in speakers silent from boot on 7.3.6-36; four WSA884x amps attached",
      "url": "https://github.com/omacom/omarchy/issues/22096",
      "state": "OPEN",
-     "comments": 18,
+     "comments": 20,
      "reactions": 0,
      "createdAt": "2026-12-06T16:58:27Z",
      "closedAt": null
+    },
+    {
+     "number": 20227,
+     "title": "AirPods Pro HFP microphone goes silent and playback is intermittent on Apple Silicon",
+     "url": "https://github.com/omacom/omarchy/issues/20227",
+     "state": "CLOSED",
+     "comments": 18,
+     "reactions": 0,
+     "createdAt": "2026-11-26T07:03:30Z",
+     "closedAt": "2026-12-15T21:00:38Z"
     },
     {
      "number": 1213,
@@ -4834,16 +4842,6 @@
      "closedAt": "2026-12-04T21:20:04Z"
     },
     {
-     "number": 20227,
-     "title": "AirPods Pro HFP microphone goes silent and playback is intermittent on Apple Silicon",
-     "url": "https://github.com/omacom/omarchy/issues/20227",
-     "state": "OPEN",
-     "comments": 17,
-     "reactions": 0,
-     "createdAt": "2026-11-26T07:03:30Z",
-     "closedAt": null
-    },
-    {
      "number": 15597,
      "title": "Shell SIGSEGV in libQt6QmlModels during audio panel Repeater regeneration on WirePlumber restart (PID 2279680)",
      "url": "https://github.com/omacom/omarchy/issues/15597",
@@ -4869,11 +4867,61 @@
    ],
    "recentIssues": [
     {
+     "number": 23392,
+     "title": "Audio panel: devices on ALSA's stereo-fallback profile are all labelled \"Stereo\"",
+     "url": "https://github.com/omacom/omarchy/issues/23392",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-15T23:04:01Z",
+     "closedAt": null
+    },
+    {
+     "number": 23367,
+     "title": "Yoga Slim 7x: external monitor on USB-C dock stays dark at disk unlock prompt (ADSP + qrtr_smd not in initramfs)",
+     "url": "https://github.com/omacom/omarchy/issues/23367",
+     "state": "OPEN",
+     "comments": 3,
+     "reactions": 0,
+     "createdAt": "2026-12-15T18:25:45Z",
+     "closedAt": null
+    },
+    {
+     "number": 23357,
+     "title": "ThinkPad P1 Gen 9 (17aa:235d, Panther Lake): speakers sound doubled, tweeters play ~26 ms before the woofers",
+     "url": "https://github.com/omacom/omarchy/issues/23357",
+     "state": "OPEN",
+     "comments": 5,
+     "reactions": 0,
+     "createdAt": "2026-12-15T16:27:38Z",
+     "closedAt": null
+    },
+    {
+     "number": 23354,
+     "title": "HP OmniBook 5 14-he0 (X1P42100): boot hangs on SPSS TPM after switching to Edge (black screen)",
+     "url": "https://github.com/omacom/omarchy/issues/23354",
+     "state": "OPEN",
+     "comments": 5,
+     "reactions": 0,
+     "createdAt": "2026-12-15T15:34:48Z",
+     "closedAt": null
+    },
+    {
+     "number": 23298,
+     "title": "omarchy.audio: bar icon and output label do not update when switching 3.5mm analog ports (Speakers ↔ Headphones)",
+     "url": "https://github.com/omacom/omarchy/issues/23298",
+     "state": "OPEN",
+     "comments": 9,
+     "reactions": 0,
+     "createdAt": "2026-12-15T03:16:26Z",
+     "closedAt": null
+    },
+    {
      "number": 23263,
      "title": "Audio panel does not list Bluetooth headset microphone with WirePlumber 0.5.19",
      "url": "https://github.com/omacom/omarchy/issues/23263",
      "state": "OPEN",
-     "comments": 0,
+     "comments": 1,
      "reactions": 0,
      "createdAt": "2026-12-14T21:04:53Z",
      "closedAt": null
@@ -4893,7 +4941,7 @@
      "title": "HP OmniBook 5 14-he0 (X1P42100): no internal audio — topology file missing from Snapdragon ISO (4.6.0 and 4.6.1)",
      "url": "https://github.com/omacom/omarchy/issues/23061",
      "state": "OPEN",
-     "comments": 4,
+     "comments": 6,
      "reactions": 0,
      "createdAt": "2026-12-13T12:52:50Z",
      "closedAt": null
@@ -4913,7 +4961,7 @@
      "title": "linux-omarchy 7.3.6-17: every restart/shutdown hangs on Razer Blade Stealth (Kaby Lake); stock linux 7.3.6 restarts cleanly",
      "url": "https://github.com/omacom/omarchy/issues/23013",
      "state": "OPEN",
-     "comments": 28,
+     "comments": 30,
      "reactions": 0,
      "createdAt": "2026-12-13T01:01:45Z",
      "closedAt": null
@@ -4967,56 +5015,6 @@
      "reactions": 0,
      "createdAt": "2026-12-11T20:41:56Z",
      "closedAt": null
-    },
-    {
-     "number": 22877,
-     "title": "Bluetooth speaker stays silent when its \"audio source\" endpoint is auto-connected",
-     "url": "https://github.com/omacom/omarchy/issues/22877",
-     "state": "OPEN",
-     "comments": 7,
-     "reactions": 0,
-     "createdAt": "2026-12-11T17:41:33Z",
-     "closedAt": null
-    },
-    {
-     "number": 22876,
-     "title": "Raspberry Pi 5 Model B (C1 stepping): a working setup and what it needed",
-     "url": "https://github.com/omacom/omarchy/issues/22876",
-     "state": "OPEN",
-     "comments": 11,
-     "reactions": 0,
-     "createdAt": "2026-12-11T17:31:53Z",
-     "closedAt": null
-    },
-    {
-     "number": 22852,
-     "title": "Fast volume keys lose steps on the in-shell path: handleVolumeKey steps from stale PipeWire volume",
-     "url": "https://github.com/omacom/omarchy/issues/22852",
-     "state": "OPEN",
-     "comments": 3,
-     "reactions": 0,
-     "createdAt": "2026-12-11T13:04:24Z",
-     "closedAt": null
-    },
-    {
-     "number": 22848,
-     "title": "No audio on Yoga Slim 7 14IPH11 (83QM), needs SoundWire quirk c3133906d5bd backported",
-     "url": "https://github.com/omacom/omarchy/issues/22848",
-     "state": "OPEN",
-     "comments": 2,
-     "reactions": 0,
-     "createdAt": "2026-12-11T11:14:35Z",
-     "closedAt": null
-    },
-    {
-     "number": 22840,
-     "title": "Omarchy shell (quickshell) segfaults when a Bluetooth audio sink errors out",
-     "url": "https://github.com/omacom/omarchy/issues/22840",
-     "state": "CLOSED",
-     "comments": 1,
-     "reactions": 1,
-     "createdAt": "2026-12-11T08:31:00Z",
-     "closedAt": "2026-12-11T12:44:54Z"
     }
    ],
    "commonErrorStrings": [
@@ -5026,14 +5024,14 @@
      "example": "ERROR:ui/ozone/common/native_pixmap_egl_binding.cc:76] Unable to initialize binding from pixmap"
     },
     {
-     "signature": "can't read tuning ids",
-     "issues": 3,
-     "example": "Can't read tuning IDs"
-    },
-    {
      "signature": "calibration disabled due to missing firmware controls",
      "issues": 3,
      "example": "Calibration disabled due to missing firmware controls"
+    },
+    {
+     "signature": "can't read tuning ids",
+     "issues": 3,
+     "example": "Can't read tuning IDs"
     },
     {
      "signature": "error:ui<path>:<n>] failed to create eglimage: egl_success",
@@ -5044,11 +5042,6 @@
      "signature": "error:gpu<path>:<n>] ozoneimagebacking::produceskiaganesh failed to create gl representation",
      "issues": 3,
      "example": "ERROR:gpu/command_buffer/service/shared_image/ozone_image_backing.cc:320] OzoneImageBacking::ProduceSkiaGanesh failed to create GL representation"
-    },
-    {
-     "signature": "gsr info: pipewire: stream <hex> previous state: \"paused\", new state: \"unconnected\" (error: none)",
-     "issues": 2,
-     "example": "gsr info: pipewire: stream 0x557003f75ff0 previous state: \"paused\", new state: \"unconnected\" (error: none)"
     },
     {
      "signature": "gsr info: pipewire: stream <hex> previous state: \"connecting\", new state: \"paused\" (error: none)",
@@ -5066,19 +5059,24 @@
      "example": "gsr info: pipewire: stream 0x557003f75ff0 previous state: \"paused\", new state: \"streaming\" (error: none)"
     },
     {
+     "signature": "gsr info: pipewire: stream <hex> previous state: \"paused\", new state: \"unconnected\" (error: none)",
+     "issues": 2,
+     "example": "gsr info: pipewire: stream 0x557003f75ff0 previous state: \"paused\", new state: \"unconnected\" (error: none)"
+    },
+    {
      "signature": "sof_sdw sof_sdw: error -einval: snd_soc_register_card failed -<n>",
      "issues": 2,
      "example": "sof_sdw sof_sdw: error -EINVAL: snd_soc_register_card failed -22"
     },
     {
-     "signature": "sof_sdw sof_sdw: probe with driver sof_sdw failed with error -<n>",
-     "issues": 2,
-     "example": "sof_sdw sof_sdw: probe with driver sof_sdw failed with error -22"
-    },
-    {
      "signature": "sof_sdw sof_sdw: asoc: failed to instantiate card -<n>",
      "issues": 2,
      "example": "sof_sdw sof_sdw: ASoC: failed to instantiate card -22"
+    },
+    {
+     "signature": "sof_sdw sof_sdw: probe with driver sof_sdw failed with error -<n>",
+     "issues": 2,
+     "example": "sof_sdw sof_sdw: probe with driver sof_sdw failed with error -22"
     },
     {
      "signature": "err from aquamarine ]: drm: cannot commit when a page-flip is awaiting",
@@ -5091,9 +5089,9 @@
      "example": "cs35l56 spi-cs35l56-left:  Calibration disabled due to missing firmware controls"
     },
     {
-     "signature": "cs<n>l<n> spi-cs<n>l<n>-right: calibration disabled due to missing firmware controls",
+     "signature": "cs<n>l<n> spi-cs<n>l<n>-left: firmware_missing",
      "issues": 2,
-     "example": "cs35l56 spi-cs35l56-right: Calibration disabled due to missing firmware controls"
+     "example": "cs35l56 spi-cs35l56-left:  FIRMWARE_MISSING"
     }
    ],
    "relatedQuirkScripts": [
@@ -5152,10 +5150,10 @@
    "title": "Thunderbolt and docks",
    "matchPattern": "thunderbolt|\\bdock\\w*|docking\\s+station|usb-?c\\s+hub|displaylink",
    "counts": {
-    "issues": 422,
-    "open": 258,
+    "issues": 428,
+    "open": 264,
     "closed": 164,
-    "discussions": 132
+    "discussions": 136
    },
    "topIssues": [
     {
@@ -5166,6 +5164,26 @@
      "comments": 37,
      "reactions": 0,
      "createdAt": "2025-09-19T15:34:21Z",
+     "closedAt": null
+    },
+    {
+     "number": 22563,
+     "title": "quickshell memory growth root-caused via heaptrack: per-window distance-field glyph caches and retained QImage decodes (~630 MB leaked in 102 min)",
+     "url": "https://github.com/omacom/omarchy/issues/22563",
+     "state": "OPEN",
+     "comments": 36,
+     "reactions": 0,
+     "createdAt": "2026-12-09T07:10:55Z",
+     "closedAt": null
+    },
+    {
+     "number": 18448,
+     "title": "Hyprland still aborts in monitor-workspaces reconcile() focus(window) on 4.5.0-3, including from the deferred monitor.removed timer",
+     "url": "https://github.com/omacom/omarchy/issues/18448",
+     "state": "OPEN",
+     "comments": 35,
+     "reactions": 0,
+     "createdAt": "2026-11-11T10:01:09Z",
      "closedAt": null
     },
     {
@@ -5189,21 +5207,11 @@
      "closedAt": "2026-10-20T22:25:30Z"
     },
     {
-     "number": 18448,
-     "title": "Hyprland still aborts in monitor-workspaces reconcile() focus(window) on 4.5.0-3, including from the deferred monitor.removed timer",
-     "url": "https://github.com/omacom/omarchy/issues/18448",
-     "state": "OPEN",
-     "comments": 31,
-     "reactions": 0,
-     "createdAt": "2026-11-11T10:01:09Z",
-     "closedAt": null
-    },
-    {
      "number": 23013,
      "title": "linux-omarchy 7.3.6-17: every restart/shutdown hangs on Razer Blade Stealth (Kaby Lake); stock linux 7.3.6 restarts cleanly",
      "url": "https://github.com/omacom/omarchy/issues/23013",
      "state": "OPEN",
-     "comments": 28,
+     "comments": 30,
      "reactions": 0,
      "createdAt": "2026-12-13T01:01:45Z",
      "closedAt": null
@@ -5227,16 +5235,6 @@
      "reactions": 19,
      "createdAt": "2025-08-16T13:37:07Z",
      "closedAt": "2025-10-26T00:57:03Z"
-    },
-    {
-     "number": 22563,
-     "title": "quickshell memory growth root-caused via heaptrack: per-window distance-field glyph caches and retained QImage decodes (~630 MB leaked in 102 min)",
-     "url": "https://github.com/omacom/omarchy/issues/22563",
-     "state": "OPEN",
-     "comments": 25,
-     "reactions": 0,
-     "createdAt": "2026-12-09T07:10:55Z",
-     "closedAt": null
     },
     {
      "number": 2903,
@@ -5352,6 +5350,16 @@
      "closedAt": null
     },
     {
+     "number": 21380,
+     "title": "Apple Silicon (M1 Pro / Asahi DCP): UltraFine's atomic modeset is rejected at login, aquamarine retries it ~557x/s and Hyprland's log fills tmpfs",
+     "url": "https://github.com/omacom/omarchy/issues/21380",
+     "state": "OPEN",
+     "comments": 13,
+     "reactions": 0,
+     "createdAt": "2026-12-02T20:32:29Z",
+     "closedAt": null
+    },
+    {
      "number": 4622,
      "title": "Some keybindings or even manual invocation of apps stopped working",
      "url": "https://github.com/omacom/omarchy/issues/4622",
@@ -5403,19 +5411,69 @@
      "reactions": 1,
      "createdAt": "2026-11-23T04:33:30Z",
      "closedAt": null
-    },
-    {
-     "number": 21380,
-     "title": "Apple Silicon (M1 Pro / Asahi DCP): UltraFine's atomic modeset is rejected at login, aquamarine retries it ~557x/s and Hyprland's log fills tmpfs",
-     "url": "https://github.com/omacom/omarchy/issues/21380",
-     "state": "OPEN",
-     "comments": 12,
-     "reactions": 0,
-     "createdAt": "2026-12-02T20:32:29Z",
-     "closedAt": null
     }
    ],
    "recentIssues": [
+    {
+     "number": 23367,
+     "title": "Yoga Slim 7x: external monitor on USB-C dock stays dark at disk unlock prompt (ADSP + qrtr_smd not in initramfs)",
+     "url": "https://github.com/omacom/omarchy/issues/23367",
+     "state": "OPEN",
+     "comments": 3,
+     "reactions": 0,
+     "createdAt": "2026-12-15T18:25:45Z",
+     "closedAt": null
+    },
+    {
+     "number": 23358,
+     "title": "Dock: bringForward() mutates m_windows z-order for tiled/scrolling windows via alter_zorder(\"top\")",
+     "url": "https://github.com/omacom/omarchy/issues/23358",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-15T16:33:09Z",
+     "closedAt": null
+    },
+    {
+     "number": 23344,
+     "title": "Minimize warps the pointer to the center of the next focused window",
+     "url": "https://github.com/omacom/omarchy/issues/23344",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-15T13:55:03Z",
+     "closedAt": null
+    },
+    {
+     "number": 23312,
+     "title": "Animations Off leaves blur enabled when Glassy Windows is on",
+     "url": "https://github.com/omacom/omarchy/issues/23312",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-15T06:41:43Z",
+     "closedAt": null
+    },
+    {
+     "number": 23307,
+     "title": "linux-firmware-amdgpu 20261124 (DMUB 0x09005A00): Apple Studio Display over USB4 flickers, then static, then black on Strix Halo (HP Z2 Mini G1a); 20260810 fixes it",
+     "url": "https://github.com/omacom/omarchy/issues/23307",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-15T04:11:01Z",
+     "closedAt": null
+    },
+    {
+     "number": 23274,
+     "title": "N1X (Dell XPS 16, aarch64): kernel NULL-pointer oops in nvidia_modeset `ApplyModeSetConfig` during USB-C dock re-enumeration kills Hyprland (620.85.02, 7.3.6-47)",
+     "url": "https://github.com/omacom/omarchy/issues/23274",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-14T21:51:24Z",
+     "closedAt": null
+    },
     {
      "number": 23225,
      "title": "Dock: follow_mouse = 1 prevents restoring minimized windows when another window sits between the active window and the dock",
@@ -5481,7 +5539,7 @@
      "title": "linux-omarchy 7.3.6-17: every restart/shutdown hangs on Razer Blade Stealth (Kaby Lake); stock linux 7.3.6 restarts cleanly",
      "url": "https://github.com/omacom/omarchy/issues/23013",
      "state": "OPEN",
-     "comments": 28,
+     "comments": 30,
      "reactions": 0,
      "createdAt": "2026-12-13T01:01:45Z",
      "closedAt": null
@@ -5504,66 +5562,6 @@
      "comments": 1,
      "reactions": 0,
      "createdAt": "2026-12-12T19:02:51Z",
-     "closedAt": null
-    },
-    {
-     "number": 22887,
-     "title": "omarchy-crash-watch shows \"Out of memory\" when a container hits its own memory limit",
-     "url": "https://github.com/omacom/omarchy/issues/22887",
-     "state": "OPEN",
-     "comments": 1,
-     "reactions": 0,
-     "createdAt": "2026-12-11T19:48:13Z",
-     "closedAt": null
-    },
-    {
-     "number": 22780,
-     "title": "Cloned dock shows no pinned apps and ignores clicks",
-     "url": "https://github.com/omacom/omarchy/issues/22780",
-     "state": "CLOSED",
-     "comments": 1,
-     "reactions": 0,
-     "createdAt": "2026-12-10T18:56:47Z",
-     "closedAt": "2026-12-10T19:25:25Z"
-    },
-    {
-     "number": 22752,
-     "title": "Cloned omarchy.dock stops loading after 4.6.0: copied DockWindow.qml still references the removed ScreenMoveRemap, and the failure is silent",
-     "url": "https://github.com/omacom/omarchy/issues/22752",
-     "state": "OPEN",
-     "comments": 1,
-     "reactions": 0,
-     "createdAt": "2026-12-10T15:56:23Z",
-     "closedAt": null
-    },
-    {
-     "number": 22729,
-     "title": "Dock: with several minimized windows of one app, clicking its icon only ever restores one",
-     "url": "https://github.com/omacom/omarchy/issues/22729",
-     "state": "OPEN",
-     "comments": 1,
-     "reactions": 0,
-     "createdAt": "2026-12-10T14:31:32Z",
-     "closedAt": null
-    },
-    {
-     "number": 22723,
-     "title": "Shell makes an unused Qt \"decorations\" EGL context per window; on Apple Silicon with three monitors it runs out of contexts and loses toasts and dropdowns",
-     "url": "https://github.com/omacom/omarchy/issues/22723",
-     "state": "OPEN",
-     "comments": 1,
-     "reactions": 0,
-     "createdAt": "2026-12-10T13:58:07Z",
-     "closedAt": null
-    },
-    {
-     "number": 22712,
-     "title": "Add an “external display only” mode to display settings",
-     "url": "https://github.com/omacom/omarchy/issues/22712",
-     "state": "OPEN",
-     "comments": 0,
-     "reactions": 0,
-     "createdAt": "2026-12-10T11:19:13Z",
      "closedAt": null
     }
    ],
@@ -5670,9 +5668,9 @@
    "title": "Hybrid / dual GPU",
    "matchPattern": "hybrid\\s+(gpu|graphics)|\\boptimus\\b|prime-?run|\\bdgpu\\b|\\bigpu\\b|muxless|\\bmux\\b|aq_drm_devices|dual\\s+gpu|discrete\\s+gpu",
    "counts": {
-    "issues": 417,
+    "issues": 419,
     "open": 260,
-    "closed": 157,
+    "closed": 159,
     "discussions": 38
    },
    "topIssues": [
@@ -5839,7 +5837,7 @@
      "url": "https://github.com/omacom/omarchy/issues/6805",
      "state": "OPEN",
      "comments": 20,
-     "reactions": 1,
+     "reactions": 2,
      "createdAt": "2026-08-13T14:17:25Z",
      "closedAt": null
     },
@@ -5949,6 +5947,26 @@
    ],
    "recentIssues": [
     {
+     "number": 23390,
+     "title": "linux-omarchy 7.3.6-17 panics in rb_erase while a CPU goes idle (Attempted to kill the idle task)",
+     "url": "https://github.com/omacom/omarchy/issues/23390",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-15T22:06:00Z",
+     "closedAt": null
+    },
+    {
+     "number": 23364,
+     "title": "Switching a tiled workspace to Floating re-centers and resizes its windows (gaps remain with Window Gaps Off)",
+     "url": "https://github.com/omacom/omarchy/issues/23364",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-15T17:41:36Z",
+     "closedAt": null
+    },
+    {
      "number": 23255,
      "title": "Black screen on startup",
      "url": "https://github.com/omacom/omarchy/issues/23255",
@@ -5964,7 +5982,7 @@
      "url": "https://github.com/omacom/omarchy/issues/23052",
      "state": "OPEN",
      "comments": 3,
-     "reactions": 0,
+     "reactions": 1,
      "createdAt": "2026-12-13T10:14:15Z",
      "closedAt": null
     },
@@ -6047,7 +6065,7 @@
      "url": "https://github.com/omacom/omarchy/issues/22530",
      "state": "OPEN",
      "comments": 4,
-     "reactions": 5,
+     "reactions": 8,
      "createdAt": "2026-12-08T23:53:37Z",
      "closedAt": null
     },
@@ -6080,38 +6098,18 @@
      "reactions": 0,
      "createdAt": "2026-12-08T15:34:28Z",
      "closedAt": null
-    },
-    {
-     "number": 22478,
-     "title": "4.6.0: amd-smi fails with \"No module named 'amdsmi'\" after Install > Development > Python (mise's python3 shadows the system one)",
-     "url": "https://github.com/omacom/omarchy/issues/22478",
-     "state": "OPEN",
-     "comments": 3,
-     "reactions": 0,
-     "createdAt": "2026-12-08T15:15:49Z",
-     "closedAt": null
-    },
-    {
-     "number": 22440,
-     "title": "omarchy-splash: black screen at LUKS unlock on AMD iGPU + NVIDIA dGPU laptops (wlroots fails on the NVIDIA card)",
-     "url": "https://github.com/omacom/omarchy/issues/22440",
-     "state": "OPEN",
-     "comments": 5,
-     "reactions": 0,
-     "createdAt": "2026-12-08T10:41:02Z",
-     "closedAt": null
     }
    ],
    "commonErrorStrings": [
     {
-     "signature": "pm: hibernation: resume failed (-<n>)",
-     "issues": 6,
-     "example": "PM: hibernation: resume failed (-5)"
-    },
-    {
      "signature": "pm: hibernation: failed to load image, recovering.",
      "issues": 6,
      "example": "PM: hibernation: Failed to load image, recovering."
+    },
+    {
+     "signature": "pm: hibernation: resume failed (-<n>)",
+     "issues": 6,
+     "example": "PM: hibernation: resume failed (-5)"
     },
     {
      "signature": "eglcreateimage failed with <hex>",
@@ -6217,9 +6215,9 @@
    "title": "Wi-Fi",
    "matchPattern": "\\bwifi\\b|wi-fi|\\bwlan\\b|iwlwifi|brcmfmac|mt7921|network\\s+manager",
    "counts": {
-    "issues": 397,
-    "open": 227,
-    "closed": 170,
+    "issues": 398,
+    "open": 225,
+    "closed": 173,
     "discussions": 136
    },
    "topIssues": [
@@ -6306,7 +6304,7 @@
      "title": "linux-omarchy 7.3.6-17: every restart/shutdown hangs on Razer Blade Stealth (Kaby Lake); stock linux 7.3.6 restarts cleanly",
      "url": "https://github.com/omacom/omarchy/issues/23013",
      "state": "OPEN",
-     "comments": 28,
+     "comments": 30,
      "reactions": 0,
      "createdAt": "2026-12-13T01:01:45Z",
      "closedAt": null
@@ -6428,6 +6426,26 @@
      ]
     },
     {
+     "number": 22646,
+     "title": "HP OmniBook X 14 (Snapdragon X2 / Glymur): multi-CPU hard lockups (rcu_preempt stalls) and qcom-battmgr/ath12k timeouts since linux-omarchy 7.3.6-47 / dtbs 7.3-141",
+     "url": "https://github.com/omacom/omarchy/issues/22646",
+     "state": "OPEN",
+     "comments": 15,
+     "reactions": 0,
+     "createdAt": "2026-12-09T20:20:24Z",
+     "closedAt": null
+    },
+    {
+     "number": 22864,
+     "title": "ASUS Zenbook A14 UX3407QA: deep sleep intermittently hard-resets SoC and loops on 5-min wakes (same Purwa CX collapse bug as #21444)",
+     "url": "https://github.com/omacom/omarchy/issues/22864",
+     "state": "OPEN",
+     "comments": 15,
+     "reactions": 0,
+     "createdAt": "2026-12-11T15:31:33Z",
+     "closedAt": null
+    },
+    {
      "number": 1841,
      "title": "Can't get internet access on any captive portal for airport / hotel Wi-Fi.",
      "url": "https://github.com/omacom/omarchy/issues/1841",
@@ -6471,46 +6489,33 @@
      "closedAt": null
     },
     {
-     "number": 19638,
-     "title": "MacBookAir9,1 (T2): BCM4377 Wi-Fi wakes the Mac ~2 s into every S3 sleep, so a closed lid loops suspend/resume all night",
-     "url": "https://github.com/omacom/omarchy/issues/19638",
+     "number": 17326,
+     "title": "Network indicator shows red/limited with working Clash TUN Internet access and default connectivity endpoint",
+     "url": "https://github.com/omacom/omarchy/issues/17326",
      "state": "OPEN",
-     "comments": 14,
-     "reactions": 0,
-     "createdAt": "2026-11-21T10:24:36Z",
-     "closedAt": null,
-     "fixedBy": [
-      296
-     ]
-    },
-    {
-     "number": 1403,
-     "title": "Have you considered switching over to AGS, EWW, or Quickshell?",
-     "url": "https://github.com/omacom/omarchy/issues/1403",
-     "state": "CLOSED",
-     "comments": 4,
-     "reactions": 9,
-     "createdAt": "2025-09-02T00:14:10Z",
-     "closedAt": "2025-09-10T19:51:31Z"
-    },
-    {
-     "number": 1475,
-     "title": "Network fails on several occasions",
-     "url": "https://github.com/omacom/omarchy/issues/1475",
-     "state": "CLOSED",
-     "comments": 11,
+     "comments": 12,
      "reactions": 2,
-     "createdAt": "2025-09-06T08:25:09Z",
-     "closedAt": "2025-10-27T05:10:28Z"
+     "createdAt": "2026-11-02T06:16:06Z",
+     "closedAt": null
     }
    ],
    "recentIssues": [
+    {
+     "number": 23284,
+     "title": "Wi-Fi band section never appears on Apple Silicon: iwd backend gives NetworkManager one scan entry per SSID",
+     "url": "https://github.com/omacom/omarchy/issues/23284",
+     "state": "OPEN",
+     "comments": 8,
+     "reactions": 0,
+     "createdAt": "2026-12-14T23:03:06Z",
+     "closedAt": null
+    },
     {
      "number": 23193,
      "title": "Zenbook A16 (UX3607OA/Glymur): internal NVMe caps at ~1.3 GB/s seq read regardless of PCIe link speed (Gen3/4/5), MPS, or SMMU mode",
      "url": "https://github.com/omacom/omarchy/issues/23193",
      "state": "OPEN",
-     "comments": 8,
+     "comments": 12,
      "reactions": 0,
      "createdAt": "2026-12-14T12:08:56Z",
      "closedAt": null
@@ -6540,7 +6545,7 @@
      "title": "ASUS Zenbook A14 UX3407NA (Snapdragon X2 / Glymur): QCC2072 Wi-Fi dead after every resume from deep suspend (ath12k \"failed to start mhi\")",
      "url": "https://github.com/omacom/omarchy/issues/23089",
      "state": "OPEN",
-     "comments": 7,
+     "comments": 10,
      "reactions": 0,
      "createdAt": "2026-12-13T19:01:08Z",
      "closedAt": null
@@ -6550,7 +6555,7 @@
      "title": "HP OmniBook 5 14-he0 (X1P42100): no internal audio — topology file missing from Snapdragon ISO (4.6.0 and 4.6.1)",
      "url": "https://github.com/omacom/omarchy/issues/23061",
      "state": "OPEN",
-     "comments": 4,
+     "comments": 6,
      "reactions": 0,
      "createdAt": "2026-12-13T12:52:50Z",
      "closedAt": null
@@ -6570,7 +6575,7 @@
      "title": "linux-omarchy 7.3.6-17: every restart/shutdown hangs on Razer Blade Stealth (Kaby Lake); stock linux 7.3.6 restarts cleanly",
      "url": "https://github.com/omacom/omarchy/issues/23013",
      "state": "OPEN",
-     "comments": 28,
+     "comments": 30,
      "reactions": 0,
      "createdAt": "2026-12-13T01:01:45Z",
      "closedAt": null
@@ -6585,7 +6590,8 @@
      "createdAt": "2026-12-12T17:44:15Z",
      "closedAt": null,
      "fixedBy": [
-      23212
+      23212,
+      23279
      ]
     },
     {
@@ -6623,7 +6629,7 @@
      "title": "ASUS Zenbook A14 UX3407QA: deep sleep intermittently hard-resets SoC and loops on 5-min wakes (same Purwa CX collapse bug as #21444)",
      "url": "https://github.com/omacom/omarchy/issues/22864",
      "state": "OPEN",
-     "comments": 13,
+     "comments": 15,
      "reactions": 0,
      "createdAt": "2026-12-11T15:31:33Z",
      "closedAt": null
@@ -6647,16 +6653,6 @@
      "reactions": 0,
      "createdAt": "2026-12-10T23:15:16Z",
      "closedAt": null
-    },
-    {
-     "number": 22735,
-     "title": "MacBookPro14,1 UART Bluetooth intermittently fails HCI reset on warm and cold boots (Omarchy 4.6.1)",
-     "url": "https://github.com/omacom/omarchy/issues/22735",
-     "state": "OPEN",
-     "comments": 4,
-     "reactions": 0,
-     "createdAt": "2026-12-10T14:43:35Z",
-     "closedAt": null
     }
    ],
    "commonErrorStrings": [
@@ -6671,14 +6667,14 @@
      "example": "PM: Some devices failed to suspend, or early wake event detected"
     },
     {
-     "signature": "pm: hibernation: resume failed (-<n>)",
-     "issues": 3,
-     "example": "PM: hibernation: resume failed (-5)"
-    },
-    {
      "signature": "pm: hibernation: failed to load image, recovering.",
      "issues": 3,
      "example": "PM: hibernation: Failed to load image, recovering."
+    },
+    {
+     "signature": "pm: hibernation: resume failed (-<n>)",
+     "issues": 3,
+     "example": "PM: hibernation: resume failed (-5)"
     },
     {
      "signature": "warning: failed to retrieve some files",
@@ -6691,24 +6687,24 @@
      "example": "Could not set interface wlp2s0 flags (UP): Connection timed out"
     },
     {
-     "signature": "brcmfmac <n>:<n>:<n>.<n>: pm: failed to suspend: error -<n>",
-     "issues": 2,
-     "example": "brcmfmac 0000:01:00.0: PM: failed to suspend: error -5"
-    },
-    {
      "signature": "brcmfmac <n>:<n>:<n>.<n>: brcmf_pcie_pm_enter_d<n>: timeout on response for entering d<n> substate",
      "issues": 2,
      "example": "brcmfmac 0000:01:00.0: brcmf_pcie_pm_enter_D3: Timeout on response for entering D3 substate"
     },
     {
-     "signature": "bluetooth: hci<n>: command <hex> tx timeout",
+     "signature": "brcmfmac <n>:<n>:<n>.<n>: pm: failed to suspend: error -<n>",
      "issues": 2,
-     "example": "Bluetooth: hci0: command 0x0c56 tx timeout"
+     "example": "brcmfmac 0000:01:00.0: PM: failed to suspend: error -5"
     },
     {
      "signature": "bluetooth: hci<n>: opcode <hex> failed: -<n>",
      "issues": 2,
      "example": "Bluetooth: hci0: Opcode 0x0c1a failed: -71"
+    },
+    {
+     "signature": "bluetooth: hci<n>: command <hex> tx timeout",
+     "issues": 2,
+     "example": "Bluetooth: hci0: command 0x0c56 tx timeout"
     },
     {
      "signature": "amdgpu <n>:<n>:<n>.<n>: failed to enable requested dpm features!",
@@ -6758,10 +6754,10 @@
    "title": "Bluetooth",
    "matchPattern": "bluetooth|\\bbluez\\b",
    "counts": {
-    "issues": 301,
-    "open": 180,
-    "closed": 121,
-    "discussions": 96
+    "issues": 302,
+    "open": 179,
+    "closed": 123,
+    "discussions": 97
    },
    "topIssues": [
     {
@@ -6859,6 +6855,16 @@
      "closedAt": "2026-02-01T21:16:12Z"
     },
     {
+     "number": 20227,
+     "title": "AirPods Pro HFP microphone goes silent and playback is intermittent on Apple Silicon",
+     "url": "https://github.com/omacom/omarchy/issues/20227",
+     "state": "CLOSED",
+     "comments": 18,
+     "reactions": 0,
+     "createdAt": "2026-11-26T07:03:30Z",
+     "closedAt": "2026-12-15T21:00:38Z"
+    },
+    {
      "number": 927,
      "title": "Consider using tui (bluetui) instead of gtk Bluetooth control",
      "url": "https://github.com/omacom/omarchy/issues/927",
@@ -6896,16 +6902,6 @@
      "comments": 17,
      "reactions": 0,
      "createdAt": "2026-09-16T13:25:40Z",
-     "closedAt": null
-    },
-    {
-     "number": 20227,
-     "title": "AirPods Pro HFP microphone goes silent and playback is intermittent on Apple Silicon",
-     "url": "https://github.com/omacom/omarchy/issues/20227",
-     "state": "OPEN",
-     "comments": 17,
-     "reactions": 0,
-     "createdAt": "2026-11-26T07:03:30Z",
      "closedAt": null
     },
     {
@@ -7015,23 +7011,36 @@
      ]
     },
     {
-     "number": 18983,
-     "title": "ThinkPad X13s (SC8280XP): s2idle suspend hangs, second USB-C controller intermittently fails to probe, eDP panel LGD 0x0727 unknown",
-     "url": "https://github.com/omacom/omarchy/issues/18983",
+     "number": 15552,
+     "title": "Shell log (log.qslog) grows unbounded from BlueZ property updates and fills /run/user/UID tmpfs",
+     "url": "https://github.com/omacom/omarchy/issues/15552",
      "state": "OPEN",
-     "comments": 13,
-     "reactions": 0,
-     "createdAt": "2026-11-15T10:37:54Z",
-     "closedAt": null
+     "comments": 11,
+     "reactions": 2,
+     "createdAt": "2026-10-15T14:43:10Z",
+     "closedAt": null,
+     "fixedBy": [
+      30
+     ]
     }
    ],
    "recentIssues": [
+    {
+     "number": 23298,
+     "title": "omarchy.audio: bar icon and output label do not update when switching 3.5mm analog ports (Speakers ↔ Headphones)",
+     "url": "https://github.com/omacom/omarchy/issues/23298",
+     "state": "OPEN",
+     "comments": 9,
+     "reactions": 0,
+     "createdAt": "2026-12-15T03:16:26Z",
+     "closedAt": null
+    },
     {
      "number": 23263,
      "title": "Audio panel does not list Bluetooth headset microphone with WirePlumber 0.5.19",
      "url": "https://github.com/omacom/omarchy/issues/23263",
      "state": "OPEN",
-     "comments": 0,
+     "comments": 1,
      "reactions": 0,
      "createdAt": "2026-12-14T21:04:53Z",
      "closedAt": null
@@ -7061,7 +7070,7 @@
      "title": "HP OmniBook 5 14-he0 (X1P42100): no internal audio — topology file missing from Snapdragon ISO (4.6.0 and 4.6.1)",
      "url": "https://github.com/omacom/omarchy/issues/23061",
      "state": "OPEN",
-     "comments": 4,
+     "comments": 6,
      "reactions": 0,
      "createdAt": "2026-12-13T12:52:50Z",
      "closedAt": null
@@ -7150,30 +7159,23 @@
      "number": 22676,
      "title": "omarchy-mt7925-bluetooth-shutdown.service hangs reboot/shutdown when MT7925 Bluetooth failed WMT init",
      "url": "https://github.com/omacom/omarchy/issues/22676",
-     "state": "OPEN",
+     "state": "CLOSED",
      "comments": 4,
      "reactions": 0,
      "createdAt": "2026-12-10T01:52:31Z",
-     "closedAt": null
+     "closedAt": "2026-12-14T23:39:17Z",
+     "fixedBy": [
+      22678
+     ]
     },
     {
      "number": 22669,
      "title": "Black screen / full freeze after LUKS unlock on linux-omarchy 7.3.6-11 (Intel Lunar Lake / xe), reproducible 2/2",
      "url": "https://github.com/omacom/omarchy/issues/22669",
      "state": "OPEN",
-     "comments": 3,
+     "comments": 10,
      "reactions": 0,
      "createdAt": "2026-12-10T00:10:48Z",
-     "closedAt": null
-    },
-    {
-     "number": 22613,
-     "title": "Kernel panic: Fatal exception in interrupt",
-     "url": "https://github.com/omacom/omarchy/issues/22613",
-     "state": "OPEN",
-     "comments": 1,
-     "reactions": 0,
-     "createdAt": "2026-12-09T16:05:37Z",
      "closedAt": null
     }
    ],
@@ -7189,14 +7191,14 @@
      "example": "Bluetooth: hci0: Opcode 0x0c1a failed: -71"
     },
     {
-     "signature": "usb usb<n>: pm: failed to suspend async: error -<n>",
-     "issues": 3,
-     "example": "usb usb1: PM: failed to suspend async: error -16"
-    },
-    {
      "signature": "the system attempts to suspend but immediately wakes back up with the following errors in journalctl:",
      "issues": 3,
      "example": "The system attempts to suspend but immediately wakes back up with the following errors in journalctl:"
+    },
+    {
+     "signature": "usb usb<n>: pm: failed to suspend async: error -<n>",
+     "issues": 3,
+     "example": "usb usb1: PM: failed to suspend async: error -16"
     },
     {
      "signature": "restart=on-failure",
@@ -7268,9 +7270,9 @@
    "title": "Apple Silicon and Asahi",
    "matchPattern": "\\basahi\\b|apple\\s+silicon|\\bm[1-4]\\s*(pro|max|ultra)?\\s*(mac\\w*|chip)|(macbook|mac\\s?mini|imac)[^\\n]{0,40}\\bm[1-4]\\b|aarch64\\s+mac",
    "counts": {
-    "issues": 232,
-    "open": 148,
-    "closed": 84,
+    "issues": 236,
+    "open": 146,
+    "closed": 90,
     "discussions": 41
    },
    "topIssues": [
@@ -7308,11 +7310,11 @@
      "number": 20227,
      "title": "AirPods Pro HFP microphone goes silent and playback is intermittent on Apple Silicon",
      "url": "https://github.com/omacom/omarchy/issues/20227",
-     "state": "OPEN",
-     "comments": 17,
+     "state": "CLOSED",
+     "comments": 18,
      "reactions": 0,
      "createdAt": "2026-11-26T07:03:30Z",
-     "closedAt": null
+     "closedAt": "2026-12-15T21:00:38Z"
     },
     {
      "number": 12005,
@@ -7339,9 +7341,19 @@
      "title": "Apple Silicon (M1 MacBook Air): display brightness doesn't change backlight, only tone; DCP logs \"Could not find Backlight service\"",
      "url": "https://github.com/omacom/omarchy/issues/18414",
      "state": "OPEN",
-     "comments": 14,
+     "comments": 15,
      "reactions": 0,
      "createdAt": "2026-11-10T23:00:56Z",
+     "closedAt": null
+    },
+    {
+     "number": 22319,
+     "title": "Apple Silicon (J413): speakersafetyd leaves hardware speaker volumes stuck at -100 dB (1/201) after suspend/resume",
+     "url": "https://github.com/omacom/omarchy/issues/22319",
+     "state": "OPEN",
+     "comments": 13,
+     "reactions": 2,
+     "createdAt": "2026-12-07T19:49:58Z",
      "closedAt": null
     },
     {
@@ -7349,13 +7361,23 @@
      "title": "j313 (M1 Air) built-in mic delivers digital silence: aurora-audio mic graph captures from a node that never exists (alsa_input.platform-sound.RawMics) — hardware verified working",
      "url": "https://github.com/omacom/omarchy/issues/19532",
      "state": "OPEN",
-     "comments": 13,
+     "comments": 14,
      "reactions": 0,
      "createdAt": "2026-11-19T22:55:19Z",
      "closedAt": null,
      "fixedBy": [
       22081
      ]
+    },
+    {
+     "number": 18016,
+     "title": "Recovery binary hash mismatch causes installation failure on Apple Silicon (Installer 2.3.16)",
+     "url": "https://github.com/omacom/omarchy/issues/18016",
+     "state": "CLOSED",
+     "comments": 13,
+     "reactions": 0,
+     "createdAt": "2026-11-07T13:00:39Z",
+     "closedAt": "2026-12-15T21:00:32Z"
     },
     {
      "number": 21310,
@@ -7371,6 +7393,16 @@
      ]
     },
     {
+     "number": 21380,
+     "title": "Apple Silicon (M1 Pro / Asahi DCP): UltraFine's atomic modeset is rejected at login, aquamarine retries it ~557x/s and Hyprland's log fills tmpfs",
+     "url": "https://github.com/omacom/omarchy/issues/21380",
+     "state": "OPEN",
+     "comments": 13,
+     "reactions": 0,
+     "createdAt": "2026-12-02T20:32:29Z",
+     "closedAt": null
+    },
+    {
      "number": 17808,
      "title": "Omarchy 4.5 Fails to Install on m3 macbook - native Recovery app differs from its engine manifest",
      "url": "https://github.com/omacom/omarchy/issues/17808",
@@ -7378,16 +7410,6 @@
      "comments": 12,
      "reactions": 0,
      "createdAt": "2026-11-05T20:30:08Z",
-     "closedAt": null
-    },
-    {
-     "number": 18016,
-     "title": "Recovery binary hash mismatch causes installation failure on Apple Silicon (Installer 2.3.16)",
-     "url": "https://github.com/omacom/omarchy/issues/18016",
-     "state": "OPEN",
-     "comments": 12,
-     "reactions": 0,
-     "createdAt": "2026-11-07T13:00:39Z",
      "closedAt": null
     },
     {
@@ -7403,16 +7425,6 @@
       547,
       3792
      ]
-    },
-    {
-     "number": 21380,
-     "title": "Apple Silicon (M1 Pro / Asahi DCP): UltraFine's atomic modeset is rejected at login, aquamarine retries it ~557x/s and Hyprland's log fills tmpfs",
-     "url": "https://github.com/omacom/omarchy/issues/21380",
-     "state": "OPEN",
-     "comments": 12,
-     "reactions": 0,
-     "createdAt": "2026-12-02T20:32:29Z",
-     "closedAt": null
     },
     {
      "number": 21906,
@@ -7432,6 +7444,16 @@
      "comments": 11,
      "reactions": 0,
      "createdAt": "2026-09-13T00:34:08Z",
+     "closedAt": null
+    },
+    {
+     "number": 17831,
+     "title": "Apple Silicon: Steam segfaults on launch — native arm64 client is 4K-page aligned for a 16K-page kernel, and the muvm/FEX fallback is never provisioned",
+     "url": "https://github.com/omacom/omarchy/issues/17831",
+     "state": "OPEN",
+     "comments": 10,
+     "reactions": 1,
+     "createdAt": "2026-11-06T02:43:19Z",
      "closedAt": null
     },
     {
@@ -7478,26 +7500,6 @@
      "closedAt": null
     },
     {
-     "number": 17831,
-     "title": "Apple Silicon: Steam segfaults on launch — native arm64 client is 4K-page aligned for a 16K-page kernel, and the muvm/FEX fallback is never provisioned",
-     "url": "https://github.com/omacom/omarchy/issues/17831",
-     "state": "OPEN",
-     "comments": 9,
-     "reactions": 1,
-     "createdAt": "2026-11-06T02:43:19Z",
-     "closedAt": null
-    },
-    {
-     "number": 22319,
-     "title": "Apple Silicon (J413): speakersafetyd leaves hardware speaker volumes stuck at -100 dB (1/201) after suspend/resume",
-     "url": "https://github.com/omacom/omarchy/issues/22319",
-     "state": "OPEN",
-     "comments": 9,
-     "reactions": 1,
-     "createdAt": "2026-12-07T19:49:58Z",
-     "closedAt": null
-    },
-    {
      "number": 12942,
      "title": "Keyboard backlight stays off after unlock: second `omarchy-brightness-keyboard off` saves 0 as the restore value",
      "url": "https://github.com/omacom/omarchy/issues/12942",
@@ -7506,6 +7508,21 @@
      "reactions": 2,
      "createdAt": "2026-09-22T19:35:45Z",
      "closedAt": null
+    },
+    {
+     "number": 19725,
+     "title": "Apple Silicon: omarchy update upgrades linux-aurora to 7.3.0 (aurora DRM driver) without switching stock mesa to mesa-aurora, breaking SDDM/Hyprland",
+     "url": "https://github.com/omacom/omarchy/issues/19725",
+     "state": "OPEN",
+     "comments": 9,
+     "reactions": 0,
+     "createdAt": "2026-11-22T02:48:53Z",
+     "closedAt": null,
+     "fixedBy": [
+      3282,
+      4640,
+      21454
+     ]
     },
     {
      "number": 17693,
@@ -7518,27 +7535,57 @@
      "closedAt": null
     },
     {
-     "number": 18124,
-     "title": "Quickshell SIGSEGV in a QML binding write during PipeWire node teardown when a Bluetooth headset's audio connection fails",
-     "url": "https://github.com/omacom/omarchy/issues/18124",
-     "state": "CLOSED",
-     "comments": 6,
-     "reactions": 2,
-     "createdAt": "2026-11-08T06:28:58Z",
-     "closedAt": "2026-11-23T08:42:02Z"
-    },
-    {
-     "number": 18229,
-     "title": "Apple Silicon: omarchy-mac's mpv default never installs because omarchy-settings owns /etc/mpv/mpv.conf",
-     "url": "https://github.com/omacom/omarchy/issues/18229",
-     "state": "CLOSED",
+     "number": 17739,
+     "title": "MacBook Pro 16\" M3 Pro (Mac15,7): asahi-g15 fails probe — unsupported GPU firmware; Hyprland CPU-compositing ~430%",
+     "url": "https://github.com/omacom/omarchy/issues/17739",
+     "state": "OPEN",
      "comments": 8,
      "reactions": 0,
-     "createdAt": "2026-11-09T05:05:08Z",
-     "closedAt": "2026-12-09T07:14:17Z"
+     "createdAt": "2026-11-05T14:11:49Z",
+     "closedAt": null
     }
    ],
    "recentIssues": [
+    {
+     "number": 23387,
+     "title": "omarchy-crash-watch fires unmutable false-positive alerts for CMake try_run feature probes (cmTC_*)",
+     "url": "https://github.com/omacom/omarchy/issues/23387",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-15T21:15:44Z",
+     "closedAt": null
+    },
+    {
+     "number": 23284,
+     "title": "Wi-Fi band section never appears on Apple Silicon: iwd backend gives NetworkManager one scan entry per SSID",
+     "url": "https://github.com/omacom/omarchy/issues/23284",
+     "state": "OPEN",
+     "comments": 8,
+     "reactions": 0,
+     "createdAt": "2026-12-14T23:03:06Z",
+     "closedAt": null
+    },
+    {
+     "number": 23282,
+     "title": "Flatpak apps lose NVIDIA GPU acceleration after a driver update, because `omarchy-update` never installs the matching Flatpak GL extension",
+     "url": "https://github.com/omacom/omarchy/issues/23282",
+     "state": "OPEN",
+     "comments": 3,
+     "reactions": 0,
+     "createdAt": "2026-12-14T22:49:48Z",
+     "closedAt": null
+    },
+    {
+     "number": 23264,
+     "title": "ZRAM config (90-omarchy.conf) assumes a pri=0 disk swapfile that isn't present by default, pairing 8 GiB lzo-rle with vm.swappiness=1",
+     "url": "https://github.com/omacom/omarchy/issues/23264",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-14T21:32:18Z",
+     "closedAt": null
+    },
     {
      "number": 23237,
      "title": "Apple Silicon: shell bar black after Qt 6.12 update (Color resolves to QQuickColor, theme values undefined)",
@@ -7644,49 +7691,9 @@
      "title": "Apple Silicon (M1): macsmc-rtc resets system clock to 1970 on boot, breaking 802.1X Wi-Fi",
      "url": "https://github.com/omacom/omarchy/issues/22721",
      "state": "OPEN",
-     "comments": 3,
+     "comments": 4,
      "reactions": 0,
      "createdAt": "2026-12-10T13:14:30Z",
-     "closedAt": null
-    },
-    {
-     "number": 22696,
-     "title": "Apple Silicon: 60-omarchy-io-scheduler.rules logs two Kyber EBUSY errors on every boot (three NVMe namespaces on one nvme-apple controller)",
-     "url": "https://github.com/omacom/omarchy/issues/22696",
-     "state": "OPEN",
-     "comments": 1,
-     "reactions": 0,
-     "createdAt": "2026-12-10T07:54:05Z",
-     "closedAt": null
-    },
-    {
-     "number": 22671,
-     "title": "test/shell.d/menu-images-test.sh leaks a thumbnail worker pool that polls forever after the test passes",
-     "url": "https://github.com/omacom/omarchy/issues/22671",
-     "state": "OPEN",
-     "comments": 1,
-     "reactions": 0,
-     "createdAt": "2026-12-10T00:48:39Z",
-     "closedAt": null
-    },
-    {
-     "number": 22670,
-     "title": "test/shell.d/xbox-controllers-install-test.sh fails on any machine without linux-omarchy (Apple Silicon): the test adds pipefail to the installer",
-     "url": "https://github.com/omacom/omarchy/issues/22670",
-     "state": "OPEN",
-     "comments": 1,
-     "reactions": 0,
-     "createdAt": "2026-12-10T00:47:36Z",
-     "closedAt": null
-    },
-    {
-     "number": 22520,
-     "title": "Apple Silicon (iMac M1, J456): speakersafetyd panics on \"Globals/visense_pcm: Missing key\", leaving built-in speakers locked (Dummy Output only)",
-     "url": "https://github.com/omacom/omarchy/issues/22520",
-     "state": "OPEN",
-     "comments": 1,
-     "reactions": 0,
-     "createdAt": "2026-12-08T21:18:59Z",
      "closedAt": null
     }
    ],
@@ -7737,14 +7744,14 @@
      "example": "CDRMRenderer(drm): Can't create renderer, no matching devices found"
     },
     {
-     "signature": "error: failed to prepare transaction (conflicting dependencies)",
-     "issues": 2,
-     "example": "error: failed to prepare transaction (conflicting dependencies)"
-    },
-    {
      "signature": "error: unresolvable package conflicts detected",
      "issues": 2,
      "example": "error: unresolvable package conflicts detected"
+    },
+    {
+     "signature": "error: failed to prepare transaction (conflicting dependencies)",
+     "issues": 2,
+     "example": "error: failed to prepare transaction (conflicting dependencies)"
     },
     {
      "signature": "restart=on-failure",
@@ -7752,14 +7759,14 @@
      "example": "Restart=on-failure"
     },
     {
-     "signature": "mesa-egl: warning: egl: failed to create dri<n> screen",
-     "issues": 2,
-     "example": "MESA-EGL: warning: egl: failed to create dri2 screen"
-    },
-    {
      "signature": "mesa: error: zink: failed to choose pdev",
      "issues": 2,
      "example": "MESA: error: ZINK: failed to choose pdev"
+    },
+    {
+     "signature": "mesa-egl: warning: egl: failed to create dri<n> screen",
+     "issues": 2,
+     "example": "MESA-EGL: warning: egl: failed to create dri2 screen"
     },
     {
      "signature": "warn scene: @commons/border.qml[<n>:-<n>]: typeerror: cannot read property 'polkit.border-alpha' of undefined",
@@ -7781,8 +7788,8 @@
    "title": "Storage, NVMe and filesystems",
    "matchPattern": "\\bnvme\\b|\\bssd\\b|\\bsata\\b|\\bhdd\\b|hard\\s+drive|\\bmdadm\\b|\\braid\\b|\\blvm\\b|\\bfstab\\b",
    "counts": {
-    "issues": 204,
-    "open": 124,
+    "issues": 205,
+    "open": 125,
     "closed": 80,
     "discussions": 68
    },
@@ -7792,7 +7799,7 @@
      "title": "linux-omarchy 7.3.6-17: every restart/shutdown hangs on Razer Blade Stealth (Kaby Lake); stock linux 7.3.6 restarts cleanly",
      "url": "https://github.com/omacom/omarchy/issues/23013",
      "state": "OPEN",
-     "comments": 28,
+     "comments": 30,
      "reactions": 0,
      "createdAt": "2026-12-13T01:01:45Z",
      "closedAt": null
@@ -7894,6 +7901,16 @@
      "closedAt": "2025-09-21T14:55:26Z"
     },
     {
+     "number": 22646,
+     "title": "HP OmniBook X 14 (Snapdragon X2 / Glymur): multi-CPU hard lockups (rcu_preempt stalls) and qcom-battmgr/ath12k timeouts since linux-omarchy 7.3.6-47 / dtbs 7.3-141",
+     "url": "https://github.com/omacom/omarchy/issues/22646",
+     "state": "OPEN",
+     "comments": 15,
+     "reactions": 0,
+     "createdAt": "2026-12-09T20:20:24Z",
+     "closedAt": null
+    },
+    {
      "number": 4192,
      "title": "Kernel 6.18.1-arch1-2 update breaks boot - missing vfat module prevents /boot mount",
      "url": "https://github.com/omacom/omarchy/issues/4192",
@@ -7915,6 +7932,21 @@
      "reactions": 0,
      "createdAt": "2026-11-12T23:25:22Z",
      "closedAt": null
+    },
+    {
+     "number": 19916,
+     "title": "Zenbook A16 (UX3607OA): random hard freezes with no logs since the 2026-11-20 update (kernel 7.3-73 + mesa 26.3.1); 7.3-72 ran 10 days clean",
+     "url": "https://github.com/omacom/omarchy/issues/19916",
+     "state": "OPEN",
+     "comments": 14,
+     "reactions": 0,
+     "createdAt": "2026-11-23T14:15:00Z",
+     "closedAt": null,
+     "fixedBy": [
+      3610,
+      3738,
+      22132
+     ]
     },
     {
      "number": 5755,
@@ -7961,16 +7993,6 @@
      "fixedBy": [
       22996
      ]
-    },
-    {
-     "number": 22646,
-     "title": "HP OmniBook X 14 (Snapdragon X2 / Glymur): multi-CPU hard lockups (rcu_preempt stalls) and qcom-battmgr/ath12k timeouts since linux-omarchy 7.3.6-47 / dtbs 7.3-141",
-     "url": "https://github.com/omacom/omarchy/issues/22646",
-     "state": "OPEN",
-     "comments": 13,
-     "reactions": 0,
-     "createdAt": "2026-12-09T20:20:24Z",
-     "closedAt": null
     },
     {
      "number": 1401,
@@ -8041,25 +8063,25 @@
      "reactions": 0,
      "createdAt": "2026-11-05T03:41:37Z",
      "closedAt": null
-    },
-    {
-     "number": 21590,
-     "title": "s2idle holds but hardware stays on (fans, keyboard light); PEPD _DSM 7/8 fail, USB LED controller lost on resume",
-     "url": "https://github.com/omacom/omarchy/issues/21590",
-     "state": "OPEN",
-     "comments": 12,
-     "reactions": 0,
-     "createdAt": "2026-12-04T04:18:46Z",
-     "closedAt": null
     }
    ],
    "recentIssues": [
+    {
+     "number": 23316,
+     "title": "linux-omarchy 7.3.6-11: btrfs deadlock between fsync tree-log (`btrfs_iget` → `find_inode`) and `btrfs-cleaner` inode eviction freezes the system",
+     "url": "https://github.com/omacom/omarchy/issues/23316",
+     "state": "OPEN",
+     "comments": 0,
+     "reactions": 0,
+     "createdAt": "2026-12-15T08:20:48Z",
+     "closedAt": null
+    },
     {
      "number": 23242,
      "title": "Hard freezes shortly after login on AMD Strix Halo (GPD G1638-01 / gfx1151)",
      "url": "https://github.com/omacom/omarchy/issues/23242",
      "state": "OPEN",
-     "comments": 5,
+     "comments": 6,
      "reactions": 0,
      "createdAt": "2026-12-14T19:30:00Z",
      "closedAt": null
@@ -8069,7 +8091,7 @@
      "title": "Zenbook A16 (UX3607OA/Glymur): internal NVMe caps at ~1.3 GB/s seq read regardless of PCIe link speed (Gen3/4/5), MPS, or SMMU mode",
      "url": "https://github.com/omacom/omarchy/issues/23193",
      "state": "OPEN",
-     "comments": 8,
+     "comments": 12,
      "reactions": 0,
      "createdAt": "2026-12-14T12:08:56Z",
      "closedAt": null
@@ -8079,7 +8101,7 @@
      "title": "linux-omarchy 7.3.6-17: every restart/shutdown hangs on Razer Blade Stealth (Kaby Lake); stock linux 7.3.6 restarts cleanly",
      "url": "https://github.com/omacom/omarchy/issues/23013",
      "state": "OPEN",
-     "comments": 28,
+     "comments": 30,
      "reactions": 0,
      "createdAt": "2026-12-13T01:01:45Z",
      "closedAt": null
@@ -8139,7 +8161,7 @@
      "title": "HP OmniBook X 14 (Snapdragon X2 / Glymur): multi-CPU hard lockups (rcu_preempt stalls) and qcom-battmgr/ath12k timeouts since linux-omarchy 7.3.6-47 / dtbs 7.3-141",
      "url": "https://github.com/omacom/omarchy/issues/22646",
      "state": "OPEN",
-     "comments": 13,
+     "comments": 15,
      "reactions": 0,
      "createdAt": "2026-12-09T20:20:24Z",
      "closedAt": null
@@ -8193,16 +8215,6 @@
      "reactions": 0,
      "createdAt": "2026-12-08T19:42:05Z",
      "closedAt": "2026-12-09T07:18:00Z"
-    },
-    {
-     "number": 22414,
-     "title": "systemd-boot does not detect boot entries on a separate drive",
-     "url": "https://github.com/omacom/omarchy/issues/22414",
-     "state": "OPEN",
-     "comments": 0,
-     "reactions": 0,
-     "createdAt": "2026-12-08T06:42:43Z",
-     "closedAt": null
     }
    ],
    "commonErrorStrings": [
@@ -8263,6 +8275,16 @@
      "closedAt": "2025-11-25T16:36:16Z"
     },
     {
+     "number": 22235,
+     "title": "Lock: panel stays black after resume when it was DPMS-blanked before suspend (wake runs while session is inactive, dpmsStatus stuck true)",
+     "url": "https://github.com/omacom/omarchy/issues/22235",
+     "state": "OPEN",
+     "comments": 22,
+     "reactions": 0,
+     "createdAt": "2026-12-07T10:53:24Z",
+     "closedAt": null
+    },
+    {
      "number": 15619,
      "title": "Lock screen holds the fingerprint verify across suspend, leaving fprintd with a stale claim and a post-resume \"already claimed\" storm",
      "url": "https://github.com/omacom/omarchy/issues/15619",
@@ -8284,16 +8306,6 @@
      "fixedBy": [
       7158
      ]
-    },
-    {
-     "number": 22235,
-     "title": "Lock: panel stays black after resume when it was DPMS-blanked before suspend (wake runs while session is inactive, dpmsStatus stuck true)",
-     "url": "https://github.com/omacom/omarchy/issues/22235",
-     "state": "OPEN",
-     "comments": 20,
-     "reactions": 0,
-     "createdAt": "2026-12-07T10:53:24Z",
-     "closedAt": null
     },
     {
      "number": 7645,
@@ -8585,7 +8597,7 @@
      "title": "Lock: panel stays black after resume when it was DPMS-blanked before suspend (wake runs while session is inactive, dpmsStatus stuck true)",
      "url": "https://github.com/omacom/omarchy/issues/22235",
      "state": "OPEN",
-     "comments": 20,
+     "comments": 22,
      "reactions": 0,
      "createdAt": "2026-12-07T10:53:24Z",
      "closedAt": null
@@ -8595,7 +8607,7 @@
      "title": "Lock: the Touch ID (power) button lights a blanked lock but never resumes fingerprint on Macs",
      "url": "https://github.com/omacom/omarchy/issues/22177",
      "state": "OPEN",
-     "comments": 3,
+     "comments": 5,
      "reactions": 0,
      "createdAt": "2026-12-07T01:51:55Z",
      "closedAt": null
@@ -8605,7 +8617,7 @@
      "title": "Apple Silicon (linux-aurora 7.3.0): enrolling a second Touch ID finger fails with EBUSY (\"reader was disconnected\") after duplicate-check verify stays open",
      "url": "https://github.com/omacom/omarchy/issues/21799",
      "state": "OPEN",
-     "comments": 1,
+     "comments": 2,
      "reactions": 0,
      "createdAt": "2026-12-05T10:29:04Z",
      "closedAt": null
@@ -8703,6 +8715,11 @@
      "example": "fprintd: Device reported an error during verify: Cannot run while suspended."
     },
     {
+     "signature": "error: unresolvable package conflicts detected",
+     "issues": 2,
+     "example": "error: unresolvable package conflicts detected"
+    },
+    {
      "signature": "warning: usbutils-<n>-<n> is up to date -- skipping",
      "issues": 2,
      "example": "warning: usbutils-018-1 is up to date -- skipping"
@@ -8711,11 +8728,6 @@
      "signature": "warning: fprintd-<n>.<n>.<n>-<n> is up to date -- skipping",
      "issues": 2,
      "example": "warning: fprintd-1.94.5-1 is up to date -- skipping"
-    },
-    {
-     "signature": "error: unresolvable package conflicts detected",
-     "issues": 2,
-     "example": "error: unresolvable package conflicts detected"
     },
     {
      "signature": "error: failed to prepare transaction (conflicting dependencies)",
@@ -9203,8 +9215,8 @@
    "title": "Intel T2 Macs",
    "matchPattern": "linux-t2|\\bt2\\s+(mac\\w*|chip|security)|(macbook|imac|mac\\s?mini|mac\\s?pro)[^\\n]{0,80}\\bt2\\b|\\bt2\\b[^\\n]{0,80}(macbook|mac\\b)",
    "counts": {
-    "issues": 137,
-    "open": 87,
+    "issues": 138,
+    "open": 88,
     "closed": 50,
     "discussions": 22
    },
@@ -9274,6 +9286,16 @@
      "closedAt": null
     },
     {
+     "number": 17326,
+     "title": "Network indicator shows red/limited with working Clash TUN Internet access and default connectivity endpoint",
+     "url": "https://github.com/omacom/omarchy/issues/17326",
+     "state": "OPEN",
+     "comments": 12,
+     "reactions": 2,
+     "createdAt": "2026-11-02T06:16:06Z",
+     "closedAt": null
+    },
+    {
      "number": 19638,
      "title": "MacBookAir9,1 (T2): BCM4377 Wi-Fi wakes the Mac ~2 s into every S3 sleep, so a closed lid loops suspend/resume all night",
      "url": "https://github.com/omacom/omarchy/issues/19638",
@@ -9294,16 +9316,6 @@
      "comments": 11,
      "reactions": 2,
      "createdAt": "2026-08-27T20:31:58Z",
-     "closedAt": null
-    },
-    {
-     "number": 17326,
-     "title": "Network indicator shows red/limited with working Clash TUN Internet access and default connectivity endpoint",
-     "url": "https://github.com/omacom/omarchy/issues/17326",
-     "state": "OPEN",
-     "comments": 11,
-     "reactions": 2,
-     "createdAt": "2026-11-02T06:16:06Z",
      "closedAt": null
     },
     {
@@ -9483,6 +9495,16 @@
    ],
    "recentIssues": [
     {
+     "number": 23374,
+     "title": "4.6.1: splash sway aborts (SIGABRT) when amdgpu takes over simpledrm after switch_root on iMac Pro (T2, Vega 56)",
+     "url": "https://github.com/omacom/omarchy/issues/23374",
+     "state": "OPEN",
+     "comments": 1,
+     "reactions": 0,
+     "createdAt": "2026-12-15T19:57:08Z",
+     "closedAt": null
+    },
+    {
      "number": 22847,
      "title": "T2 Macs on linux-t2 7.3.6: no RTC can wake the machine (macsmc-rtc has no alarm, rtc_cmos is disabled), so suspend-then-hibernate and wake timers never fire",
      "url": "https://github.com/omacom/omarchy/issues/22847",
@@ -9635,28 +9657,18 @@
       20856,
       5329
      ]
-    },
-    {
-     "number": 21220,
-     "title": "4.6.0rc2: T2 MacBook internal keyboard does not work in new greetd login screen (after SDDM → greetd migration)",
-     "url": "https://github.com/omacom/omarchy/issues/21220",
-     "state": "CLOSED",
-     "comments": 9,
-     "reactions": 0,
-     "createdAt": "2026-12-02T01:31:24Z",
-     "closedAt": "2026-12-03T00:45:11Z"
     }
    ],
    "commonErrorStrings": [
     {
-     "signature": "brcmfmac <n>:<n>:<n>.<n>: pm: failed to suspend: error -<n>",
-     "issues": 2,
-     "example": "brcmfmac 0000:01:00.0: PM: failed to suspend: error -5"
-    },
-    {
      "signature": "brcmfmac <n>:<n>:<n>.<n>: brcmf_pcie_pm_enter_d<n>: timeout on response for entering d<n> substate",
      "issues": 2,
      "example": "brcmfmac 0000:01:00.0: brcmf_pcie_pm_enter_D3: Timeout on response for entering D3 substate"
+    },
+    {
+     "signature": "brcmfmac <n>:<n>:<n>.<n>: pm: failed to suspend: error -<n>",
+     "issues": 2,
+     "example": "brcmfmac 0000:01:00.0: PM: failed to suspend: error -5"
     },
     {
      "signature": "pm: some devices failed to suspend, or early wake event detected",
@@ -10773,8 +10785,8 @@
    "matchPattern": "webcam|\\bipu[67]\\b|\\bv4l2\\b|\\buvcvideo\\b",
    "counts": {
     "issues": 90,
-    "open": 60,
-    "closed": 30,
+    "open": 59,
+    "closed": 31,
     "discussions": 21
    },
    "topIssues": [
@@ -10798,7 +10810,7 @@
      "title": "Dell XPS 14 DA14260 periodic hard reset after unplugging; power-button diagnostic blink code",
      "url": "https://github.com/omacom/omarchy/issues/5953",
      "state": "OPEN",
-     "comments": 39,
+     "comments": 42,
      "reactions": 3,
      "createdAt": "2026-05-23T02:14:30Z",
      "closedAt": null
@@ -11235,14 +11247,14 @@
      "example": "v4l2-relayd: gst_element_set_state: assertion 'GST_IS_ELEMENT (element)' failed"
     },
     {
-     "signature": "v<n>l<n>-relayd[...]: gst_element_set_state: assertion 'gst_is_element (element)' failed",
-     "issues": 2,
-     "example": "v4l2-relayd[...]: gst_element_set_state: assertion 'GST_IS_ELEMENT (element)' failed"
-    },
-    {
      "signature": "glib-gobject-critical: g_param_spec_enum: assertion 'g_enum_get_value (enum_class, default_value) != null' failed",
      "issues": 2,
      "example": "GLib-GObject-CRITICAL: g_param_spec_enum: assertion 'g_enum_get_value (enum_class, default_value) != NULL' failed"
+    },
+    {
+     "signature": "v<n>l<n>-relayd[...]: gst_element_set_state: assertion 'gst_is_element (element)' failed",
+     "issues": 2,
+     "example": "v4l2-relayd[...]: gst_element_set_state: assertion 'GST_IS_ELEMENT (element)' failed"
     },
     {
      "signature": "no `over-current`, no `unable to enumerate`, no `error -<n>`. clean `usb disconnect` of the root hub device.",
@@ -11255,9 +11267,19 @@
      "example": "unable to enumerate"
     },
     {
+     "signature": "camhal[err] cameradevice: @configure failed to configure h-scheduler",
+     "issues": 2,
+     "example": "CamHAL[ERR] CameraDevice: @configure Failed to configure H-Scheduler"
+    },
+    {
      "signature": "camhal[err] scheduler: configurate <n> error",
      "issues": 2,
      "example": "CamHAL[ERR] Scheduler: configurate 100005 error"
+    },
+    {
+     "signature": "camhal[err] processingunit: @configure configure psys dag failed:-<n>",
+     "issues": 2,
+     "example": "CamHAL[ERR] ProcessingUnit: @configure configure psys dag failed:-22"
     },
     {
      "signature": "camhal[err] pipemanager: failed to bind output ports",
@@ -11265,19 +11287,9 @@
      "example": "CamHAL[ERR] PipeManager: Failed to bind output ports"
     },
     {
-     "signature": "camhal[err] cameradevice: @configure failed to configure h-scheduler",
-     "issues": 2,
-     "example": "CamHAL[ERR] CameraDevice: @configure Failed to configure H-Scheduler"
-    },
-    {
      "signature": "camhal[err] graphconfig: getpsyscontextid: can't find node, stream <n>, outernode ctxid <n>",
      "issues": 2,
      "example": "CamHAL[ERR] GraphConfig: getPSysContextId: Can't find node, stream 60001, outerNode ctxId 3"
-    },
-    {
-     "signature": "camhal[err] processingunit: @configure configure psys dag failed:-<n>",
-     "issues": 2,
-     "example": "CamHAL[ERR] ProcessingUnit: @configure configure psys dag failed:-22"
     },
     {
      "signature": "camhal[err] mediacontrol: readlink sysname <path>:<n> failed ret -<n>.",
